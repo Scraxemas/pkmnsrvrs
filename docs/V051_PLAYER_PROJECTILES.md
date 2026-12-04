@@ -12,11 +12,14 @@ other combat effect happen only when the fixed-step simulation detects contact.
 
 ![Sludge Bomb detonating on its landing point](qa/v051/lobbed-sludgeBomb-landing.png)
 
+![Recording (?debug=1, 30 Hz simulation steps): Seed Bomb and Sludge Bomb arc above their yellow ground-position circle to the target and detonate on landing; Energy Ball flies straight along the ground line](qa/v051/lobbed-and-straight-explosives.gif)
+
 ![Debug view (?debug=1): species hitboxes in orange, the player body in green, projectiles in white/yellow](qa/v051/hitboxes-debug.png)
 
 The `docs/qa/v051/` captures come from `e2e/projectileShowcase.spec.ts` and `e2e/v051Refinement.spec.ts`.
 There are launch, travel and impact frames for Ember, Razor Leaf, Bullet Seed, Seed Bomb and Sludge Bomb,
-a travel frame for every move, mid-arc and landing frames for both lobbed moves, and the hitbox debug view.
+a travel frame for every move, mid-arc and landing frames for both lobbed moves, the hitbox debug view, and
+an animated recording of the three explosives stepped through the real renderer.
 
 ## Architecture
 
