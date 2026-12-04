@@ -19,7 +19,12 @@ function cast(id:string,rank=5){const s=state();s.hp=20;s.moveSlots=[{id,rank,st
 function settleProjectiles(s:ReturnType<typeof state>){
  const events:AttackEvent[]=[];
  for(let frame=0;frame<180&&s.playerProjectiles.length;frame++){
-  s.time+=dt;stepPlayerProjectiles(s,dt,(projectile,enemy,x,y)=>{const event=resolveProfileProjectileImpact(s,projectile,enemy,x,y,mods);if(event)events.push(event);});
+  // Same handlers as the simulation: contacts resolve on the struck body; explosives that land
+  // (lobbed) or stop without a contact detonate where they stopped.
+  s.time+=dt;stepPlayerProjectiles(s,dt,{
+   contact:(projectile,enemy,x,y)=>{const event=resolveProfileProjectileImpact(s,projectile,enemy,x,y,mods);if(event)events.push(event);},
+   end:(projectile,x,y,reason)=>{if(!projectile.detonates)return;const event=resolveProfileProjectileImpact(s,projectile,undefined,x,y,mods,reason);if(event)events.push(event);},
+  });
  }
  expect(s.playerProjectiles).toEqual([]);return events;
 }

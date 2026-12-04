@@ -6,7 +6,8 @@ import {setTerrain,TERRAIN} from '../src/terrain';
 import {projectileVisual} from '../src/moveVfx';
 import {PROJECTILE_VISUALS} from '../src/projectileVisuals';
 import {VFX_ASSETS} from '../src/data/vfxAssets';
-import {ENEMY_BODY_RADIUS,launchPlayerProjectiles,PLAYER_PROJECTILE_CAP,PLAYER_PROJECTILE_PROFILES,segmentCircleEntry,stepPlayerProjectiles} from '../src/playerProjectiles';
+import {bodyRadius} from '../src/hitboxes';
+import {launchPlayerProjectiles,PLAYER_PROJECTILE_CAP,PLAYER_PROJECTILE_PROFILES,segmentCircleEntry,stepPlayerProjectiles} from '../src/playerProjectiles';
 
 const dt=1/30,idle={x:0,y:0};
 function state(){const s=makeState(POKEMON.charmander,711,generateMap(711,'cave'));Object.assign(s.player,{x:400,y:400});s.moveSlots=[];return s;}
@@ -26,7 +27,7 @@ describe('authoritative projectile contacts',()=>{
   for(let i=0;i<60&&!contact;i++){
    tick(s,dt,idle,[]);const event=s.attacks.find(a=>a.phase==='impact'&&a.hits.includes(e.id));contact=!!event;
    if(!contact){expect(e.hp).toBe(1);expect(s.enemies).toContain(e);expect(s.defeated).toBe(0);expect(s.pickups).toEqual([]);}
-   else{expect(event!.animationEligible).toBe(false);expect(Math.hypot(event!.x-e.x,event!.y-e.y)).toBeCloseTo(20,3);}
+   else{expect(event!.animationEligible).toBe(false);expect(Math.hypot(event!.x-e.x,event!.y-e.y)).toBeCloseTo(PLAYER_PROJECTILE_PROFILES.ember.radius+bodyRadius(e),3);}
   }
   expect(contact).toBe(true);expect(s.defeated).toBe(1);expect(s.enemies).toEqual([]);expect(s.playerProjectiles).toEqual([]);expect(s.pickups.some(p=>p.kind==='xp')).toBe(true);
   for(let i=0;i<30;i++)tick(s,dt,idle,[]);expect(s.defeated).toBe(1);
@@ -97,7 +98,7 @@ describe('authoritative projectile contacts',()=>{
  it.each([20,30,60,144])('resolves contact at the same flight time at %i Hz',hz=>{
   const s=state(),e=enemy(s),step=1/hz;launchPlayerProjectiles(s,{id:'ember',rank:1},MOVES.ember,[e],300);let time=0;
   while(!time&&s.time<1){s.time+=step;stepPlayerProjectiles(s,step,()=>{time=s.time;});}
-  expect(time).toBeGreaterThanOrEqual((240-20)/600-1e-9);expect(time).toBeLessThanOrEqual((240-20)/600+step+1e-9);
+  const reach=PLAYER_PROJECTILE_PROFILES.ember.radius+bodyRadius(e);expect(time).toBeGreaterThanOrEqual((240-reach)/600-1e-9);expect(time).toBeLessThanOrEqual((240-reach)/600+step+1e-9);
  });
 
  it('includes flight state in deterministic replay hashes',()=>{
@@ -136,8 +137,8 @@ describe('v0.5.1 projectile behaviour and edge cases',()=>{
 
  it('detonates an explosive at a wall, damaging bodies in the real blast radius only',()=>{
   const s=state();setTerrain(s.world.terrain,9,6,TERRAIN.cliff);
-  const aim=enemy(s,300),nearWall=enemy(s,145,40),far=enemy(s,40,150);
-  launchPlayerProjectiles(s,{id:'seedBomb',rank:1},MOVES.seedBomb,[aim],400);
+  const aim=enemy(s,300),nearWall=enemy(s,150,25),far=enemy(s,40,150);
+  launchPlayerProjectiles(s,{id:'energyBall',rank:1},MOVES.energyBall,[aim],400);
   const events=tickN(s,60),blast=events.find(a=>a.contact==='terrain');
   expect(blast).toBeDefined();expect(blast!.hits).toContain(nearWall.id);expect(blast!.hits).not.toContain(aim.id);expect(blast!.damage).toBeGreaterThan(0);
   expect(nearWall.hp).toBeLessThan(1000);expect(aim.hp).toBe(1000);expect(far.hp).toBe(1000);expect(s.playerProjectiles).toEqual([]);
@@ -145,10 +146,10 @@ describe('v0.5.1 projectile behaviour and edge cases',()=>{
 
  it('detonates an explosive at the end of its range when its target stepped aside',()=>{
   const s=state(),aim=enemy(s,150),bystander=enemy(s,200+0,40);
-  launchPlayerProjectiles(s,{id:'sludgeBomb',rank:1},MOVES.sludgeBomb,[aim],200);aim.y+=300;
+  launchPlayerProjectiles(s,{id:'energyBall',rank:1},MOVES.energyBall,[aim],200);aim.y+=300;
   const events=tickN(s,60),blast=events.find(a=>a.contact==='range');
   expect(blast).toBeDefined();expect(blast!.x).toBeCloseTo(s.player.x+200,3);expect(blast!.hits).toEqual([bystander.id]);
-  expect(bystander.hp).toBeLessThan(1000);expect(bystander.statuses.some(status=>status.kind==='poison')).toBe(true);expect(aim.hp).toBe(1000);
+  expect(bystander.hp).toBeLessThan(1000);expect(aim.hp).toBe(1000);
  });
 
  it('lets a non-explosive shot that misses expire once, harmlessly, at its range',()=>{
@@ -211,7 +212,7 @@ describe('v0.5.1 projectile behaviour and edge cases',()=>{
    const angle=rand()*Math.PI*2,speed=300+rand()*9000,radius=4+rand()*6,target={...bodies[0],x:s.player.x+Math.cos(angle)*100,y:s.player.y+Math.sin(angle)*100} as typeof bodies[0];
    launchPlayerProjectiles(s,{id:'ember',rank:1},MOVES.ember,[target],2000);const p=s.playerProjectiles[0];p.speed=speed;p.radius=radius;p.vx=Math.cos(angle)*speed;p.vy=Math.sin(angle)*speed;p.expiresAt=99;
    const ax=p.x,ay=p.y,travel=Math.min(p.remainingRange,speed*dt),bx=ax+Math.cos(angle)*travel,by=ay+Math.sin(angle)*travel;
-   const brute=bodies.map(e=>({e,t:segmentCircleEntry(ax,ay,bx,by,e.x,e.y,radius+ENEMY_BODY_RADIUS)})).filter(c=>c.t!==undefined).sort((a,b)=>a.t!-b.t!||a.e.id-b.e.id)[0]?.e.id;
+   const brute=bodies.map(e=>({e,t:segmentCircleEntry(ax,ay,bx,by,e.x,e.y,radius+bodyRadius(e))})).filter(c=>c.t!==undefined).sort((a,b)=>a.t!-b.t!||a.e.id-b.e.id)[0]?.e.id;
    let got:number|undefined;s.time+=dt;stepPlayerProjectiles(s,dt,{contact:(_p,e)=>{got??=e.id;},end:()=>{}});
    expect(got,`seed ${seed}`).toBe(brute);
   }

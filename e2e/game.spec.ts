@@ -10,9 +10,12 @@ test('menu to deterministic Viridian Forest run with visual checkpoints',async({
   await page.screenshot({path:'test-results/screenshots/02-pokemon-selection.png'});
   await choosePartner(page);await page.waitForTimeout(300);
   await page.screenshot({path:'test-results/screenshots/03-stage-selection.png'});
-  await page.getByRole('button',{name:'Enter Forest',exact:true}).click();await page.waitForTimeout(1000);
+  await page.getByRole('button',{name:'Enter Forest',exact:true}).click();
+  // Wait on simulated progress, not wall-clock time: parallel workers can starve the game loop.
+  await page.waitForFunction(min=>{const s=(window as any).__POKEMON_SURVIVORS__?.scene.getScene('game');return !!s?.scene.isActive()&&!!s.hpLayout&&!!s.player&&s.state?.time>=min;},1);
   await expect(canvas).toBeVisible();await page.screenshot({path:'test-results/screenshots/04-viridian-early.png'});
-  await page.keyboard.down('d');await page.waitForTimeout(500);await page.keyboard.up('d');
+  const startX=await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.player.x);
+  await page.keyboard.down('d');await page.waitForFunction(x=>{const p=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.player;return p.facing==='east'&&p.x>x+20;},startX);await page.keyboard.up('d');
   const state=await page.evaluate(()=>{const g=(window as any).__POKEMON_SURVIVORS__;const s=g.scene.getScene('game');return{level:s.state.level,enemies:s.state.enemies.length,hash:s.state.seed,player:s.state.player};});
   expect(state.enemies).toBeGreaterThan(0);expect(state.player.x).toBeGreaterThan(0);expect(state.player.facing).toBe('east');
   await page.screenshot({path:'test-results/screenshots/04b-east-facing.png'});
@@ -33,9 +36,9 @@ test('Pokédex and Research screens render',async({page})=>{await page.goto('/?s
 
 test('grounding, terrain transitions, pond boundary, and responsive HP HUD',async({page})=>{
   await page.setViewportSize({width:1280,height:720});await page.goto('/?fast=1&seed=1337');const canvas=page.locator('#app canvas');await expect(canvas).toBeVisible();
-  await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',fast:true});});await page.waitForTimeout(700);
+  await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',fast:true});});await page.waitForFunction(min=>{const s=(window as any).__POKEMON_SURVIVORS__?.scene.getScene('game');return !!s?.scene.isActive()&&!!s.hpLayout&&!!s.player&&s.state?.time>=min;},.5);
   await page.screenshot({path:'test-results/screenshots/12-grounding-idle-1280.png'});
-  await page.keyboard.down('d');await page.waitForTimeout(220);await page.screenshot({path:'test-results/screenshots/13-grounding-walk-east-1280.png'});await page.keyboard.up('d');
+  await page.keyboard.down('d');await page.waitForFunction(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').playerAnimation.state==='walk');await page.screenshot({path:'test-results/screenshots/13-grounding-walk-east-1280.png'});await page.keyboard.up('d');
   const metrics=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{bar:s.hpLayout.player,originY:s.player.originY,spriteY:s.player.y,renderY:s.renderPlayer.y,shadowY:s.playerShadow.y};});
   expect(metrics.bar.width/1280).toBeGreaterThan(.93);expect(metrics.originY).toBe(1);expect(metrics.spriteY).toBeGreaterThan(metrics.renderY);expect(metrics.shadowY-metrics.renderY).toBeCloseTo(2,1);
   await page.screenshot({path:'test-results/screenshots/14-terrain-intersection-1280.png'});
@@ -50,7 +53,7 @@ test('grounding, terrain transitions, pond boundary, and responsive HP HUD',asyn
 
 test('interpolated movement states and streamed forest motifs',async({page})=>{
   await page.setViewportSize({width:1280,height:720});await page.goto('/?fast=1&seed=1337');const canvas=page.locator('#app canvas');await expect(canvas).toBeVisible();
-  await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',fast:true});});await page.waitForTimeout(900);
+  await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',fast:true});});await page.waitForFunction(min=>{const s=(window as any).__POKEMON_SURVIVORS__?.scene.getScene('game');return !!s?.scene.isActive()&&!!s.hpLayout&&!!s.player&&s.state?.time>=min;},.5);
   await page.waitForFunction(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state?.encounterPhase==='opening');
   const opening=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{ranged:s.state.enemies.filter((e:any)=>e.behavior==='ranged').length,shots:s.state.projectiles.length,phase:s.state.encounterPhase};});expect(opening).toEqual({ranged:0,shots:0,phase:'opening'});
   await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.enemies=[];s.state.projectiles=[];s.state.pickups=[];s.nextSpawn=Infinity;s.miniIndex=99;});

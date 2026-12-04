@@ -5,6 +5,7 @@ import {moveDamage,restoreHp,staggerEnemy,successfulMove} from './itemCombat';
 import {moveRankStats} from './moveEffects';
 import {seededRoll} from './random';
 import {collides} from './worldgen';
+import {bodyExtent} from './hitboxes';
 import {BuffKind,buffStrength,grantMoveBuff,spendHealingBudget} from './combatRuntime';
 import {isPlayerProjectileMove,launchPlayerProjectiles,type PlayerProjectile} from './playerProjectiles';
 
@@ -78,18 +79,18 @@ function eventFor(state:SimState,slot:MoveSlot,move:MoveDef,range:number,targets
 
 function targetsFor(state:SimState,profile:MoveCombatProfile,move:MoveDef,rank:number,range:number,mods:ItemModifiers,aim?:{x:number;y:number}){
  const fx=moveRankStats(move,rank),origin=state.player;
- const candidates=state.enemies.filter(enemy=>enemy.hp>0&&distance(enemy,origin)<=range).sort((a,b)=>distance(a,origin)-distance(b,origin)||a.id-b.id);
+ const candidates=state.enemies.filter(enemy=>enemy.hp>0&&distance(enemy,origin)<=range+bodyExtent(enemy)).sort((a,b)=>distance(a,origin)-distance(b,origin)||a.id-b.id);
  if(!candidates.length)return[];
  const primary=aim??candidates[0],dx=primary.x-origin.x,dy=primary.y-origin.y,length=Math.hypot(dx,dy)||1;
  const limit=combatTargetLimit(move,rank,state.masteries.multicast??0);
  if(profile.pattern==='line'||profile.pattern==='beam'||profile.pattern==='charge'){
   const width=(profile.radius??14)+mods.impact;
-  return candidates.filter(enemy=>((enemy.x-origin.x)*dx+(enemy.y-origin.y)*dy)/length>=-10&&Math.abs((enemy.x-origin.x)*dy-(enemy.y-origin.y)*dx)/length<=width).slice(0,limit);
+  return candidates.filter(enemy=>((enemy.x-origin.x)*dx+(enemy.y-origin.y)*dy)/length>=-10&&Math.abs((enemy.x-origin.x)*dy-(enemy.y-origin.y)*dx)/length<=width+bodyExtent(enemy)).slice(0,limit);
  }
- if(profile.pattern==='explosion')return candidates.filter(enemy=>distance(enemy,candidates[0])<=(profile.radius??40)*Math.sqrt(fx.area)+mods.impact).slice(0,limit);
+ if(profile.pattern==='explosion')return candidates.filter(enemy=>distance(enemy,candidates[0])<=(profile.radius??40)*Math.sqrt(fx.area)+mods.impact+bodyExtent(enemy)).slice(0,limit);
  if(profile.pattern==='columns'){
   const centers=candidates.slice(0,Math.min(limit,6)),radius=(profile.radius??30)*Math.sqrt(fx.area);
-  return candidates.filter(enemy=>centers.some(center=>distance(enemy,center)<=radius)).slice(0,Math.min(24,limit+(profile.radius!>=60?6:0)));
+  return candidates.filter(enemy=>centers.some(center=>distance(enemy,center)<=radius+bodyExtent(enemy))).slice(0,Math.min(24,limit+(profile.radius!>=60?6:0)));
  }
  return candidates.slice(0,limit);
 }
@@ -142,12 +143,12 @@ function resolveProfileHits(state:SimState,slot:MoveSlot,move:MoveDef,profile:Mo
  * `target` is the body that was struck; an explosive that stops on terrain or at the end of
  * its range passes no target and detonates where it stopped (`end`).
  */
-export function resolveProfileProjectileImpact(state:SimState,projectile:PlayerProjectile,target:Entity|undefined,x:number,y:number,mods:ItemModifiers,end?:'terrain'|'range'):AttackEvent|undefined {
+export function resolveProfileProjectileImpact(state:SimState,projectile:PlayerProjectile,target:Entity|undefined,x:number,y:number,mods:ItemModifiers,end?:'terrain'|'range'|'land'):AttackEvent|undefined {
  const move=MOVES[projectile.moveId],profile=MOVE_COMBAT_PROFILES[projectile.moveId];if(!move||!profile)return;
  if(target?target.hp<=0:profile.pattern!=='explosion')return;
  const slot:MoveSlot={id:move.id,rank:projectile.rank,starter:projectile.signature},fx=moveRankStats(move,slot.rank);
  const radius=profile.pattern==='explosion'?(profile.radius??40)*Math.sqrt(fx.area)+mods.impact:projectile.radius;
- const nearby=profile.pattern==='explosion'?state.enemies.filter(enemy=>enemy!==target&&enemy.hp>0&&Math.hypot(enemy.x-x,enemy.y-y)<=radius).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)||a.id-b.id):[];
+ const nearby=profile.pattern==='explosion'?state.enemies.filter(enemy=>enemy!==target&&enemy.hp>0&&Math.hypot(enemy.x-x,enemy.y-y)<=radius+bodyExtent(enemy)).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)||a.id-b.id):[];
  const targets=(target?[target,...nearby]:nearby).slice(0,profile.pattern==='explosion'?combatTargetLimit(move,slot.rank,state.masteries.multicast??0):1);
  const result=targets.length?resolveProfileHits(state,slot,move,profile,targets,mods,projectile.damageScale,false):{dealt:0,critical:false};
  const event=eventFor(state,slot,move,radius,targets,result.dealt,'impact');
@@ -201,7 +202,7 @@ export function stepMoveRuntime(state:SimState,dt:number,mods:ItemModifiers){
    Object.assign(pulse,{x:zone.x,y:zone.y,tx:zone.x,ty:zone.y});state.attacks.push(pulse);
    continue;
   }
-  const targets=state.enemies.filter(enemy=>enemy.hp>0&&distance(enemy,zone)<=zone.radius).slice(0,24);let damage=0;
+  const targets=state.enemies.filter(enemy=>enemy.hp>0&&distance(enemy,zone)<=zone.radius+bodyExtent(enemy)).slice(0,24);let damage=0;
   for(const target of targets){if(zone.kind==='poison')applyEnemyStatus(state,target,'poison',zone.strength,Math.min(4,zone.remaining+1)*(1+mods.duration));else{const amount=moveDamage(state,move,target,zone.rank,mods).amount*.22;target.hp-=amount;damage+=amount;}}
   if(targets.length){const event=eventFor(state,{id:move.id,rank:zone.rank},move,zone.radius,targets,damage,'pulse');event.x=zone.x;event.y=zone.y;state.attacks.push(event);}
  }

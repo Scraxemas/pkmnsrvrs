@@ -1,7 +1,7 @@
 import { ENEMIES, ITEMS, MOVES, MoveDef, POKEMON, PokemonDef, PokemonType } from './content';
 import { Facing, facingFromVector } from './direction';
 import { buildFlowField, FlowField, flowDirection, hasLineOfSight } from './navigation';
-import { collides, generateMap, StageMap, syncWorldChunks, markWorldDiscovery, chunkAtWorld } from './worldgen';
+import { blocksProjectile, collides, generateMap, StageMap, syncWorldChunks, markWorldDiscovery, chunkAtWorld } from './worldgen';
 import {startingStats} from './playerStats';
 import {aggregateItems,ItemModifiers,itemApplicable,itemOfferWeight} from './items';
 import {freshItemRuntime,hurtPlayer,ItemFeedback,ItemRuntime,moveDamage,restoreHp,staggerEnemy,successfulMove} from './itemCombat';
@@ -16,15 +16,17 @@ import {MOVE_UNLOCKS} from './data/moveUnlocks';
 import {RNG,seededRoll} from './random';
 import {CombatRuntime,buffStrength,freshCombatRuntime} from './combatRuntime';
 import {MOVE_COMBAT_PROFILES,activateProfileMove,resolveProfileProjectileImpact,stepEnemyMoveStatuses,stepMoveRuntime} from './moveCombat';
-import {PlayerProjectile,isPlayerProjectileMove,launchPlayerProjectiles,projectileEndEvent,stepPlayerProjectiles} from './playerProjectiles';
+import {PlayerProjectile,enemyProjectileTerrain,isPlayerProjectileMove,launchPlayerProjectiles,projectileEndEvent,stepPlayerProjectiles} from './playerProjectiles';
+import {bodyRadius} from './hitboxes';
+import {applyKnockback} from './knockback';
 import {NpcMotion,resolveNpcMovement} from './npcMovement';
 export {RNG} from './random';
 export {rankEffect} from './moveEffects';
 export interface Status { kind:'poison'|'toxic'|'burn'|'slow'|'seeded'|'sleep'|'weaken'|'exposed'|'worried'|'defenseBreak'|'rooted'; remaining:number; tick:number; sourcePower:number;elapsed?:number; }
-export interface Entity extends NpcMotion { id:number; species:string; name:string; types:PokemonType[]; x:number; y:number; vx:number; vy:number; facing:Facing; hp:number; maxHp:number; speed:number; baseSpeed:number; elite:boolean; boss:boolean; behavior:string; xp:number; statuses:Status[]; aiCooldown:number; attackWindup:number; phase:number; blockedFor:number; avoidSign:1|-1;steeringX?:number;steeringY?:number;steeringUntil?:number;staggerUntil?:number;staggerImmuneUntil?:number;controlImmuneUntil?:number; }
+export interface Entity extends NpcMotion { id:number; species:string; name:string; types:PokemonType[]; x:number; y:number; vx:number; vy:number; facing:Facing; hp:number; maxHp:number; speed:number; baseSpeed:number; elite:boolean; boss:boolean; behavior:string; xp:number; statuses:Status[]; aiCooldown:number; attackWindup:number; phase:number; blockedFor:number; avoidSign:1|-1;steeringX?:number;steeringY?:number;steeringUntil?:number;staggerUntil?:number;staggerImmuneUntil?:number;controlImmuneUntil?:number;knockbackImmuneUntil?:number; }
 export interface EnemyProjectile { id:number;x:number;y:number;vx:number;vy:number;radius:number;damage:number;ttl:number;type:PokemonType;source:string;sourceEntityId?:number; }
 export interface Pickup { id:number; x:number; y:number; value:number; kind:'xp'|'ball'|'consumable'; tier?:1|2|3;consumableId?:string;attracted?:boolean;attractionSpeed?:number;attractedAt?:number; }
-export interface AttackEvent { id:number; moveId:string; kind:MoveDef['kind']; type:PokemonType; x:number;y:number;tx:number;ty:number;radius:number;hits:number[];damage:number;critical?:boolean;impacts?:{x:number;y:number}[];animationEligible?:boolean;signature?:boolean;phase?:'charge'|'fire'|'pulse'|'impact';projectileCount?:number;projectileIds?:number[];contact?:'enemy'|'terrain'|'range'; }
+export interface AttackEvent { id:number; moveId:string; kind:MoveDef['kind']; type:PokemonType; x:number;y:number;tx:number;ty:number;radius:number;hits:number[];damage:number;critical?:boolean;impacts?:{x:number;y:number}[];animationEligible?:boolean;signature?:boolean;phase?:'charge'|'fire'|'pulse'|'impact';projectileCount?:number;projectileIds?:number[];contact?:'enemy'|'terrain'|'range'|'land'; }
 export interface PlayerStatus {kind:'poison'|'slow';remaining:number;tick:number;power:number;}
 export interface GroundHazard {id:number;kind:'spikes'|'powder';x:number;y:number;radius:number;damage:number;slow:number;armedAt:number;expiresAt:number;}
 export interface MoveSlot { id:string; rank:number;starter?:boolean;evolutionPower?:number;nextAttackAt?:number;cooldownDuration?:number; }
@@ -96,12 +98,12 @@ function activate(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers):
  const fx=moveRankStats(move,slot.rank),range=fx.rangeUnits*state.rangeBonus*(1+(state.masteries.expansion??0)*.12),candidates=state.enemies.filter(e=>e.hp>0&&Math.hypot(e.x-state.player.x,e.y-state.player.y)<=range).sort((a,b)=>Math.hypot(a.x-state.player.x,a.y-state.player.y)-Math.hypot(b.x-state.player.x,b.y-state.player.y));if(!candidates.length)return;
  const limit=move.kind==='cloud'?fx.targetCount:8;let count=Math.max(1,Math.round((move.kind==='piercing'?fx.pierce:fx.count)+(state.masteries.multicast??0)*.5));if(move.kind==='spin'||move.kind==='cloud')count=candidates.length;
  const primary=candidates[0],dx=primary.x-state.player.x,dy=primary.y-state.player.y,length=Math.hypot(dx,dy)||1;
- const aiming=move.kind==='piercing'?candidates.filter(e=>((e.x-state.player.x)*dx+(e.y-state.player.y)*dy)/length>=0&&Math.abs((e.x-state.player.x)*dy-(e.y-state.player.y)*dx)/length<=mods.impact+14):candidates;
+ const aiming=move.kind==='piercing'?candidates.filter(e=>((e.x-state.player.x)*dx+(e.y-state.player.y)*dy)/length>=0&&Math.abs((e.x-state.player.x)*dy-(e.y-state.player.y)*dx)/length<=mods.impact+bodyRadius(e)):candidates;
  const targets=aiming.slice(0,Math.min(count,limit));
  if(mods.impact>8&&['projectile','piercing','spread','fixed'].includes(move.kind)){
   const primary=targets[0],dx=primary.x-state.player.x,dy=primary.y-state.player.y,length=Math.hypot(dx,dy)||1;
   for(const candidate of candidates){if(targets.length>=8)break;if(targets.includes(candidate))continue;const along=((candidate.x-state.player.x)*dx+(candidate.y-state.player.y)*dy)/length,cross=Math.abs((candidate.x-state.player.x)*dy-(candidate.y-state.player.y)*dx)/length;
-   if(targets.some(target=>Math.hypot(candidate.x-target.x,candidate.y-target.y)<=mods.impact+14)||(move.kind==='piercing'&&along>=0&&cross<=mods.impact+14))targets.push(candidate);
+   if(targets.some(target=>Math.hypot(candidate.x-target.x,candidate.y-target.y)<=mods.impact+bodyRadius(candidate))||(move.kind==='piercing'&&along>=0&&cross<=mods.impact+bodyRadius(candidate)))targets.push(candidate);
   }
  }
  if(isPlayerProjectileMove(move.id))return launchPlayerProjectiles(state,slot,move,targets,range,{count:Math.min(count,limit)});
@@ -113,9 +115,18 @@ function activate(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers):
  }
  successfulMove(state,mods,dealt>0,applied);const target=targets[0];return{id:++state.eventId,moveId:move.id,kind:move.kind,type:move.type,x:state.player.x,y:state.player.y,tx:target.x,ty:target.y,radius:range,hits:targets.map(e=>e.id),impacts:targets.map(e=>({x:e.x,y:e.y})),damage:dealt,critical,phase:'fire',animationEligible:move.damageClass!=='Status',signature:!!slot.starter||move.id===state.pokemon.startingMove};
 }
+/** Knockback after damage: along the flight for direct hits, outward from the centre for blasts. Survivors only. */
+function pushVictims(state:SimState,p:PlayerProjectile,event:AttackEvent,x:number,y:number){
+ if(!p.knockback||!event.hits.length)return;
+ for(const id of event.hits){
+  const victim=state.enemies.find(e=>e.id===id);if(!victim||victim.hp<=0)continue;
+  const rx=victim.x-x,ry=victim.y-y,radial=p.detonates&&Math.hypot(rx,ry)>1;
+  applyKnockback(state,victim,radial?rx:p.vx,radial?ry:p.vy,p.knockback);
+ }
+}
 function resolveLegacyProjectileImpact(state:SimState,p:PlayerProjectile,target:Entity,x:number,y:number,mods:ItemModifiers):AttackEvent {
  const move=MOVES[p.moveId],fx=moveRankStats(move,p.rank),targets=[target];
- if(mods.impact>8)targets.push(...state.enemies.filter(e=>e!==target&&e.hp>0&&Math.hypot(e.x-target.x,e.y-target.y)<=mods.impact+14).sort((a,b)=>a.id-b.id).slice(0,7));
+ if(mods.impact>8)targets.push(...state.enemies.filter(e=>e!==target&&e.hp>0&&Math.hypot(e.x-target.x,e.y-target.y)<=mods.impact+bodyRadius(e)).sort((a,b)=>a.id-b.id).slice(0,7));
  let dealt=0,critical=false,applied=false;
  for(const victim of targets){
   if(victim.hp<=0)continue;
@@ -180,7 +191,7 @@ function separateEnemies(state:SimState,dt:number){
   e.vx+=(e.x-oldX)/dt;e.vy+=(e.y-oldY)/dt;
  }
 }
-function updateProjectiles(state:SimState,dt:number,mods:ItemModifiers){for(const p of state.projectiles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.ttl-=dt;state.collisionChecks++;if(Math.hypot(p.x-state.player.x,p.y-state.player.y)<p.radius+14){const damage=hurtPlayer(state,p.damage*(1-state.vitamins.zinc*.025),p.source==='butterfree'?'powderProjectile':'ranged',mods);if(damage>0&&p.source==='butterfree'){const old=state.playerStatuses.find(status=>status.kind==='poison');if(old)old.remaining=3;else state.playerStatuses.push({kind:'poison',remaining:3,tick:0,power:2});}p.ttl=0;}if(collides(state.world,p.x,p.y,p.radius))p.ttl=0;}state.projectiles=state.projectiles.filter(p=>p.ttl>0);}
+function updateProjectiles(state:SimState,dt:number,mods:ItemModifiers){for(const p of state.projectiles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.ttl-=dt;state.collisionChecks++;if(Math.hypot(p.x-state.player.x,p.y-state.player.y)<p.radius+14){const damage=hurtPlayer(state,p.damage*(1-state.vitamins.zinc*.025),p.source==='butterfree'?'powderProjectile':'ranged',mods);if(damage>0&&p.source==='butterfree'){const old=state.playerStatuses.find(status=>status.kind==='poison');if(old)old.remaining=3;else state.playerStatuses.push({kind:'poison',remaining:3,tick:0,power:2});}p.ttl=0;}if(p.ttl>0&&blocksProjectile(state.world,p.x,p.y,p.radius,enemyProjectileTerrain(p.source)))p.ttl=0;}state.projectiles=state.projectiles.filter(p=>p.ttl>0);}
 export function playerMovementFactor(state:SimState,mods=aggregateItems(state.items)){
  let slow=1;for(const hazard of state.hazards)if(hazard.kind==='spikes'&&state.time>=hazard.armedAt&&state.time<hazard.expiresAt&&Math.hypot(hazard.x-state.player.x,hazard.y-state.player.y)<hazard.radius)slow=Math.min(slow,1-hazard.slow*(1-mods.terrainGuard));
  if(state.playerStatuses.some(status=>status.kind==='slow'&&status.remaining>0))slow*=.8;return(1+mods.movement)*(1+state.vitamins.carbos*.015)*slow*(1+buffStrength(state,'trailblaze'));
@@ -205,8 +216,8 @@ export function tick(state:SimState,dt:number,input:{x:number;y:number},legacyMo
  discoverNearbyForest(state);
  stepMoveRuntime(state,dt,mods);for(const e of state.enemies)enemyAI(state,e,dt,events,mods);separateEnemies(state,dt);
  stepPlayerProjectiles(state,dt,{
-  contact:(p,target,x,y)=>{const impact=MOVE_COMBAT_PROFILES[p.moveId]?resolveProfileProjectileImpact(state,p,target,x,y,mods):resolveLegacyProjectileImpact(state,p,target,x,y,mods);if(impact)state.attacks.push(impact);},
-  end:(p,x,y,reason)=>{const blast=p.detonates&&MOVE_COMBAT_PROFILES[p.moveId]?resolveProfileProjectileImpact(state,p,undefined,x,y,mods,reason):undefined;state.attacks.push(blast??projectileEndEvent(state,p,x,y,reason));},
+  contact:(p,target,x,y)=>{const impact=MOVE_COMBAT_PROFILES[p.moveId]?resolveProfileProjectileImpact(state,p,target,x,y,mods):resolveLegacyProjectileImpact(state,p,target,x,y,mods);if(impact){state.attacks.push(impact);pushVictims(state,p,impact,x,y);}},
+  end:(p,x,y,reason)=>{const blast=p.detonates&&MOVE_COMBAT_PROFILES[p.moveId]?resolveProfileProjectileImpact(state,p,undefined,x,y,mods,reason):undefined;if(blast)pushVictims(state,p,blast,x,y);state.attacks.push(blast??projectileEndEvent(state,p,x,y,reason));},
  });
  updateProjectiles(state,dt,mods);processGroundEffects(state,dt,mods);stepPickups(state,dt,mods,events);
  const slots:MoveSlot[]=legacyMoves?legacyMoves.map(move=>({id:move.id,rank:1})):state.moveSlots;for(const slot of slots){const move=MOVES[slot.id];if(!move)continue;const cooldown=moveCooldown(state,slot,mods),previousTime=state.time-dt;if(slot.nextAttackAt===undefined)slot.nextAttackAt=(Math.floor(previousTime/cooldown)+1)*cooldown;else if(slot.cooldownDuration&&Math.abs(slot.cooldownDuration-cooldown)>1e-9)slot.nextAttackAt=previousTime+Math.max(0,slot.nextAttackAt-previousTime)/slot.cooldownDuration*cooldown;slot.cooldownDuration=cooldown;if(state.time+1e-9<slot.nextAttackAt)continue;slot.nextAttackAt+=Math.max(1,Math.floor((state.time-slot.nextAttackAt)/cooldown)+1)*cooldown;const attack=activate(state,slot,move,mods);if(attack)state.attacks.push(attack);}

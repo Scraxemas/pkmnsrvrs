@@ -2,61 +2,73 @@
   "ember": {
     "samples": 38,
     "firstImpactStep": 9,
-    "damaged": 2
+    "damaged": 2,
+    "peakLift": 0
   },
   "dragonRage": {
     "samples": 20,
     "firstImpactStep": 10,
-    "damaged": 1
+    "damaged": 1,
+    "peakLift": 0
   },
   "bubble": {
-    "samples": 230,
-    "firstImpactStep": 20,
-    "damaged": 3
+    "samples": 232,
+    "firstImpactStep": 21,
+    "damaged": 3,
+    "peakLift": 0
   },
   "razorLeaf": {
     "samples": 36,
     "firstImpactStep": 9,
-    "damaged": 1
+    "damaged": 1,
+    "peakLift": 0
   },
   "magicalLeaf": {
-    "samples": 82,
-    "firstImpactStep": 12,
-    "damaged": 3
+    "samples": 86,
+    "firstImpactStep": 13,
+    "damaged": 3,
+    "peakLift": 0
   },
   "bulletSeed": {
     "samples": 66,
     "firstImpactStep": 8,
-    "damaged": 3
+    "damaged": 3,
+    "peakLift": 0
   },
   "seedBomb": {
-    "samples": 26,
-    "firstImpactStep": 13,
-    "damaged": 2
+    "samples": 32,
+    "firstImpactStep": 16,
+    "damaged": 2,
+    "peakLift": 62
   },
   "acidSpray": {
     "samples": 28,
     "firstImpactStep": 11,
-    "damaged": 1
+    "damaged": 1,
+    "peakLift": 0
   },
   "sludgeBomb": {
-    "samples": 28,
-    "firstImpactStep": 14,
-    "damaged": 2
+    "samples": 36,
+    "firstImpactStep": 18,
+    "damaged": 2,
+    "peakLift": 74
   },
   "energyBall": {
     "samples": 26,
     "firstImpactStep": 13,
-    "damaged": 1
+    "damaged": 1,
+    "peakLift": 0
   },
   "leechSeed": {
     "samples": 22,
     "firstImpactStep": 11,
-    "damaged": 1
+    "damaged": 1,
+    "peakLift": 0
   },
   "worrySeed": {
     "samples": 54,
     "firstImpactStep": 13,
-    "damaged": 2
+    "damaged": 2,
+    "peakLift": 0
   }
 }

@@ -1,12 +1,15 @@
 import type Phaser from 'phaser';
 import {VFX_ASSETS} from './data/vfxAssets';
 import type {AttackEvent} from './simulation';
+import {projectileHeight} from './projectileArc';
 import {PROJECTILE_VISUALS,sprite,type ProjectileSprite,type ProjectileVisual} from './projectileVisuals';
 
 /** Ground-space positions come from collision simulation, never VFX easing. */
 export interface ProjectileRenderState {
  id:number;moveId:string;x:number;y:number;previousX:number;previousY:number;launchAt:number;
  originX?:number;originY?:number;vx?:number;vy?:number;
+ /** Lobbed bodies: drawn `projectileHeight` above their ground position, with a ground shadow and landing mark. */
+ lobbed?:boolean;landX?:number;landY?:number;arcHeight?:number;flightTime?:number;
 }
 const LAUNCH_EVENT:AttackEvent={id:0,moveId:'',kind:'projectile',type:'Normal',x:0,y:0,tx:0,ty:0,radius:0,hits:[],damage:0};
 
@@ -60,6 +63,7 @@ interface Effect {sprite:Phaser.GameObjects.Sprite;start:number;duration:number;
 export class MoveVfxRenderer {
  readonly capacity=192;private active:Effect[]=[];private free:Phaser.GameObjects.Sprite[]=[];private created=0;emitted=0;culled=0;
  readonly projectileCapacity=256;private projectileViews=new Map<number,Phaser.GameObjects.Sprite>();private freeProjectiles:Phaser.GameObjects.Sprite[]=[];private projectileCreated=0;
+ private shadowViews=new Map<number,{shadow:Phaser.GameObjects.Ellipse;marker:Phaser.GameObjects.Ellipse}>();private freeShadows:{shadow:Phaser.GameObjects.Ellipse;marker:Phaser.GameObjects.Ellipse}[]=[];
  readonly trailCapacity=384;private trailViews:Phaser.GameObjects.Sprite[]=[];private trailActive=0;private aliveScratch=new Set<number>();
  constructor(private scene:Phaser.Scene,private worldLayer?:Phaser.GameObjects.Layer){}
  emit(event:AttackEvent,time:number,reduced=false){
@@ -118,12 +122,18 @@ export class MoveVfxRenderer {
      if(this.active.length<this.capacity)this.add(origin,fx(launch.asset,'burst',launch.size,.12,1,{tint:launch.tint,frames:launch.frames}),launch.asset,time,0,1,false);
     }
    }
-   const x=projectile.previousX+(projectile.x-projectile.previousX)*t,groundY=projectile.previousY+(projectile.y-projectile.previousY)*t,y=groundY-14;
+   const x=projectile.previousX+(projectile.x-projectile.previousX)*t,groundY=projectile.previousY+(projectile.y-projectile.previousY)*t,age=Math.max(0,time-projectile.launchAt);
+   const lift=(gx:number,gy:number)=>projectileHeight(projectile,gx,gy,projectile.flightTime?age/projectile.flightTime:undefined),height=lift(x,groundY),y=groundY-14-height;
    let dx=projectile.x-projectile.previousX,dy=projectile.y-projectile.previousY;if(Math.abs(dx)+Math.abs(dy)<1e-6){dx=projectile.vx??1;dy=projectile.vy??0;}
-   const heading=Math.atan2(dy,dx),age=Math.max(0,time-projectile.launchAt),frame=body.frames[Math.floor(age*(body.frameRate??8))%body.frames.length];
+   // A lobbed body faces along its on-screen arc, so the climb and fall read in its heading.
+   const screenDy=projectile.lobbed?dy-(lift(projectile.x,projectile.y)-lift(projectile.previousX,projectile.previousY)):dy;
+   const heading=Math.atan2(screenDy,dx),frame=body.frames[Math.floor(age*(body.frameRate??8))%body.frames.length];
    const rotation=visual.orient==='upright'?0:visual.orient==='spin'&&!reduced?heading+(visual.spin??0)*age:heading;
-   const size=body.size*(visual.pulse&&!reduced?1+visual.pulse*Math.sin(age*9):1);
-   sprite.setActive(true).setVisible(true).setAlpha(1).setTint(body.tint??0xffffff).setPosition(x,y).setDisplaySize(size,size).setDepth(groundY+35).setRotation(rotation).setFrame(frame);
+   const peak=Math.max(1,projectile.arcHeight??1),elevation=projectile.lobbed?height/peak:0;
+   // Depth cue: a lobbed body grows slightly near the top of its arc. Kept under reduced motion: it is information.
+   const size=body.size*(1+.18*elevation)*(visual.pulse&&!reduced?1+visual.pulse*Math.sin(age*9):1);
+   sprite.setActive(true).setVisible(true).setAlpha(1).setTint(body.tint??0xffffff).setPosition(x,y).setDisplaySize(size,size).setDepth(groundY+35+height).setRotation(rotation).setFrame(frame);
+   if(projectile.lobbed)this.syncShadow(projectile,x,groundY,body.size,elevation);
    const trail=visual.trail;
    if(trail&&!reduced&&this.scene.textures.exists(vfxTexture(trail.asset))){
     const length=Math.hypot(dx,dy)||1,ux=dx/length,uy=dy/length,travelled=Math.hypot(x-originX,groundY-originY);
@@ -132,13 +142,27 @@ export class MoveVfxRenderer {
      let ghost=this.trailViews[trailIndex];
      if(!ghost){if(this.trailViews.length>=this.trailCapacity)break;ghost=this.scene.add.sprite(0,0,vfxTexture(trail.asset));this.worldLayer?.add(ghost);ghost.setOrigin(.5).setName('projectile-trail');this.trailViews.push(ghost);}
      trailIndex++;const fade=1-i/(trail.count+1);
-     ghost.setTexture(vfxTexture(trail.asset)).setFrame(trail.frames[0]).setActive(true).setVisible(true).setTint(trail.tint??0xffffff).setAlpha(trail.alpha*fade).setPosition(x-ux*back,y-uy*back).setDisplaySize(trail.size*(.6+.4*fade),trail.size*(.6+.4*fade)).setRotation(heading).setDepth(groundY+34).setData('moveId',projectile.moveId);ghost.texture.setFilter(0);
+     const gx=x-ux*back,gy=groundY-uy*back;
+     ghost.setTexture(vfxTexture(trail.asset)).setFrame(trail.frames[0]).setActive(true).setVisible(true).setTint(trail.tint??0xffffff).setAlpha(trail.alpha*fade).setPosition(gx,gy-14-(projectile.lobbed?lift(gx,gy):0)).setDisplaySize(trail.size*(.6+.4*fade),trail.size*(.6+.4*fade)).setRotation(heading).setDepth(groundY+34).setData('moveId',projectile.moveId);ghost.texture.setFilter(0);
     }
    }
   }
   for(let i=trailIndex;i<this.trailViews.length;i++){const ghost=this.trailViews[i];if(ghost.visible)ghost.setVisible(false).setActive(false);}
   this.trailActive=trailIndex;
   for(const [id,sprite] of this.projectileViews)if(!alive.has(id)){sprite.setVisible(false).setActive(false);this.projectileViews.delete(id);this.freeProjectiles.push(sprite);}
+  for(const [id,views] of this.shadowViews)if(!alive.has(id)){views.shadow.setVisible(false);views.marker.setVisible(false);this.shadowViews.delete(id);this.freeShadows.push(views);}
+ }
+ /** Ground shadow under a lobbed body (shrinks and fades as it climbs) and a faint landing ring. */
+ private syncShadow(projectile:ProjectileRenderState,x:number,groundY:number,bodySize:number,elevation:number){
+  let views=this.shadowViews.get(projectile.id);
+  if(!views){
+   views=this.freeShadows.pop();
+   if(!views){if(this.shadowViews.size>=this.projectileCapacity)return;views={shadow:this.scene.add.ellipse(0,0,10,5,0x0b1408,.4),marker:this.scene.add.ellipse(0,0,10,5)};views.marker.setFillStyle();this.worldLayer?.add([views.shadow,views.marker]);views.shadow.setName('projectile-shadow');views.marker.setName('projectile-landing');}
+   this.shadowViews.set(projectile.id,views);
+  }
+  const width=bodySize*.62*(1-.4*elevation);
+  views.shadow.setVisible(true).setPosition(x,groundY).setDisplaySize(width,width*.45).setFillStyle(0x0b1408,.42*(1-.45*elevation)).setDepth(groundY+1).setData('projectileId',projectile.id);
+  if(projectile.landX!==undefined&&projectile.landY!==undefined){const ring=bodySize*.7;views.marker.setVisible(true).setPosition(projectile.landX,projectile.landY).setDisplaySize(ring,ring*.45).setStrokeStyle(2,0xfff1b8,.28+.3*(1-elevation)).setDepth(projectile.landY+1).setData('projectileId',projectile.id);}
  }
  private add(event:AttackEvent,profile:MoveVfxProfile,asset:string,time:number,index:number,count:number,reduced:boolean,delay=0){
   if(this.active.length>=this.capacity||!this.scene.textures.exists(vfxTexture(asset)))return;
@@ -165,6 +189,6 @@ export class MoveVfxRenderer {
    e.sprite.setPosition(x,y).setDisplaySize(size,size).setRotation(rotation).setFrame(effectFrame(e,t)).setDepth(y+35).setAlpha(Math.min(1,(1-t)*4)).setVisible(true);
   }
  }
- get diagnostics(){return{active:this.active.length,pooled:this.free.length,created:this.created,capacity:this.capacity,emitted:this.emitted,culled:this.culled,projectileActive:this.projectileViews.size,projectilePooled:this.freeProjectiles.length,projectileCreated:this.projectileCreated,projectileCapacity:this.projectileCapacity,trailActive:this.trailActive,trailCreated:this.trailViews.length,trailCapacity:this.trailCapacity};}
- destroy(){for(const e of this.active)e.sprite.destroy();for(const sprite of this.free)sprite.destroy();for(const sprite of this.projectileViews.values())sprite.destroy();for(const sprite of this.freeProjectiles)sprite.destroy();for(const ghost of this.trailViews)ghost.destroy();this.trailViews=[];this.trailActive=0;this.active=[];this.free=[];this.created=0;this.projectileViews.clear();this.freeProjectiles=[];this.projectileCreated=0;}
+ get diagnostics(){return{active:this.active.length,pooled:this.free.length,created:this.created,capacity:this.capacity,emitted:this.emitted,culled:this.culled,projectileActive:this.projectileViews.size,shadowActive:this.shadowViews.size,projectilePooled:this.freeProjectiles.length,projectileCreated:this.projectileCreated,projectileCapacity:this.projectileCapacity,trailActive:this.trailActive,trailCreated:this.trailViews.length,trailCapacity:this.trailCapacity};}
+ destroy(){for(const e of this.active)e.sprite.destroy();for(const sprite of this.free)sprite.destroy();for(const sprite of this.projectileViews.values())sprite.destroy();for(const sprite of this.freeProjectiles)sprite.destroy();for(const ghost of this.trailViews)ghost.destroy();for(const views of [...this.shadowViews.values(),...this.freeShadows]){views.shadow.destroy();views.marker.destroy();}this.shadowViews.clear();this.freeShadows=[];this.trailViews=[];this.trailActive=0;this.active=[];this.free=[];this.created=0;this.projectileViews.clear();this.freeProjectiles=[];this.projectileCreated=0;}
 }

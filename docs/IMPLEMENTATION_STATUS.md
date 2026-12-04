@@ -13,8 +13,12 @@ Anything not listed under "Implemented" should be treated as not done.
   - Bulbasaur → Ivysaur → Venusaur
   - Charmander → Charmeleon → Charizard
   - Squirtle → Wartortle → Blastoise
-- **Weedle line.** Records exist for Weedle → Kakuna → Beedrill. Weedle is added to the save's unlocked
-  list after the Viridian Forest boss. Its playability was not re-verified in this pass.
+- **Weedle line (unlockable).** Weedle → Kakuna (level 7) → Beedrill (level 10). Defeating the Viridian
+  Forest Beedrill adds Weedle to the save. Character Selection then shows it as unlocked and selectable,
+  with Tackle as its starting move. Verified in this pass: a browser test starts a real Weedle run, which
+  attacks, defeats enemies, levels up and evolves with the matching sprite and no console errors. Unit
+  tests cover the unlock and both evolutions. Its learnset is only Tackle and Poison Powder; a fuller
+  Weedle-line moveset is not part of this release.
 - **Character Selection** shows registered base forms only. The Pokédex shows the numbered
   151-species grid with discoveries.
 
@@ -51,10 +55,17 @@ Twelve moves are real travelling bodies whose damage resolves only on contact:
 Their behaviour includes:
 
 - Swept, tunnel-free enemy contact with a grid broad phase.
-- Terrain stops at cliffs and solid props; shots fly over water.
+- Measured per-species enemy hitboxes, scaled by elite/boss draw size, used consistently by projectile
+  contact, targeting and area effects. A `?debug=1` view draws them.
+- One terrain rule for player and enemy shots: over water, stopped by cliffs and solid props, with
+  per-move and per-source overrides.
+- Lobbed Seed Bomb and Sludge Bomb: they arc to the target's position over a ground shadow and detonate
+  on landing. Energy Ball stays a straight explosive.
+- Optional per-move knockback (Seed Bomb, Energy Ball, Dragon Rage, Sludge Bomb). Bosses and elites
+  resist it, it never pushes through terrain, and a 0.4 s immunity prevents pinning.
 - Turn-limited homing.
 - Piercing with each enemy hit at most once per shot.
-- Explosives that detonate at an enemy, a wall or the end of their range.
+- Straight explosives that detonate at an enemy, a wall or the end of their range.
 - A cap of 256 flights.
 - Move-specific silhouettes, trails and contact bursts.
 
@@ -101,33 +112,36 @@ These results are for the v0.5.1 working tree.
 | Check | Command | Result |
 | --- | --- | --- |
 | Typecheck | `pnpm typecheck` (`tsc --noEmit`) | Clean |
-| Unit tests | `pnpm test` (`vitest run`) | 36 files, 577 tests passing |
+| Unit tests | `pnpm test` (`vitest run`) | 37 files, 602 tests passing |
 | Production build | `pnpm build` | Succeeds. Vite warns that the main bundle is over 500 kB. |
-| Browser tests | `npx playwright test -c playwright.chrome.local.config.ts` | 118 tests: 113 passed, 5 failed. All 5 failures are pre-existing or environmental; see below. |
+| Browser tests | `npx playwright test` | 122 tests, 122 passed, in 6.0 minutes (bundled Chromium, 4 workers) |
 
-**Browser-test environment.** Playwright's bundled browsers were not installed on the validating
-machine. The suite was run against the installed Google Chrome through
-`playwright.chrome.local.config.ts`, which reuses `playwright.config.ts` with `channel: 'chrome'`.
-Three recording tests need Playwright's ffmpeg binary, which was not installed, so they could not run.
-Installing it (`npx playwright install ffmpeg chromium`) downloads files and was not done without
-approval.
+**Browser-test environment.** Playwright's bundled Chromium, headless shell and ffmpeg are installed,
+so the recording tests run. `playwright.config.ts` now fixes `workers: 4`. Playwright's default (half the
+CPU cores, 16 on the validating machine) starved each WebGL game loop. Under that load, tests that slept
+for a fixed time and then asserted state failed depending on order, and some browsers crashed. The
+separate Chrome-channel config was removed.
 
-The other two failures are in `e2e/game.spec.ts`:
+**Order-dependent failures fixed at their root.** The two `e2e/game.spec.ts` failures ("no enemies yet",
+"`hpLayout` not ready") were fixed by waiting for the scene's simulated time and readiness instead of
+fixed sleeps. The dense-combat healing check in `e2e/v050MoveSystem.spec.ts` now arms and steps the
+moves inside one paused block and measures Synthesis's own HP change, instead of racing live frames. No
+test was skipped, no assertion weakened and no timeout raised.
 
-- "menu to deterministic Viridian Forest run": no enemies had spawned yet when the check ran.
-- "grounding … pond boundary": `hpLayout` was not ready yet.
+**Stress and replay.** These are part of the unit suite:
 
-Both fail in the same way at the previous commit (`faa3152`) during a full-suite run. Both pass when
-`game.spec.ts` runs on its own (10/10), so they depend on timing and test order and were not caused by
-this change. Every projectile spec passes, including `projectileContact` (2/2) and
-`projectileShowcase` (5/5).
+- 256 flights against 600 enemies: 3.4 ms per tick, peak 5,433 collision tests per tick.
+- 400 enemies with projectile moves for 10 simulated seconds: 0.8 s.
+- Crowded projectile replay, and lobbed plus knockback replay, both reproduce identical state hashes.
+- Landing and contact times match at 20, 30, 60 and 144 Hz.
 
 ## Known limitations
 
 - Most Pokémon have only their imported walk sheets and native action frames. Dedicated hit and
   evolution animation sheets remain an asset-pipeline task.
-- Every enemy uses a radius-14 body for contact and projectile collision, regardless of its sprite size.
-- Enemy projectiles still treat water as solid.
+- Enemy hitboxes are ground-plane circles; hovering species are hit through their ground footprint.
+- Enemy projectiles share the projectile terrain rule but are still point-sampled per step, not swept.
+- Lobbed shots do not lead moving targets.
 - The production bundle is a single chunk over 500 kB.
 
 ## Not implemented

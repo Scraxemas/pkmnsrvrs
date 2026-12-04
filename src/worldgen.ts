@@ -126,13 +126,19 @@ function nearbyDecorations(map:StageMap,x:number,y:number){
 
 function terrainCollision(map:StageMap,x:number,y:number,radius:number){return [[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]].some(([ox,oy])=>[TERRAIN.water,TERRAIN.cliff].includes(terrainAtWorld(map.terrain,x+ox,y+oy) as 2|4));}
 /**
- * Player projectiles fly over water but stop at cliffs, solid props, the ancient tree and
- * nonresident (unloaded) space. Walking collision is unchanged.
+ * Shared projectile terrain rule, for player and enemy shots alike.
+ * - 'flying' (default): passes over water; stopped by cliffs, solid props (trees, rocks, logs),
+ *   the ancient tree and nonresident (unloaded) space.
+ * - 'grounded': as 'flying', and water also stops it (a rolling or skimming body).
+ * Lobbed bodies are airborne and do not sample terrain in flight; their landing point is checked
+ * with the default rule. Walking collision (`collides`) is separate and unchanged.
  */
-export function blocksProjectile(map:StageMap,x:number,y:number,radius:number){
+export type ProjectileTerrain='flying'|'grounded';
+export function blocksProjectile(map:StageMap,x:number,y:number,radius:number,rule:ProjectileTerrain='flying'){
   if(!map.stream&&(x<radius||y<radius||x>map.width-radius||y>map.height-radius))return true;
   if(map.stream&&[[x-radius,y-radius],[x+radius,y+radius]].some(([px,py])=>!chunkAtWorld(map,px,py)))return true;
-  if([[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]].some(([ox,oy])=>terrainAtWorld(map.terrain,x+ox,y+oy)===TERRAIN.cliff))return true;
+  const solid=(t:number)=>t===TERRAIN.cliff||(rule==='grounded'&&t===TERRAIN.water);
+  if([[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]].some(([ox,oy])=>solid(terrainAtWorld(map.terrain,x+ox,y+oy))))return true;
   if(map.landmarks.some(landmark=>landmark.id==='ancient-tree'&&Math.hypot(landmark.x-x,landmark.y-y)<28+radius))return true;
   return nearbyDecorations(map,x,y).some(decoration=>decoration.solid&&Math.hypot(decoration.x-x,decoration.y-y)<decoration.collisionRadius+radius);
 }

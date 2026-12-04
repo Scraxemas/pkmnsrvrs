@@ -118,10 +118,12 @@ for(const viewport of viewports){
   expect(transition).toEqual({type:'evolution',name:'MOVE EVOLUTION',result:'move:sludgeBomb',from:'move:venoshock'});await page.screenshot({path:`${folder}/move-item-cards-${viewport.width}.png`});
   await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').cancelChoices());
   await enemies(page,300,120,true);
-  const health=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.moveSlots.forEach((slot:any)=>slot.nextAttackAt=s.state.time+.05);return s.state.hp;});
-  await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return s.moveVfx.diagnostics.emitted>=5;});await page.waitForTimeout(180);
-  const combat=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{hp:s.state.hp,enemies:s.state.enemies.length,poisoned:s.state.enemies.filter((enemy:any)=>enemy.statuses.some((status:any)=>status.kind==='poison')).length,vfx:s.moveVfx.diagnostics,effects:[...new Set(s.worldLayer.list.filter((child:any)=>child.name==='move-vfx'&&child.active).map((child:any)=>child.getData('moveId')))]};});
-  expect(combat.hp).toBeGreaterThan(health);expect(combat.enemies).toBe(300);expect(combat.poisoned).toBeGreaterThan(0);expect(combat.vfx.created).toBeLessThanOrEqual(192);expect(combat.effects).toEqual(expect.arrayContaining(['powerWhip','synthesis','earthPower','poisonPowder']));
+  // Drive fixed simulation steps instead of sampling after wall-clock time: a nearby Caterpie bites
+  // every step, so net HP after an arbitrary delay depends on machine load, not on Synthesis.
+  const combat=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.scene.manager.pause('game');s.state.moveSlots.forEach((slot:any)=>slot.nextAttackAt=s.state.time+.05);let healed=0;
+   for(let step=0;step<20&&(s.moveVfx.diagnostics.emitted<5||!healed);step++){const before=s.state.hp;s.step();s.syncViews(1);s.moveVfx.update(s.state.time);if(s.state.attacks.some((a:any)=>a.moveId==='synthesis'))healed+=s.state.hp-before;}
+   s.moveVfx.update(s.state.time+.05);s.scene.manager.resume('game');return{healed,hp:s.state.hp,enemies:s.state.enemies.length,poisoned:s.state.enemies.filter((enemy:any)=>enemy.statuses.some((status:any)=>status.kind==='poison')).length,vfx:s.moveVfx.diagnostics,effects:[...new Set(s.worldLayer.list.filter((child:any)=>child.name==='move-vfx'&&child.active).map((child:any)=>child.getData('moveId')))]};});
+  expect(combat.healed).toBeGreaterThan(0);expect(combat.hp).toBeGreaterThan(0);expect(combat.enemies).toBe(300);expect(combat.poisoned).toBeGreaterThan(0);expect(combat.vfx.created).toBeLessThanOrEqual(192);expect(combat.effects).toEqual(expect.arrayContaining(['powerWhip','synthesis','earthPower','poisonPowder']));
   await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').scene.manager.pause('game'));await page.screenshot({path:`${folder}/combat-multiple-effects-${viewport.width}.png`});writeFileSync(`${folder}/combat-audit-${viewport.width}.json`,JSON.stringify({viewport,...combat},null,2));
  });
 }

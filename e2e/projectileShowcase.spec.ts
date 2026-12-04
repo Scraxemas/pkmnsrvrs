@@ -4,7 +4,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 /** v0.5.1 player projectiles in the real renderer: sync, frame contract, pause and run cleanup. */
 const folder='docs/qa/v051';
 const MOVES=['ember','dragonRage','bubble','razorLeaf','magicalLeaf','bulletSeed','seedBomb','acidSpray','sludgeBomb','energyBall','leechSeed','worrySeed'];
-const FEATURED=new Set(['ember','razorLeaf','bulletSeed','sludgeBomb']);
+const FEATURED=new Set(['ember','razorLeaf','bulletSeed','seedBomb','sludgeBomb']);
 
 async function boot(page:Page,reduced=false){
  mkdirSync(folder,{recursive:true});await page.setViewportSize({width:1280,height:720});await page.goto('/?seed=1337');
@@ -17,7 +17,7 @@ async function boot(page:Page,reduced=false){
 /** Fire one move at a small formation, then step the real scene until every flight has ended. */
 async function fire(page:Page,move:string){
  return page.evaluate(async move=>{
-  const sim=await import('/src/simulation.ts' as string),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+  const sim=await import('/src/simulation.ts' as string),arc=await import('/src/projectileArc.ts' as string),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
   s.state.enemies=[];s.state.playerProjectiles=[];s.moveVfx.update(s.state.time+10);sim.spawnSpecies(s.state,'caterpie',3);
   s.state.enemies.forEach((e:any,i:number)=>Object.assign(e,{x:s.state.player.x+190+i*34,y:s.state.player.y+(i-1)*44,hp:1e6,maxHp:1e6,speed:0,baseSpeed:0,statuses:[]}));
   s.state.moveSlots=[{id:move,rank:3,nextAttackAt:s.state.time+.01}];
@@ -28,15 +28,16 @@ async function fire(page:Page,move:string){
     s.syncViews(alpha);s.moveVfx.update(s.state.time);
     for(const p of s.state.playerProjectiles){
      const view=s.worldLayer.list.find((v:any)=>v.name==='player-projectile'&&v.active&&v.getData('projectileId')===p.id);if(!view)continue;
-     const x=p.previousX+(p.x-p.previousX)*alpha,y=p.previousY+(p.y-p.previousY)*alpha-14;
-     frames.push({step,alpha,dx:Math.abs(view.x-x),dy:Math.abs(view.y-y),frame:Number(view.frame.name)});
+     // Lobbed bodies are drawn above their ground position by the shared arc height.
+     const x=p.previousX+(p.x-p.previousX)*alpha,ground=p.previousY+(p.y-p.previousY)*alpha,y=ground-14-arc.projectileHeight(p,x,ground);
+     frames.push({step,alpha,dx:Math.abs(view.x-x),dy:Math.abs(view.y-y),frame:Number(view.frame.name),lift:ground-14-view.y});
     }
    }
    launched||=s.state.playerProjectiles.length>0;
    if(firstImpact<0&&s.state.attacks.some((a:any)=>a.phase==='impact'))firstImpact=step;
    if(launched&&!s.state.playerProjectiles.length&&step>firstImpact+8)break;
   }
-  return{frames,firstImpact,remaining:s.state.playerProjectiles.length,damaged:s.state.enemies.filter((e:any)=>e.hp<1e6||e.statuses.length>0).length,vfx:s.moveVfx.diagnostics};
+  return{peakLift:Math.max(0,...frames.map((f:any)=>f.lift)),frames,firstImpact,remaining:s.state.playerProjectiles.length,damaged:s.state.enemies.filter((e:any)=>e.hp<1e6||e.statuses.length>0).length,vfx:s.moveVfx.diagnostics};
  },move);
 }
 
@@ -48,8 +49,10 @@ for(const reduced of [false,true])test(`all 12 projectile moves stay on their si
   expect(result.frames.every((f:any)=>f.dx<.01&&f.dy<.01),`${move} view/sim sync`).toBe(true);
   expect(result.frames.every((f:any)=>f.frame<2),`${move} flight frames`).toBe(true);
   expect(result.firstImpact,move).toBeGreaterThan(0);expect(result.remaining,move).toBe(0);expect(result.damaged,move).toBeGreaterThan(0);
-  expect(result.vfx.projectileActive,move).toBe(0);if(reduced)expect(result.vfx.trailActive,move).toBe(0);
-  report[move]={samples:result.frames.length,firstImpactStep:result.firstImpact,damaged:result.damaged};
+  expect(result.vfx.projectileActive,move).toBe(0);expect(result.vfx.shadowActive,move).toBe(0);if(reduced)expect(result.vfx.trailActive,move).toBe(0);
+  // Seed Bomb and Sludge Bomb visibly arc (in reduced motion too); every other move stays on the ground line.
+  if(['seedBomb','sludgeBomb'].includes(move))expect(result.peakLift,move).toBeGreaterThan(30);else expect(result.peakLift,move).toBeLessThan(.01);
+  report[move]={samples:result.frames.length,firstImpactStep:result.firstImpact,damaged:result.damaged,peakLift:Math.round(result.peakLift*10)/10};
  }
  writeFileSync(`${folder}/projectile-sync${reduced?'-reduced':''}.json`,JSON.stringify(report,null,2));
 });
