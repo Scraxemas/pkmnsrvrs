@@ -1,8 +1,9 @@
 import {describe,it,expect} from 'vitest';
 import {MOVES,POKEMON} from '../src/content';
 import {BULBASAUR_MOVE_CATALOG} from '../src/data/bulbasaurMoves';
-import {makeState,spawnSpecies,tick,stateHash,playerMovementFactor} from '../src/simulation';
-import {activateProfileMove,applyEnemyStatus,combatTargetLimit,MOVE_COMBAT_PROFILES,stepEnemyMoveStatuses,stepMoveRuntime} from '../src/moveCombat';
+import {makeState,spawnSpecies,tick,stateHash,playerMovementFactor,type AttackEvent} from '../src/simulation';
+import {activateProfileMove,applyEnemyStatus,combatTargetLimit,MOVE_COMBAT_PROFILES,resolveProfileProjectileImpact,stepEnemyMoveStatuses,stepMoveRuntime} from '../src/moveCombat';
+import {isPlayerProjectileMove,stepPlayerProjectiles} from '../src/playerProjectiles';
 import {grantMoveBuff,moveOffenseFactor} from '../src/combatRuntime';
 import {hurtPlayer,moveDamage} from '../src/itemCombat';
 import {aggregateItems} from '../src/items';
@@ -15,6 +16,18 @@ function target(s=state(),dx=40,dy=0,boss=false){
  Object.assign(enemy,{x:s.player.x+dx,y:s.player.y+dy,hp:10000,maxHp:boss?3000:200,speed:0,baseSpeed:0,types:['Normal']});return enemy;
 }
 function cast(id:string,rank=5){const s=state();s.hp=20;s.moveSlots=[{id,rank,starter:true}];const enemy=target(s);s.seed=1;const event=activateProfileMove(s,s.moveSlots[0],MOVES[id],mods);return{s,enemy,event};}
+function settleProjectiles(s:ReturnType<typeof state>){
+ const events:AttackEvent[]=[];
+ for(let frame=0;frame<180&&s.playerProjectiles.length;frame++){
+  // Same handlers as the simulation: contacts resolve on the struck body; explosives that land
+  // (lobbed) or stop without a contact detonate where they stopped.
+  s.time+=dt;stepPlayerProjectiles(s,dt,{
+   contact:(projectile,enemy,x,y)=>{const event=resolveProfileProjectileImpact(s,projectile,enemy,x,y,mods);if(event)events.push(event);},
+   end:(projectile,x,y,reason)=>{if(!projectile.detonates)return;const event=resolveProfileProjectileImpact(s,projectile,undefined,x,y,mods,reason);if(event)events.push(event);},
+  });
+ }
+ expect(s.playerProjectiles).toEqual([]);return events;
+}
 
 describe('v0.5.0 composable combat catalog',()=>{
  it('provides explicit mechanics for the complete exact approved catalog',()=>{
@@ -24,6 +37,7 @@ describe('v0.5.0 composable combat catalog',()=>{
  it.each(BULBASAUR_MOVE_CATALOG)('%s produces its actual damage, status, buff, terrain or recovery effect',id=>{
   const {s,enemy,event}=cast(id);expect(event?.moveId).toBe(id);
   const profile=MOVE_COMBAT_PROFILES[id];
+  if(isPlayerProjectileMove(id)){expect(enemy.hp).toBe(10000);expect(enemy.statuses).toEqual([]);expect(event).toMatchObject({phase:'fire',damage:0,hits:[]});settleProjectiles(s);}
   if(profile.chargeSeconds){expect(event?.phase).toBe('charge');expect(enemy.hp).toBe(10000);s.time=1;stepMoveRuntime(s,dt,mods);expect(s.attacks.some(attack=>attack.phase==='fire'&&attack.moveId===id)).toBe(true);}
   if(MOVES[id].damageClass!=='Status')expect(enemy.hp).toBeLessThan(10000);
   else if(profile.effect)expect(enemy.statuses.some(status=>status.kind===profile.effect)).toBe(true);
@@ -48,18 +62,38 @@ describe('v0.5.0 composable combat catalog',()=>{
 });
 
 describe('distinct targeting and damage identities',()=>{
+ it('delays Leech Seed damage, seeded status and healing until contact',()=>{
+  const s=state(),enemy=target(s,180);s.hp=20;s.seed=1;s.moveSlots=[{id:'leechSeed',rank:5}];
+  const healing=s.combatRuntime.healingTokens,event=activateProfileMove(s,s.moveSlots[0],MOVES.leechSeed,mods)!;
+  expect(event).toMatchObject({damage:0,hits:[],phase:'fire'});expect(enemy.hp).toBe(10000);expect(enemy.statuses).toEqual([]);expect(s.hp).toBe(20);expect(s.combatRuntime.healingTokens).toBe(healing);
+  s.time+=dt;stepPlayerProjectiles(s,dt,(projectile,target,x,y)=>{const impact=resolveProfileProjectileImpact(s,projectile,target,x,y,mods);if(impact)s.attacks.push(impact);});
+  expect(enemy.hp).toBe(10000);expect(enemy.statuses).toEqual([]);expect(s.hp).toBe(20);
+  const hits=settleProjectiles(s);expect(hits).toHaveLength(1);expect(hits[0]).toMatchObject({phase:'impact',animationEligible:false});expect(enemy.hp).toBeLessThan(10000);expect(enemy.statuses.some(status=>status.kind==='seeded')).toBe(true);expect(s.hp).toBeGreaterThan(20);
+ });
+ it('evaluates an exploding seed at contact rather than using the launch target list',()=>{
+  const s=state(),primary=target(s,200),leaving=target(s,210,0),entering=target(s,250,100);s.moveSlots=[{id:'seedBomb',rank:1}];
+  const launch=activateProfileMove(s,s.moveSlots[0],MOVES.seedBomb,mods)!;expect(launch.hits).toEqual([]);expect(primary.hp).toBe(10000);
+  leaving.y=s.player.y+200;entering.x=s.player.x+210;entering.y=s.player.y+20;
+  const impact=settleProjectiles(s)[0];expect(impact.hits).toContain(primary.id);expect(impact.hits).toContain(entering.id);expect(impact.hits).not.toContain(leaving.id);expect(leaving.hp).toBe(10000);
+ });
+ it('does not apply Acid Spray damage or a debuff when a target leaves the straight shot',()=>{
+  const s=state(),enemy=target(s,180);s.moveSlots=[{id:'acidSpray',rank:3}];activateProfileMove(s,s.moveSlots[0],MOVES.acidSpray,mods);
+  enemy.y+=150;expect(settleProjectiles(s)).toEqual([]);expect(enemy.hp).toBe(10000);expect(enemy.statuses).toEqual([]);
+ });
  it('makes physical seeds a rapid multishot and Seed Bomb an area blast',()=>{
   const a=state(),b=state();const single=target(a),primary=target(b),near=target(b,65,15),far=target(b,135,90);
   a.moveSlots=[{id:'bulletSeed',rank:1}];b.moveSlots=[{id:'seedBomb',rank:1}];
   const base=moveDamage(a,MOVES.bulletSeed,single,1,mods).amount;
   const burst=activateProfileMove(a,a.moveSlots[0],MOVES.bulletSeed,mods)!;
-  expect(burst.damage).toBe(base*3);expect(burst.hits).toEqual([single.id]);expect(burst.projectileCount).toBe(3);
+  expect(burst.damage).toBe(0);expect(burst.hits).toEqual([]);expect(burst.projectileCount).toBe(3);expect(single.hp).toBe(10000);
+  const bullets=settleProjectiles(a);expect(bullets.reduce((sum,event)=>sum+event.damage,0)).toBe(base*3);expect(bullets.map(event=>event.hits)).toEqual([[single.id],[single.id],[single.id]]);
   const bomb=activateProfileMove(b,b.moveSlots[0],MOVES.seedBomb,mods)!;
-  expect(bomb.hits).toContain(primary.id);expect(bomb.hits).toContain(near.id);expect(bomb.hits).not.toContain(far.id);
+  expect(bomb.hits).toEqual([]);expect(primary.hp).toBe(10000);const blast=settleProjectiles(b)[0];
+  expect(blast.hits).toContain(primary.id);expect(blast.hits).toContain(near.id);expect(blast.hits).not.toContain(far.id);
  });
  it('turns count-only rank improvements into additional real targets',()=>{
   for(const id of ['magicalLeaf','acidSpray','venoshock','poisonJab','megaDrain']){
-   const hitCounts=[1,3].map(rank=>{const s=state();for(let i=0;i<8;i++)target(s,40+i*2,i%2*4);s.moveSlots=[{id,rank}];return activateProfileMove(s,s.moveSlots[0],MOVES[id],mods)!.hits.length;});
+   const hitCounts=[1,3].map(rank=>{const s=state();for(let i=0;i<8;i++)id==='magicalLeaf'?target(s,Math.cos(i*Math.PI/4)*120,Math.sin(i*Math.PI/4)*120):target(s,40+i*(id==='acidSpray'?20:2),i%2*4);s.moveSlots=[{id,rank}];const launch=activateProfileMove(s,s.moveSlots[0],MOVES[id],mods)!;return isPlayerProjectileMove(id)?new Set(settleProjectiles(s).flatMap(event=>event.hits)).size:launch.hits.length;});
    expect(hitCounts[1],id).toBeGreaterThan(hitCounts[0]);expect(combatTargetLimit(MOVES[id],3)).toBeGreaterThan(combatTargetLimit(MOVES[id],1));
   }
  });

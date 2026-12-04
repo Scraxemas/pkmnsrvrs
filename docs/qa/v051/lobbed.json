@@ -1,0 +1,18 @@
+{
+  "seedBomb": {
+    "airborneHeight": 76,
+    "landing": {
+      "x": 4171.028639018536,
+      "y": 4202.7957290411
+    },
+    "blastHits": 1
+  },
+  "sludgeBomb": {
+    "airborneHeight": 86,
+    "landing": {
+      "x": 4171.028639018536,
+      "y": 4202.7957290411
+    },
+    "blastHits": 1
+  }
+}

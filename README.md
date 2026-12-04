@@ -92,6 +92,13 @@ two-move fusions. Shared ancestry validation prevents obsolete moves from return
 All nine starter forms use native attack actions, with pooled animated combat VFX
 and an expanded [art and gameplay review gallery](docs/qa/v050/index.html).
 
+The [v0.7.3 projectile overhaul](docs/V073_PLAYER_PROJECTILES.md) turns twelve moves
+into real simulated projectiles that deal damage only on swept contact, with
+per-species enemy hitboxes, one terrain rule for player and enemy shots, lobbed
+Seed Bomb and Sludge Bomb, configurable knockback and a `?debug=1` hitbox view.
+It was built as v0.5.1 and integrated with the v0.6.0–v0.7.2 endless forest,
+landmarks and canopy lighting without changing them.
+
 Runs also support a [floating touch/click-and-drag joystick](docs/TOUCH_MOVEMENT.md),
 alongside WASD, arrow keys, and controller left-stick/D-pad movement. Touch or
 left-click empty gameplay space, drag to move at proportional speed, and release
