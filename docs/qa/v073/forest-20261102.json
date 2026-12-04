@@ -1,0 +1,26 @@
+{
+  "mid": {
+    "landmark": "campsite:camp-1",
+    "flights": 7,
+    "bodies": 7,
+    "shadows": 2,
+    "lobbed": 2,
+    "layers": {
+      "ground": 0,
+      "canopy": 0.5,
+      "world": 1,
+      "effects": 2
+    },
+    "bodiesInWorldLayer": true,
+    "canopyObjects": 16,
+    "linearVfx": 0,
+    "vfxCount": 19
+  },
+  "end": {
+    "impacts": 4,
+    "landings": 1,
+    "damaged": 2,
+    "shadows": 1,
+    "lobbed": 1
+  }
+}

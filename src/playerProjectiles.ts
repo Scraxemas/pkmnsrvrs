@@ -49,7 +49,7 @@ export const isPlayerProjectileMove=(id:string)=>!!PLAYER_PROJECTILE_PROFILES[id
  * Captured at launch: move identity, rank, signature flag, flight profile, range, pierce budget,
  * launch time and (for lobbed bodies) the landing point. Evaluated at contact: target typing/defence,
  * held items, masteries, buffs, critical and status rolls (seeded), blast membership and knockback.
- * See docs/V051_PLAYER_PROJECTILES.md.
+ * See docs/V073_PLAYER_PROJECTILES.md.
  */
 export interface PlayerProjectile {
  id:number;moveId:string;rank:number;signature:boolean;

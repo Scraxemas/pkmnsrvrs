@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import {NEAREST_PIXEL_FILTER} from './pixelFiltering';
 import {VFX_ASSETS} from './data/vfxAssets';
 import type {AttackEvent} from './simulation';
 import {projectileHeight} from './projectileArc';
@@ -116,7 +117,7 @@ export class MoveVfxRenderer {
     sprite=this.freeProjectiles.pop();
     if(!sprite&&this.projectileCreated<this.projectileCapacity){this.projectileCreated++;sprite=this.scene.add.sprite(0,0,vfxTexture(body.asset));this.worldLayer?.add(sprite);}
     if(!sprite)continue;this.projectileViews.set(projectile.id,sprite);
-    sprite.setTexture(vfxTexture(body.asset)).setOrigin(.5).setName('player-projectile').setData('projectileId',projectile.id).setData('moveId',projectile.moveId);sprite.texture.setFilter(0);
+    sprite.setTexture(vfxTexture(body.asset)).setOrigin(.5).setName('player-projectile').setData('projectileId',projectile.id).setData('moveId',projectile.moveId);sprite.texture.setFilter(NEAREST_PIXEL_FILTER);
     if(visual.launch&&!reduced){
      const launch=visual.launch,origin={...LAUNCH_EVENT,moveId:projectile.moveId,x:originX,y:originY+2,tx:originX,ty:originY};
      if(this.active.length<this.capacity)this.add(origin,fx(launch.asset,'burst',launch.size,.12,1,{tint:launch.tint,frames:launch.frames}),launch.asset,time,0,1,false);
@@ -143,7 +144,7 @@ export class MoveVfxRenderer {
      if(!ghost){if(this.trailViews.length>=this.trailCapacity)break;ghost=this.scene.add.sprite(0,0,vfxTexture(trail.asset));this.worldLayer?.add(ghost);ghost.setOrigin(.5).setName('projectile-trail');this.trailViews.push(ghost);}
      trailIndex++;const fade=1-i/(trail.count+1);
      const gx=x-ux*back,gy=groundY-uy*back;
-     ghost.setTexture(vfxTexture(trail.asset)).setFrame(trail.frames[0]).setActive(true).setVisible(true).setTint(trail.tint??0xffffff).setAlpha(trail.alpha*fade).setPosition(gx,gy-14-(projectile.lobbed?lift(gx,gy):0)).setDisplaySize(trail.size*(.6+.4*fade),trail.size*(.6+.4*fade)).setRotation(heading).setDepth(groundY+34).setData('moveId',projectile.moveId);ghost.texture.setFilter(0);
+     ghost.setTexture(vfxTexture(trail.asset)).setFrame(trail.frames[0]).setActive(true).setVisible(true).setTint(trail.tint??0xffffff).setAlpha(trail.alpha*fade).setPosition(gx,gy-14-(projectile.lobbed?lift(gx,gy):0)).setDisplaySize(trail.size*(.6+.4*fade),trail.size*(.6+.4*fade)).setRotation(heading).setDepth(groundY+34).setData('moveId',projectile.moveId);ghost.texture.setFilter(NEAREST_PIXEL_FILTER);
     }
    }
   }
@@ -167,7 +168,7 @@ export class MoveVfxRenderer {
  private add(event:AttackEvent,profile:MoveVfxProfile,asset:string,time:number,index:number,count:number,reduced:boolean,delay=0){
   if(this.active.length>=this.capacity||!this.scene.textures.exists(vfxTexture(asset)))return;
   let sprite=this.free.pop();if(!sprite&&this.created<this.capacity){this.created++;sprite=this.scene.add.sprite(0,0,vfxTexture(asset));this.worldLayer?.add(sprite);}if(!sprite)return;
-  sprite.setTexture(vfxTexture(asset),profile.frames?.[0]??0).setVisible(true).setActive(true).setAlpha(1).setTint(profile.tint??0xffffff).setOrigin(.5).setName('move-vfx').setData('moveId',event.moveId);sprite.texture.setFilter(0);
+  sprite.setTexture(vfxTexture(asset),profile.frames?.[0]??0).setVisible(true).setActive(true).setAlpha(1).setTint(profile.tint??0xffffff).setOrigin(.5).setName('move-vfx').setData('moveId',event.moveId);sprite.texture.setFilter(NEAREST_PIXEL_FILTER);
   const target=event.impacts?.[index%(event.impacts?.length||1)];
   this.active.push({sprite,start:time,duration:reduced?Math.min(.35,profile.duration):profile.duration,x:event.x,y:event.y-16,tx:target?.x??event.tx,ty:(target?.y??event.ty)-14,size:profile.size,index,count,angle:Math.atan2(event.ty-event.y,event.tx-event.x),profile,asset,delay,reduced});
  }

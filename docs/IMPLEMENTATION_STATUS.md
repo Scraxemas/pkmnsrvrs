@@ -1,4 +1,4 @@
-# Implementation status (v0.5.1)
+# Implementation status (v0.7.3)
 
 This page describes the current repository, checked against the code and the test suite. The
 per-version reports in this folder hold the detail and the history; this page says what is true now.
@@ -43,7 +43,7 @@ Anything not listed under "Implemented" should be treated as not done.
   cyclone, columns, charge, drain, cloud, beam, radial and support. These provide statuses, buffs,
   terrain zones, charge-ups and recovery.
 
-### Player projectiles (v0.5.1)
+### Player projectiles (v0.5.1, integrated in v0.7.3)
 
 Twelve moves are real travelling bodies whose damage resolves only on contact:
 
@@ -69,7 +69,11 @@ Their behaviour includes:
 - A cap of 256 flights.
 - Move-specific silhouettes, trails and contact bursts.
 
-See [V051_PLAYER_PROJECTILES.md](V051_PLAYER_PROJECTILES.md).
+- Integrated with the v0.7.x streamed forest: shots stop at solid trees, rocks and logs and at
+  unloaded space, pass through landmark set pieces exactly where walking does, and draw in the world
+  layer above the canopy shade with pixel-sharp (NEAREST) textures.
+
+See [V073_PLAYER_PROJECTILES.md](V073_PLAYER_PROJECTILES.md).
 
 ### Items and pickups
 
@@ -84,9 +88,18 @@ See [V051_PLAYER_PROJECTILES.md](V051_PLAYER_PROJECTILES.md).
 
 - **Viridian Forest is the only playable stage.** It streams 64 × 64-tile chunks, built from the run's
   seed. Each run gets a fresh seed; `?seed=` replays one.
-  - The world feels open-ended, with regional groves, ponds, cliffs, campsites and landmarks.
+  - The forest is endless and open (v0.7.0): sparse seeded trees, rocks and logs on grass, with no
+    water, cliffs or maze walls, and regional motifs. Old maze saves migrate without restoring walls.
+  - Terrain and rock polish (v0.7.1) keeps prop footprints apart across chunk seams.
+  - Optional landmarks stream in any direction: campsites, ancient trees and TM caches, drawn as
+    walkable set pieces with one-time discovery banners (v0.7.2).
+  - Procedural canopy lighting (v0.7.2): deterministic rounded shade with sunlit openings and lit
+    landmark patches, set by a canopy intensity setting (default: shaded).
   - Enemies navigate on a shared flow field.
-  - Encounters come in phases, followed by a three-phase Beedrill boss in its own arena.
+  - A 30-minute run (v0.6.0) with encounter phases, four earnable TM field-research rewards, and a
+    three-phase Beedrill boss that arrives near the player with readable windups.
+- **Rendering (v0.6.2).** Pokémon, attack and VFX sprites use NEAREST filtering, and missing pickup,
+  item or prop textures fall back to generated art instead of Phaser's placeholder squares.
 - **Campaign map.** A Kanto map shows 27 locations, each with artwork. Every location except Viridian
   Forest is a labelled preview.
 
@@ -96,7 +109,10 @@ See [V051_PLAYER_PROJECTILES.md](V051_PLAYER_PROJECTILES.md).
   Selection, the Pokédex, Research/Statistics and Settings.
 - **Input.** Menus work with mouse, keyboard and controller. Gameplay supports keyboard, controller and
   touch/pointer drag movement.
-- **Saved settings.** Reduced motion, damage numbers, screen shake and fullscreen state. Reduced motion
+- **HUD.** A compact combat HUD keeps the battlefield clear (v0.6.1); narrow phones get a native-size
+  HTML move and item panel.
+- **Saved settings.** Reduced motion, damage numbers, screen shake, sound effects and volume, canopy
+  intensity and fullscreen state. Reduced motion
   simplifies menu motion and combat effects without changing simulation outcomes.
 
 ### Save system
@@ -107,7 +123,49 @@ See [V051_PLAYER_PROJECTILES.md](V051_PLAYER_PROJECTILES.md).
 
 ## Validation
 
-These results are for the v0.5.1 release branch (`v051-player-projectiles`, code as of `84b0378`).
+### Post-integration (v0.7.3)
+
+These results are for the merged branch (`v051-player-projectiles` merged with `main` at `82351d9`).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck | `pnpm typecheck` (`tsc --noEmit`) | Clean |
+| Unit tests | `pnpm test` (`vitest run`) | 43 files, 636 tests passing (`main` alone: 42 files, 628; new: `tests/v073WorldIntegration.test.ts`, 8) |
+| Production build | `pnpm build` | Succeeds. The main bundle is 1,804.95 kB (449.24 kB gzip); Vite warns that it is over 500 kB. |
+| Production-preview browser tests | `playwright test --config playwright.production.config.ts` | 19 of 19 passed (v0.6.2 diagnostics and sprite sharpness, v0.7.1 rocks, v0.7.2 landmarks and canopy) |
+| Browser tests | `playwright test` (bundled Chromium, 4 workers) | 154 tests: 141 passed, 13 failed, in 5.0 minutes (second run). The first run had 137 passed and 17 failed; the 4 extra failures passed when re-run on their own. |
+
+**The 13 browser failures are pre-existing on `main`.** The same 13 tests also fail on an unmodified
+checkout of `main` at `82351d9`, run with the same 4 workers. They are older specs written for the
+v0.3–v0.5 world and settings, which v0.6.0–v0.7.2 intentionally changed:
+
+- ponds, cliffs, the Beedrill Nest and maze templates in `game.spec.ts` (5 tests), `worldGallery.spec.ts`
+  (2) and `forestStreaming.spec.ts` (1);
+- the settings shape with sound and canopy fields, and the research layout, in `menu.spec.ts` (2);
+- one test each in `v036.spec.ts` (shadows and chunk unloading) and `movementInput.spec.ts` (HUD controls),
+  which fail with the same assertion on `main`;
+- a LINEAR player-sprite filter in `v050MoveSystem.spec.ts` (1), which v0.6.2 made NEAREST.
+
+`main`'s CI runs only the newer subsets, and they all pass here. This integration does not modify or
+skip those older specs; updating them to the v0.7 world is separate work.
+
+**The 4 timing-dependent failures** (first run only) are `game.spec.ts` "menu to deterministic run",
+`items.spec.ts` "baseline, Magnet ranks", `campaign.spec.ts` "completed forest" and
+`characterRoster.spec.ts` "four supported resolutions". All four use fixed `waitForTimeout` sleeps.
+They passed when re-run, and they passed in the second full run.
+
+**Stress and replay** (post-integration):
+
+- 256 flights against 600 enemies: 2.89 ms per tick, peak 5,433 collision tests per tick.
+- 400 enemies with projectile moves for 10 simulated seconds: 0.92 s.
+- Boss volleys and player projectiles in the open streamed forest replay with identical state hashes
+  (new test). The crowded, lobbed and knockback replays and the 20/30/60/144 Hz landing checks still pass.
+- The v0.7.x world-generation, streaming, canopy and landmark suites (`endlessForest`,
+  `forestStreaming`, `forestMilestone`, `v071TerrainPolish`, `v072Canopy`, `v072Landmarks`) all pass.
+
+### Pre-integration (v0.5.1, historical)
+
+These results are for the v0.5.1 branch before the merge (code as of `84b0378`), in the v0.5.0 forest.
 
 | Check | Command | Result |
 | --- | --- | --- |
@@ -143,6 +201,8 @@ test was skipped, no assertion weakened and no timeout raised.
 - Enemy projectiles share the projectile terrain rule but are still point-sampled per step, not swept.
 - Lobbed shots do not lead moving targets.
 - The production bundle is a single chunk over 500 kB.
+- Thirteen older browser specs (written for the v0.3–v0.5 world and settings) fail on `main` as well as
+  here; see [Validation](#validation). `main`'s CI runs only the newer browser subsets.
 - Evolution resets max HP to the new form's base value (`evolveTo` in `src/simulation.ts`), discarding
   the max HP gained from earlier level-ups. Current HP shifts by the max-HP difference, which is positive
   for every evolution in the current roster under normal progression.
@@ -155,7 +215,7 @@ test was skipped, no assertion weakened and no timeout raised.
   previews only).
 - The full Charmander and Squirtle movesets (the equivalent of the Bulbasaur family's 43 moves).
 - Caterpie or any other new playable family.
-- Audio.
+- Music. (Gameplay sound effects are synthesized Web Audio cues since v0.6.0.)
 - Multiplayer.
 - Resuming a run mid-way.
 - The full achievement reward UI.

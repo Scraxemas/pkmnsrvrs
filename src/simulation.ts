@@ -60,26 +60,47 @@ export function spawnSpecies(state:SimState,species:string,count=1,elite=false,b
  }
  state.seed=rng.seed;
 }
-/** The timed finale takes place in the authored, protected Beedrill clearing. */
+/** At 30:00 the boss arrives near the player, wherever they explored. */
 export function beginBossEncounter(state:SimState){
  if(state.bossSpawned)return false;
- const arena=state.world.bossArena,x=arena.x+arena.width/2,y=arena.y+arena.height/2;
- Object.assign(state.player,{x,y:y+170,vx:0,vy:0});syncWorldChunks(state.world,x,y+170);
+ const {x,y}=state.player;
+ syncWorldChunks(state.world,x,y);
+ // Keep the player exactly where they are; inspect a wide ring for a safe
+ // arrival. Do not force players to visit a nest, arena, or finite map edge.
+ let arrival:{x:number;y:number}|undefined;
+ for(const distance of [320,400,480,560]){
+  if(arrival)break;
+  for(let n=0;n<32;n++){
+   const angle=n*Math.PI/16+(state.seed%17)*.019;
+   const candidate={x:x+Math.cos(angle)*distance,y:y+Math.sin(angle)*distance};
+   if(!collides(state.world,candidate.x,candidate.y,85)){arrival=candidate;break;}
+  }
+ }
+ if(!arrival)return false;
  state.enemies=[];state.projectiles=[];state.playerProjectiles=[];state.hazards=[];
- state.navigation=buildFlowField(state.world,state.player.x,state.player.y,state.navigation.cellSize);state.navigationRebuilds++;
- spawnSpecies(state,'beedrill',1,false,true,{x,y:y-100});
+ state.world.bossArena={x:x-300,y:y-300,width:600,height:600};
+ state.navigation=buildFlowField(state.world,x,y,state.navigation.cellSize);state.navigationRebuilds++;
+ spawnSpecies(state,'beedrill',1,false,true,arrival);
  state.bossSpawned=state.enemies.some(e=>e.boss);return state.bossSpawned;
 }
-export function discoverNearbyForest(state:SimState){
- const stream=state.world.stream;if(!stream)return;
+export function discoverNearbyForest(state:SimState):string[]{
+ const stream=state.world.stream;if(!stream)return [];
+ const discovered:string[]=[];
  for(const landmark of state.world.landmarks){
-  if(!['entrance','pikachu-hollow','beedrill-nest','pewter-exit'].includes(landmark.id)||Math.hypot(landmark.x-state.player.x,landmark.y-state.player.y)>landmark.radius+80)continue;
+  if(Math.hypot(landmark.x-state.player.x,landmark.y-state.player.y)>landmark.radius+80)continue;
+  if(!['entrance','pikachu-hollow','beedrill-nest','pewter-exit'].includes(landmark.id)&&
+   !['campsite:','ancient-tree:','tm-cache:'].some(prefix=>landmark.id.startsWith(prefix)))continue;
   if(landmark.id==='pikachu-hollow'&&!stream.persistent.discoveries.includes('pikachu-encounter')){
    const before=state.enemies.length;spawnSpecies(state,'pikachu',1,true,false,{x:landmark.x,y:landmark.y});
    if(state.enemies.length>before)markWorldDiscovery(state.world,'pikachu-encounter');
   }
-  markWorldDiscovery(state.world,landmark.id);
+  if(markWorldDiscovery(state.world,landmark.id)){
+   discovered.push(landmark.id);
+   if(['campsite:','ancient-tree:','tm-cache:'].some(prefix=>landmark.id.startsWith(prefix)))
+    state.pickups.push({id:++state.eventId,x:state.player.x+20,y:state.player.y+20,kind:'ball',tier:landmark.id.startsWith('tm-cache:')?2:1,value:1});
+  }
  }
+ return discovered;
 }
 export function spawn(state:SimState,count:number,elite=false,boss=false){spawnSpecies(state,boss?'beedrill':elite?'pidgeotto':'caterpie',count,elite,boss);}
 export function reachablePickupPosition(state:Pick<SimState,'navigation'|'world'|'player'>,x:number,y:number){
@@ -157,7 +178,28 @@ function enemyAI(state:SimState,e:Entity,dt:number,events:string[],mods:ItemModi
  if(state.world.stream&&!chunkAtWorld(state.world,e.x,e.y)){e.vx=e.vy=0;return;}
  processStatuses(state,e,dt,mods);if(e.hp<=0)return;if(state.time<(e.staggerUntil??0)||e.statuses.some(status=>status.kind==='sleep')){e.vx=e.vy=0;return;}
  const dx=state.player.x-e.x,dy=state.player.y-e.y,d=Math.hypot(dx,dy)||1;e.aiCooldown-=dt;const previousWindup=e.attackWindup;e.attackWindup=Math.max(0,e.attackWindup-dt);
- if(e.boss){const phase=e.hp/e.maxHp>.66?1:e.hp/e.maxHp>.33?2:3;if(phase!==e.phase){e.phase=phase;events.push(`boss-phase:${phase}`);}if(e.aiCooldown<=0){const shots=phase===1?3:phase===2?6:8,base=Math.atan2(dy,dx);for(let i=0;i<shots;i++)fireEnemyProjectile(state,e,base+(i-(shots-1)/2)*.18,130+phase*18);if(phase>=2){for(let i=0;i<(phase===3?3:2);i++){const angle=state.time*.7+i*Math.PI;createGroundHazard(state,'spikes',state.player.x+Math.cos(angle)*75,state.player.y+Math.sin(angle)*75);}}if(phase===3&&state.enemies.length<90)spawnSpecies(state,'weedle',2);e.aiCooldown=2.2-phase*.35;events.push('boss-attack');}}
+ if(e.boss){
+  const phase=e.hp/e.maxHp>.66?1:e.hp/e.maxHp>.33?2:3;
+  const phaseChanged=phase!==e.phase;
+  if(phaseChanged){
+   // Discard a pending volley on phase transition. It must never be released
+   // at the new phase's damage/shot count without a fresh, visible telegraph.
+   e.phase=phase;e.attackWindup=0;e.aiCooldown=Math.max(.35,e.aiCooldown);
+   events.push(`boss-phase:${phase}`);
+  }
+  if(!phaseChanged&&previousWindup>0&&e.attackWindup===0){
+   const shots=phase===1?3:phase===2?6:8,base=Math.atan2(dy,dx);
+   for(let i=0;i<shots;i++)fireEnemyProjectile(state,e,base+(i-(shots-1)/2)*.18,130+phase*18);
+   if(phase>=2)for(let i=0;i<(phase===3?3:2);i++){
+    const angle=state.time*.7+i*Math.PI;
+    createGroundHazard(state,'spikes',state.player.x+Math.cos(angle)*75,state.player.y+Math.sin(angle)*75);
+   }
+   if(phase===3&&state.enemies.length<90)spawnSpecies(state,'weedle',2);
+   e.aiCooldown=2.2-phase*.35;events.push('boss-attack');
+  }else if(!phaseChanged&&e.aiCooldown<=0&&e.attackWindup===0){
+   e.attackWindup=phase===3?.5:.75;events.push('boss-windup');
+  }
+ }
  else if(e.behavior==='ranged'){
   if(previousWindup>0&&e.attackWindup===0){if(fireEnemyProjectile(state,e,Math.atan2(dy,dx),e.species==='pidgey'?125:105)){events.push(`enemy-shot:${e.id}`);if(e.species==='butterfree')createGroundHazard(state,'powder',state.player.x+45,state.player.y);}e.aiCooldown=e.species==='pidgey'?2.6:3.1;}
   else if(e.aiCooldown<=0&&e.attackWindup===0&&hasLineOfSight(state.world,e.x,e.y,state.player.x,state.player.y)){e.attackWindup=e.species==='pidgey'?.42:.58;events.push(`enemy-windup:${e.id}`);}
@@ -172,7 +214,7 @@ function enemyAI(state:SimState,e:Entity,dt:number,events:string[],mods:ItemModi
    e.steeringX=dirX;e.steeringY=dirY;e.steeringUntil=state.time+.2+(e.id%7)*.015;
   }else {dirX=e.steeringX??dirX;dirY=e.steeringY??dirY;}
  }
- if(e.behavior==='defend'&&d>125&&!e.statuses.some(status=>status.kind==='worried'))movement*=.3;if(e.behavior==='charge'&&e.aiCooldown>.8)movement*=1.8;
+ if(e.boss&&e.attackWindup>0)movement*=.2;if(e.behavior==='defend'&&d>125&&!e.statuses.some(status=>status.kind==='worried'))movement*=.3;if(e.behavior==='charge'&&e.aiCooldown>.8)movement*=1.8;
  if(movement<0){dirX=-dirX;dirY=-dirY;movement=-movement;}
  moveEnemy(state,e,dirX,dirY,movement*dt,dt);
  if(d<24)hurtPlayer(state,Math.max(1,8-state.vitamins.iron*.15)*dt,'contact',mods,e);
@@ -213,7 +255,7 @@ export function tick(state:SimState,dt:number,input:{x:number;y:number},legacyMo
  }
  const field=state.navigation,targetChanged=Math.floor(state.player.x/field.cellSize)!==field.targetGridX||Math.floor(state.player.y/field.cellSize)!==field.targetGridY;
  if(field.worldRevision!==(state.world.stream?.revision??0)||(targetChanged&&state.time>=(state.nextNavigationAt??0))){state.navigation=buildFlowField(state.world,state.player.x,state.player.y,field.cellSize);state.navigationRebuilds++;state.nextNavigationAt=state.time+.25;}
- discoverNearbyForest(state);
+ for(const id of discoverNearbyForest(state))events.push('forest-discovery:'+id);
  stepMoveRuntime(state,dt,mods);for(const e of state.enemies)enemyAI(state,e,dt,events,mods);separateEnemies(state,dt);
  stepPlayerProjectiles(state,dt,{
   contact:(p,target,x,y)=>{const impact=MOVE_COMBAT_PROFILES[p.moveId]?resolveProfileProjectileImpact(state,p,target,x,y,mods):resolveLegacyProjectileImpact(state,p,target,x,y,mods);if(impact){state.attacks.push(impact);pushVictims(state,p,impact,x,y);}},

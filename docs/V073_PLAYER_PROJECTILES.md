@@ -1,8 +1,74 @@
-# v0.5.1 — Player projectiles
+# v0.7.3 — Projectile Combat Overhaul & Stabilization
 
 Player projectile moves now travel as real simulated bodies. A launch only starts the character's
 attack animation and creates the flights. Damage, status, healing, kill credit, rewards and every
 other combat effect happen only when the fixed-step simulation detects contact.
+
+**Release history.** This work was developed as v0.5.1 on `v051-player-projectiles` (code as of
+`84b0378`), on top of v0.5.0. Meanwhile `main` shipped v0.6.0–v0.7.2: the 30-minute run polish and
+audio cues, the compact HUD, pixel-sharp sprites, the endless open Viridian Forest, terrain and rock
+polish, landmark set pieces and canopy lighting. For v0.7.3 the branch was merged with `main` at
+`82351d9` and adapted to that architecture; see [Integration with v0.7.2](#integration-with-v072).
+Sections below that describe the design apply unchanged. Measurements are labelled **pre-integration**
+(v0.5.1, `84b0378`) or **post-integration** (v0.7.3).
+
+## Integration with v0.7.2
+
+![v0.7.3: Razor Leaf, Sludge Bomb and Seed Bomb in flight beside a campsite under the default shaded canopy](qa/v073/forest-1337-flight.png)
+
+![v0.7.3: Seed Bomb and Sludge Bomb detonating on an elite Beedrill and Caterpie](qa/v073/forest-1337-impact.png)
+
+![v0.7.3: second seed, mid-flight, with a Seed Bomb landing ring under a Caterpie](qa/v073/forest-20261102-flight.png)
+
+![v0.7.3: canopy Off with reduced motion; arcs, shadows and contacts unchanged, no trails](qa/v073/forest-reduced-motion.png)
+
+![v0.7.3 recording: Venusaur's projectiles in the streamed forest under the canopy](qa/v073/forest-projectiles.gif)
+
+The `docs/qa/v073/` captures come from `e2e/v073ForestProjectiles.spec.ts`, which stages each shot in
+the real v0.7.2 scene beside the nearest campsite or ancient-tree landmark. The `docs/qa/v051/`
+captures further down are kept as the pre-integration record; they were taken in the v0.5.0 forest.
+
+**Conflicts resolved** (four files; each side's intent kept, neither side taken wholesale):
+
+| File | `main` (v0.7.2) | Branch (projectiles) | Resolution |
+| --- | --- | --- | --- |
+| `src/ui/menuData.ts` | `v0.7.2` | `v0.5.1` | `v0.7.3` |
+| `src/moveVfx.ts` | Every VFX texture forced to NEAREST filtering (v0.6.2 sharpness fix) | Flight sprites draw only flight frames | Both: flight frame selection plus NEAREST |
+| `src/simulation.ts` (boss) | The Beedrill boss arrives on a clear ring around the player; no teleport, no arena | Clear player flights on boss transfer | `main`'s in-place arrival, which also clears player flights along with enemy shots and hazards |
+| `src/simulation.ts` (tick) | Forest discovery events each tick | `stepPlayerProjectiles` after enemy movement | Discovery first, then the unchanged projectile step order |
+| `src/main.ts` | Audio cues, TM cache, discovery banners, victory/defeat after research sync | Projectile rendering sync each frame | `main`'s event loop kept intact, with the projectile sync inserted before it |
+
+**Semantic incompatibilities found outside the conflicts:**
+
+1. **Pixel filtering.** Projectile bodies and trail ghosts set LINEAR filtering on their textures. That
+   undid v0.6.2's NEAREST requirement for every `vfx:` sheet as soon as a shot was drawn. Both now use
+   `NEAREST_PIXEL_FILTER` from `src/pixelFiltering.ts`. A browser test checks that no `vfx:` texture is
+   LINEAR after flights render.
+2. **Boss arrival.** With the boss now arriving beside the player, a flight cleared at the transfer
+   would otherwise survive and hit the new boss in its arrival frame. The arrival clears flights, and a
+   unit test checks the player is not moved.
+3. **Landmark ids.** v0.7.x streamed landmarks are prefixed (`campsite:`, `ancient-tree:`, `tm-cache:`)
+   and are walkable, non-blocking set pieces. `blocksProjectile` and walking collision both still check
+   only the exact `ancient-tree` id of the legacy fixed map, so shots pass through set pieces exactly
+   where the player can walk. The solid trees, rocks and logs placed around them still stop shots.
+4. **No water or cliffs.** The open forest has none, and `setWorldTerrain` rejects water and cliff
+   edits. The `flying`/`grounded` difference therefore only applies on other maps and in unit tests.
+   The rule is kept unchanged; no forest geometry was added for it.
+5. **Rendering layers.** Ground terrain is depth 0, canopy shade 0.5, the world layer 1 and screen
+   effects 2. Projectile bodies, lobbed shadows and landing rings live in the world layer, sorted by
+   ground `y` with Pokémon and landmark art, so canopy shade falls on the ground under them and never
+   on top of a shot. A browser test checks the order on two seeds.
+6. **Streaming.** Flights already retire with other transient actors more than 1,600 units from the
+   player. Unloaded chunks block shots, and a flight crossing a chunk seam keeps going as the world
+   re-streams (unit tests).
+7. **Local test runs.** `playwright.config.ts` from `main` starts Vite through `pnpm exec`. The
+   four-worker setting is kept, and the config is unchanged.
+
+**Unchanged by the merge:** canopy generation and its settings, landmark presentation and discovery,
+regional generation, the 30-minute pacing, research rewards, audio, HUD layout, save version 2 and its
+migrations, controls and accessibility settings. No balance values changed on either side.
+
+## Pre-integration captures (v0.5.1)
 
 ![Ember, Razor Leaf, Bullet Seed, Seed Bomb and Sludge Bomb: launch, travel, impact](qa/v051/featured-launch-travel-impact.png)
 
@@ -16,7 +82,7 @@ other combat effect happen only when the fixed-step simulation detects contact.
 
 ![Debug view (?debug=1): species hitboxes in orange, the player body in green, projectiles in white/yellow](qa/v051/hitboxes-debug.png)
 
-The `docs/qa/v051/` captures come from `e2e/projectileShowcase.spec.ts` and `e2e/v051Refinement.spec.ts`.
+The pre-integration `docs/qa/v051/` captures above come from `e2e/projectileShowcase.spec.ts` and `e2e/v051Refinement.spec.ts`.
 There are launch, travel and impact frames for Ember, Razor Leaf, Bullet Seed, Seed Bomb and Sludge Bomb,
 a travel frame for every move, mid-arc and landing frames for both lobbed moves, the hitbox debug view, and
 an animated recording of the three explosives stepped through the real renderer.
@@ -199,6 +265,8 @@ One rule now covers player and enemy shots: `blocksProjectile(map, x, y, radius,
 - **Lobbed shots** are airborne and ignore terrain in flight. Only their landing point is checked; see
   below.
 - **Walking collision** (`collides`) is untouched and still treats water and cliffs as solid.
+- **v0.7.x open forest.** The endless forest has no water or cliffs, so there both rules behave the
+  same: solid trees, rocks and logs and unloaded space stop shots; landmark set pieces do not.
 
 ## Lobbed trajectories
 
@@ -275,7 +343,7 @@ nothing, exactly as before.
 | Situation | Behaviour |
 | --- | --- |
 | Pause, level-up and reward cards | The game scene pauses, so neither the simulation nor flights advance. On resume they continue on the same path (browser test). |
-| Boss arena transfer | `beginBossEncounter` clears all flights. Beedrill's later phase changes do not need to. |
+| Boss arrival | `beginBossEncounter` clears all flights when the Beedrill boss arrives beside the player (v0.7.x; earlier it teleported the player to an arena). Its later phase changes do not need to. |
 | Evolution, upgrades, fusion | In-flight shots keep the move and rank they were fired with (unit test). |
 | Victory, defeat, return to menu | The game scene's shutdown destroys every projectile, trail and effect sprite. A new run starts with an empty flight list and a fresh renderer (browser test). |
 | Cap | At most 256 simultaneous flights; launches beyond that are dropped, never queued. At most 24 shots per activation. |
@@ -311,8 +379,10 @@ nothing, exactly as before.
 ## Performance
 
 These timings are from Vitest on the development machine, so treat them as relative, not absolute.
+Post-integration numbers are in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md#validation); the
+table below is the pre-integration (v0.5.1) record.
 
-| Scenario | Result |
+| Scenario | Result (pre-integration) |
 | --- | --- |
 | 256-flight cap saturated (Bullet Seed, Razor Leaf, Magical Leaf, Sludge Bomb at rank 5) against 600 enemies, 90 ticks | 2.9–3.4 ms per tick including enemy AI, after the hitbox, lobbed and knockback changes; peak 5,433 enemy collision tests per tick (an exhaustive sweep would need ≥ 153,600) |
 | Existing 400-enemy projectile-heavy battle, 10 simulated seconds (includes lobbed Seed Bomb and Sludge Bomb) | 440–800 ms in total across runs |
@@ -379,6 +449,23 @@ with reduced motion on and off) and `e2e/projectileShowcase.spec.ts`. The showca
 - The `?debug=1` hitbox view, including a boss drawn at ×1.38 of the same species' radius.
 - A real Weedle run that attacks, defeats enemies, levels and evolves without console errors.
 
+v0.7.3 adds projectile × world regression tests. `tests/v073WorldIntegration.test.ts` (8 tests) runs in
+the default streamed forest:
+
+- A straight shot stops at a solid forest tree or rock exactly where walking is blocked; a lobbed Seed
+  Bomb arcs over the same tree and hits the enemy behind it.
+- Landmark set pieces are non-blocking for shots, matching walking collision.
+- No water or cliffs appear in the forest, even from rejected legacy terrain edits, so `grounded` and
+  `flying` agree everywhere there.
+- A flight crosses a chunk seam while the player moves and the world re-streams.
+- Unloaded space stops shots, and flights left far behind are retired.
+- The boss arrival clears flights without moving the player.
+- Boss volleys and player projectiles replay deterministically together.
+
+`e2e/v073ForestProjectiles.spec.ts` (3 tests) checks, in the real scene on two seeds and with the
+canopy Off under reduced motion: layer order (ground < canopy < world), projectiles in the world layer,
+one shadow per lobbed flight, NEAREST filtering on every `vfx:` texture, and landings that deal damage.
+
 Validation results are listed in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md#validation).
 
 ## Remaining limitations
@@ -398,5 +485,7 @@ Validation results are listed in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATU
 - Evolution resets max HP to the new form's base value, discarding max HP gained from level-ups. This
   predates v0.5.1 and was found while verifying Weedle; it is not changed here.
 - The production bundle is still a single chunk over 500 kB (Vite warning).
+- Thirteen older browser specs fail on `main` as well as on this branch (see
+  [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md#validation)); they are outside this integration.
 - Charmander and Squirtle still have only their legacy projectile moves (Ember, Dragon Rage, Bubble).
   Their full movesets are not part of this release.
