@@ -107,7 +107,7 @@ See [V051_PLAYER_PROJECTILES.md](V051_PLAYER_PROJECTILES.md).
 
 ## Validation
 
-These results are for the v0.5.1 working tree.
+These results are for the v0.5.1 release branch (`v051-player-projectiles`, code as of `84b0378`).
 
 | Check | Command | Result |
 | --- | --- | --- |
@@ -143,6 +143,11 @@ test was skipped, no assertion weakened and no timeout raised.
 - Enemy projectiles share the projectile terrain rule but are still point-sampled per step, not swept.
 - Lobbed shots do not lead moving targets.
 - The production bundle is a single chunk over 500 kB.
+- Evolution resets max HP to the new form's base value (`evolveTo` in `src/simulation.ts`), discarding
+  the max HP gained from earlier level-ups. Current HP shifts by the max-HP difference, which is positive
+  for every evolution in the current roster under normal progression.
+- Older melee, beam and charge pushes keep fixed distances and do not use the shared knockback
+  resistance and immunity rules.
 
 ## Not implemented
 

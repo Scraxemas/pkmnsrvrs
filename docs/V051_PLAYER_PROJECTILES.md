@@ -4,7 +4,7 @@ Player projectile moves now travel as real simulated bodies. A launch only start
 attack animation and creates the flights. Damage, status, healing, kill credit, rewards and every
 other combat effect happen only when the fixed-step simulation detects contact.
 
-![Ember, Razor Leaf, Bullet Seed and Sludge Bomb: launch, travel, impact](qa/v051/featured-launch-travel-impact.png)
+![Ember, Razor Leaf, Bullet Seed, Seed Bomb and Sludge Bomb: launch, travel, impact](qa/v051/featured-launch-travel-impact.png)
 
 ![All twelve projectile moves in flight](qa/v051/all-moves-travel.png)
 
@@ -392,5 +392,8 @@ Validation results are listed in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATU
   fixed distances and do not use the resistance or immunity rules.
 - Enemy shots use the shared terrain rule but are still point-sampled once per step (not swept), as
   before; a very fast enemy shot could pass a thin prop corner.
+- Evolution resets max HP to the new form's base value, discarding max HP gained from level-ups. This
+  predates v0.5.1 and was found while verifying Weedle; it is not changed here.
+- The production bundle is still a single chunk over 500 kB (Vite warning).
 - Charmander and Squirtle still have only their legacy projectile moves (Ember, Dragon Rage, Bubble).
   Their full movesets are not part of this release.
