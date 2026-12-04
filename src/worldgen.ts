@@ -125,6 +125,17 @@ function nearbyDecorations(map:StageMap,x:number,y:number){
 }
 
 function terrainCollision(map:StageMap,x:number,y:number,radius:number){return [[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]].some(([ox,oy])=>[TERRAIN.water,TERRAIN.cliff].includes(terrainAtWorld(map.terrain,x+ox,y+oy) as 2|4));}
+/**
+ * Player projectiles fly over water but stop at cliffs, solid props, the ancient tree and
+ * nonresident (unloaded) space. Walking collision is unchanged.
+ */
+export function blocksProjectile(map:StageMap,x:number,y:number,radius:number){
+  if(!map.stream&&(x<radius||y<radius||x>map.width-radius||y>map.height-radius))return true;
+  if(map.stream&&[[x-radius,y-radius],[x+radius,y+radius]].some(([px,py])=>!chunkAtWorld(map,px,py)))return true;
+  if([[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]].some(([ox,oy])=>terrainAtWorld(map.terrain,x+ox,y+oy)===TERRAIN.cliff))return true;
+  if(map.landmarks.some(landmark=>landmark.id==='ancient-tree'&&Math.hypot(landmark.x-x,landmark.y-y)<28+radius))return true;
+  return nearbyDecorations(map,x,y).some(decoration=>decoration.solid&&Math.hypot(decoration.x-x,decoration.y-y)<decoration.collisionRadius+radius);
+}
 export function collides(map:StageMap,x:number,y:number,radius=16){
   if(!map.stream&&(x<radius||y<radius||x>map.width-radius||y>map.height-radius))return true;
   // Treat nonresident cells as solid. Collision reads never generate terrain.

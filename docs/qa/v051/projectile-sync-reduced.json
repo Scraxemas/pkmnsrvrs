@@ -1,0 +1,62 @@
+{
+  "ember": {
+    "samples": 38,
+    "firstImpactStep": 9,
+    "damaged": 2
+  },
+  "dragonRage": {
+    "samples": 20,
+    "firstImpactStep": 10,
+    "damaged": 1
+  },
+  "bubble": {
+    "samples": 230,
+    "firstImpactStep": 20,
+    "damaged": 3
+  },
+  "razorLeaf": {
+    "samples": 36,
+    "firstImpactStep": 9,
+    "damaged": 1
+  },
+  "magicalLeaf": {
+    "samples": 82,
+    "firstImpactStep": 12,
+    "damaged": 3
+  },
+  "bulletSeed": {
+    "samples": 66,
+    "firstImpactStep": 8,
+    "damaged": 3
+  },
+  "seedBomb": {
+    "samples": 26,
+    "firstImpactStep": 13,
+    "damaged": 2
+  },
+  "acidSpray": {
+    "samples": 28,
+    "firstImpactStep": 11,
+    "damaged": 1
+  },
+  "sludgeBomb": {
+    "samples": 28,
+    "firstImpactStep": 14,
+    "damaged": 2
+  },
+  "energyBall": {
+    "samples": 26,
+    "firstImpactStep": 13,
+    "damaged": 1
+  },
+  "leechSeed": {
+    "samples": 22,
+    "firstImpactStep": 11,
+    "damaged": 1
+  },
+  "worrySeed": {
+    "samples": 54,
+    "firstImpactStep": 13,
+    "damaged": 2
+  }
+}

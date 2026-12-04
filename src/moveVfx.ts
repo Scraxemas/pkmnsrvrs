@@ -1,9 +1,19 @@
 import type Phaser from 'phaser';
 import {VFX_ASSETS} from './data/vfxAssets';
 import type {AttackEvent} from './simulation';
+import {PROJECTILE_VISUALS,sprite,type ProjectileSprite,type ProjectileVisual} from './projectileVisuals';
+
+/** Ground-space positions come from collision simulation, never VFX easing. */
+export interface ProjectileRenderState {
+ id:number;moveId:string;x:number;y:number;previousX:number;previousY:number;launchAt:number;
+ originX?:number;originY?:number;vx?:number;vy?:number;
+}
+const LAUNCH_EVENT:AttackEvent={id:0,moveId:'',kind:'projectile',type:'Normal',x:0,y:0,tx:0,ty:0,radius:0,hits:[],damage:0};
 
 export type VfxMotion='travel'|'slash'|'cross'|'sweep'|'orbit'|'burst'|'beam'|'cloud'|'drain'|'aura'|'roots';
-export interface MoveVfxProfile {asset:string;motion:VfxMotion;size:number;duration:number;count:number;tint?:number;impact?:string;spin?:number;anchor?:'target';}
+export interface MoveVfxProfile {asset:string;motion:VfxMotion;size:number;duration:number;count:number;tint?:number;impact?:string;spin?:number;anchor?:'target';
+ /** Restrict an effect to part of its sheet (e.g. burst frames 2-3). */
+ frames?:readonly number[];}
 const fx=(asset:string,motion:VfxMotion,size:number,duration=.5,count=1,extra:Partial<MoveVfxProfile>={}):MoveVfxProfile=>({asset,motion,size,duration,count,...extra});
 /** Explicit compositions distinguish material, silhouettes, direction and pacing. */
 export const MOVE_VFX_PROFILES:Readonly<Record<string,MoveVfxProfile>>={
@@ -18,14 +28,14 @@ export const MOVE_VFX_PROFILES:Readonly<Record<string,MoveVfxProfile>>={
  acidSpray:fx('poison','travel',35,.48,4,{impact:'poison'}),venoshock:fx('toxicWave','burst',110,.46,2,{impact:'slash'}),
  sludgeBomb:fx('poison','travel',78,.65,1,{impact:'toxicWave'}),toxic:fx('toxicWave','cloud',75,1.4,5,{tint:0xbb71dd}),
  megaDrain:fx('drain','drain',48,.72,3),gigaDrain:fx('drain','drain',72,.95,6,{impact:'bloom'}),
- takeDown:fx('impact','travel',115,.36,3,{impact:'ground'}),bodySlam:fx('impact','burst',175,.6,4,{impact:'ground'}),
+ takeDown:fx('impact','burst',115,.36,3,{impact:'ground'}),bodySlam:fx('impact','burst',175,.6,4,{impact:'ground'}),
  petalDance:fx('petal','orbit',52,1.15,7,{spin:8}),petalBlizzard:fx('petal','orbit',88,1.3,12,{impact:'leaf',spin:12}),
  energyBall:fx('grassEnergy','travel',76,.62,1,{impact:'bloom',spin:3}),sunnyDay:fx('bloom','aura',136,1.2,1,{tint:0xffd27c}),
  solarBeam:fx('beam','beam',130,1.15,1,{impact:'bloom'}),sludgeWave:fx('toxicWave','burst',230,1.1,6,{impact:'poison'}),
  synthesis:fx('bloom','aura',86,.95,3),grassyTerrain:fx('leaf','roots',95,1.4,5,{impact:'bloom'}),ingrain:fx('root','roots',105,1.4,6,{impact:'bloom'}),
- grassKnot:fx('vine','roots',98,.7,3,{anchor:'target'}),grassyGlide:fx('leaf','travel',92,.3,2,{impact:'slash'}),trailblaze:fx('leaf','sweep',110,.45,3,{impact:'aura'}),
+ grassKnot:fx('vine','roots',98,.7,3,{anchor:'target'}),grassyGlide:fx('leaf','slash',92,.3,2,{impact:'slash'}),trailblaze:fx('leaf','sweep',110,.45,3,{impact:'aura'}),
  grassPledge:fx('root','roots',100,.8,5,{impact:'aura',anchor:'target'}),frenzyPlant:fx('root','roots',175,1.2,8,{impact:'ground'}),
- poisonJab:fx('slash','travel',85,.32,1,{tint:0xb57ce0,impact:'poison'}),earthPower:fx('ground','roots',110,.85,4,{impact:'impact',anchor:'target'}),
+ poisonJab:fx('slash','slash',85,.32,1,{tint:0xb57ce0,impact:'poison'}),earthPower:fx('ground','roots',110,.85,4,{impact:'impact',anchor:'target'}),
  earthquake:fx('ground','burst',210,1,7),growl:fx('aura','burst',105,.6,3,{tint:0xf1d8b0}),growth:fx('leaf','aura',85,.9,4,{impact:'bloom'}),
  sleepPowder:fx('poison','cloud',80,1.2,4,{tint:0xa7c0f5}),sweetScent:fx('petal','cloud',80,1.15,4),
  worrySeed:fx('seed','travel',38,.6,3,{impact:'aura'}),protect:fx('aura','aura',115,.75,1,{tint:0xb5ebff}),
@@ -34,14 +44,30 @@ export const MOVE_VFX_PROFILES:Readonly<Record<string,MoveVfxProfile>>={
 
 export const vfxTexture=(asset:string)=>`vfx:${asset}`;
 export function preloadMoveVfx(scene:Phaser.Scene){for(const [id,asset] of Object.entries(VFX_ASSETS))if(!scene.textures.exists(vfxTexture(id)))scene.load.spritesheet(vfxTexture(id),`${import.meta.env.BASE_URL}${asset.path}`,{frameWidth:asset.frameWidth,frameHeight:asset.frameHeight});}
+/** Fallback for future projectile moves without a hand-made entry: still flight-frame only. */
+export function projectileVisual(moveId:string):ProjectileVisual|undefined {
+ const known=PROJECTILE_VISUALS[moveId];if(known)return known;
+ const profile=MOVE_VFX_PROFILES[moveId];if(!profile)return;
+ return{body:sprite(profile.asset,[1],Math.max(20,profile.size*.6),profile.tint),orient:profile.spin?'spin':'heading',spin:profile.spin,impact:sprite(profile.impact??profile.asset,[2,3],Math.max(28,profile.size*.7),profile.tint)};
+}
+function effectFrame(e:{asset:string;profile:MoveVfxProfile},t:number){
+ const frames=e.profile.frames;if(frames?.length)return frames[Math.min(frames.length-1,Math.floor(t*frames.length))];
+ const count=VFX_ASSETS[e.asset].frames;return Math.min(count-1,Math.floor(t*count));
+}
 interface Effect {sprite:Phaser.GameObjects.Sprite;start:number;duration:number;x:number;y:number;tx:number;ty:number;size:number;index:number;count:number;angle:number;profile:MoveVfxProfile;asset:string;delay:number;reduced:boolean;}
 
 /** Bounded, shared-texture VFX. Its clock and triggers never feed back into simulation. */
 export class MoveVfxRenderer {
  readonly capacity=192;private active:Effect[]=[];private free:Phaser.GameObjects.Sprite[]=[];private created=0;emitted=0;culled=0;
+ readonly projectileCapacity=256;private projectileViews=new Map<number,Phaser.GameObjects.Sprite>();private freeProjectiles:Phaser.GameObjects.Sprite[]=[];private projectileCreated=0;
+ readonly trailCapacity=384;private trailViews:Phaser.GameObjects.Sprite[]=[];private trailActive=0;private aliveScratch=new Set<number>();
  constructor(private scene:Phaser.Scene,private worldLayer?:Phaser.GameObjects.Layer){}
  emit(event:AttackEvent,time:number,reduced=false){
   const base=MOVE_VFX_PROFILES[event.moveId];if(!base)return;
+  // The launch event starts the character action; authoritative projectiles
+  // supply all travel visuals. In particular, do not invent a delayed burst.
+  if(event.projectileIds!==undefined&&event.phase!=='impact'){this.emitted++;return;}
+  if(event.phase==='impact'){this.emitContact(event,time,reduced);this.emitted++;return;}
   const profile=event.phase==='charge'?fx('bloom','aura',Math.min(100,base.size),.65,3):base;
   const view=this.scene.cameras.main.worldView,padding=250;
   if(!view.contains(event.x,event.y)&&!view.contains(event.tx,event.ty)&&Math.hypot(event.x-view.centerX,event.y-view.centerY)>view.width+padding){this.culled++;return;}
@@ -51,10 +77,73 @@ export class MoveVfxRenderer {
   if(profile.impact&&!reduced)this.add(event,{...profile,motion:'burst',size:profile.size*.7,duration:.4,count:1},profile.impact,time,0,1,false,.18);
   this.emitted++;
  }
+ /**
+  * Contact visuals sit exactly at the simulated contact point. Explosives scale to the
+  * authoritative blast radius; terrain/range stops of non-explosive shots get a small fizzle.
+  */
+ private emitContact(event:AttackEvent,time:number,reduced:boolean){
+  const visual=projectileVisual(event.moveId);if(!visual)return;
+  const contact={...event,tx:event.x,ty:event.y,impacts:undefined},stopped=event.contact==='terrain'||event.contact==='range';
+  const layers:{sprite:ProjectileSprite;size:number;duration:number;alpha?:number}[]=[];
+  if(visual.blast){const size=Math.max(visual.impact.size,event.radius*2.1);layers.push({sprite:visual.impact,size,duration:reduced?.22:.36});if(visual.secondary&&!reduced)layers.push({sprite:visual.secondary,size:Math.min(size*.45,visual.secondary.size*1.5),duration:.26});}
+  else if(stopped)layers.push({sprite:{...visual.impact,frames:visual.impact.frames.slice(-1)},size:visual.impact.size*.6,duration:reduced?.14:.2});
+  else layers.push({sprite:visual.impact,size:visual.impact.size,duration:reduced?.18:.28});
+  for(const layer of layers){
+   if(this.active.length>=this.capacity){const oldest=this.active.shift()!;oldest.sprite.setVisible(false).setActive(false);this.free.push(oldest.sprite);}
+   this.add(contact,fx(layer.sprite.asset,'burst',layer.size,layer.duration,1,{tint:layer.sprite.tint,frames:layer.sprite.frames}),layer.sprite.asset,time,0,1,reduced);
+  }
+  // Damage/death may remove the flight on this very simulation step. Place
+  // its contact frame immediately so the victim never disappears first.
+  this.update(time);
+ }
+ /**
+  * Draw every live player projectile at its interpolated simulated position (ground y - 14).
+  * Orientation, spin, pulse, trails and launch flashes are cosmetic; reduced motion drops
+  * spin, pulse, trails and flashes but keeps the body, its heading and its exact path.
+  */
+ syncProjectiles(projectiles:readonly ProjectileRenderState[],alpha:number,time:number,reduced=false){
+  const alive=this.aliveScratch,t=Math.max(0,Math.min(1,alpha));alive.clear();let trailIndex=0;
+  for(const projectile of projectiles){
+   if(time<projectile.launchAt)continue;
+   const visual=projectileVisual(projectile.moveId),body=visual?.body;if(!visual||!body||!this.scene.textures.exists(vfxTexture(body.asset)))continue;
+   alive.add(projectile.id);let sprite=this.projectileViews.get(projectile.id);
+   const originX=projectile.originX??projectile.previousX,originY=projectile.originY??projectile.previousY;
+   if(!sprite){
+    sprite=this.freeProjectiles.pop();
+    if(!sprite&&this.projectileCreated<this.projectileCapacity){this.projectileCreated++;sprite=this.scene.add.sprite(0,0,vfxTexture(body.asset));this.worldLayer?.add(sprite);}
+    if(!sprite)continue;this.projectileViews.set(projectile.id,sprite);
+    sprite.setTexture(vfxTexture(body.asset)).setOrigin(.5).setName('player-projectile').setData('projectileId',projectile.id).setData('moveId',projectile.moveId);sprite.texture.setFilter(0);
+    if(visual.launch&&!reduced){
+     const launch=visual.launch,origin={...LAUNCH_EVENT,moveId:projectile.moveId,x:originX,y:originY+2,tx:originX,ty:originY};
+     if(this.active.length<this.capacity)this.add(origin,fx(launch.asset,'burst',launch.size,.12,1,{tint:launch.tint,frames:launch.frames}),launch.asset,time,0,1,false);
+    }
+   }
+   const x=projectile.previousX+(projectile.x-projectile.previousX)*t,groundY=projectile.previousY+(projectile.y-projectile.previousY)*t,y=groundY-14;
+   let dx=projectile.x-projectile.previousX,dy=projectile.y-projectile.previousY;if(Math.abs(dx)+Math.abs(dy)<1e-6){dx=projectile.vx??1;dy=projectile.vy??0;}
+   const heading=Math.atan2(dy,dx),age=Math.max(0,time-projectile.launchAt),frame=body.frames[Math.floor(age*(body.frameRate??8))%body.frames.length];
+   const rotation=visual.orient==='upright'?0:visual.orient==='spin'&&!reduced?heading+(visual.spin??0)*age:heading;
+   const size=body.size*(visual.pulse&&!reduced?1+visual.pulse*Math.sin(age*9):1);
+   sprite.setActive(true).setVisible(true).setAlpha(1).setTint(body.tint??0xffffff).setPosition(x,y).setDisplaySize(size,size).setDepth(groundY+35).setRotation(rotation).setFrame(frame);
+   const trail=visual.trail;
+   if(trail&&!reduced&&this.scene.textures.exists(vfxTexture(trail.asset))){
+    const length=Math.hypot(dx,dy)||1,ux=dx/length,uy=dy/length,travelled=Math.hypot(x-originX,groundY-originY);
+    for(let i=1;i<=trail.count;i++){
+     const back=i*trail.spacing;if(back>travelled)break;
+     let ghost=this.trailViews[trailIndex];
+     if(!ghost){if(this.trailViews.length>=this.trailCapacity)break;ghost=this.scene.add.sprite(0,0,vfxTexture(trail.asset));this.worldLayer?.add(ghost);ghost.setOrigin(.5).setName('projectile-trail');this.trailViews.push(ghost);}
+     trailIndex++;const fade=1-i/(trail.count+1);
+     ghost.setTexture(vfxTexture(trail.asset)).setFrame(trail.frames[0]).setActive(true).setVisible(true).setTint(trail.tint??0xffffff).setAlpha(trail.alpha*fade).setPosition(x-ux*back,y-uy*back).setDisplaySize(trail.size*(.6+.4*fade),trail.size*(.6+.4*fade)).setRotation(heading).setDepth(groundY+34).setData('moveId',projectile.moveId);ghost.texture.setFilter(0);
+    }
+   }
+  }
+  for(let i=trailIndex;i<this.trailViews.length;i++){const ghost=this.trailViews[i];if(ghost.visible)ghost.setVisible(false).setActive(false);}
+  this.trailActive=trailIndex;
+  for(const [id,sprite] of this.projectileViews)if(!alive.has(id)){sprite.setVisible(false).setActive(false);this.projectileViews.delete(id);this.freeProjectiles.push(sprite);}
+ }
  private add(event:AttackEvent,profile:MoveVfxProfile,asset:string,time:number,index:number,count:number,reduced:boolean,delay=0){
   if(this.active.length>=this.capacity||!this.scene.textures.exists(vfxTexture(asset)))return;
   let sprite=this.free.pop();if(!sprite&&this.created<this.capacity){this.created++;sprite=this.scene.add.sprite(0,0,vfxTexture(asset));this.worldLayer?.add(sprite);}if(!sprite)return;
-  sprite.setTexture(vfxTexture(asset),0).setVisible(true).setActive(true).setAlpha(1).setTint(profile.tint??0xffffff).setOrigin(.5).setName('move-vfx').setData('moveId',event.moveId);sprite.texture.setFilter(0);
+  sprite.setTexture(vfxTexture(asset),profile.frames?.[0]??0).setVisible(true).setActive(true).setAlpha(1).setTint(profile.tint??0xffffff).setOrigin(.5).setName('move-vfx').setData('moveId',event.moveId);sprite.texture.setFilter(0);
   const target=event.impacts?.[index%(event.impacts?.length||1)];
   this.active.push({sprite,start:time,duration:reduced?Math.min(.35,profile.duration):profile.duration,x:event.x,y:event.y-16,tx:target?.x??event.tx,ty:(target?.y??event.ty)-14,size:profile.size,index,count,angle:Math.atan2(event.ty-event.y,event.tx-event.x),profile,asset,delay,reduced});
  }
@@ -62,9 +151,9 @@ export class MoveVfxRenderer {
   for(let i=this.active.length-1;i>=0;i--){const e=this.active[i],age=time-e.start-e.delay;
    if(age<0){e.sprite.setVisible(false);continue;}if(age>=e.duration){e.sprite.setVisible(false).setActive(false);this.free.push(e.sprite);this.active.splice(i,1);continue;}
    const t=age/e.duration,p=e.profile,phase=e.index/e.count*Math.PI*2,spread=(e.index-(e.count-1)/2),distance=Math.hypot(e.tx-e.x,e.ty-e.y);let x=e.tx,y=e.ty,size=e.size,rotation=e.angle;
-   if(e.reduced){const local=['aura','roots','cloud','orbit'].includes(p.motion);x=(local?e.x:e.tx)+spread*10;y=(local?e.y:e.ty)+Math.abs(spread)*3;const beam=p.motion==='beam';if(beam){x=(e.x+e.tx)/2;y=(e.y+e.ty)/2;}e.sprite.setPosition(x,y).setDisplaySize(beam?Math.max(40,distance):size,beam?size*.65:size).setRotation(beam?e.angle:0).setFrame(Math.min(VFX_ASSETS[e.asset].frames-1,Math.floor(t*VFX_ASSETS[e.asset].frames))).setDepth(y+35).setAlpha(Math.min(1,(1-t)*3)).setVisible(true);continue;}
+   if(e.reduced){const local=['aura','roots','cloud','orbit'].includes(p.motion);x=(local?e.x:e.tx)+spread*10;y=(local?e.y:e.ty)+Math.abs(spread)*3;const beam=p.motion==='beam';if(beam){x=(e.x+e.tx)/2;y=(e.y+e.ty)/2;}e.sprite.setPosition(x,y).setDisplaySize(beam?Math.max(40,distance):size,beam?size*.65:size).setRotation(beam?e.angle:0).setFrame(effectFrame(e,t)).setDepth(y+35).setAlpha(Math.min(1,(1-t)*3)).setVisible(true);continue;}
    if(p.motion==='travel'){const travel=Math.min(1,t*1.4),curve=Math.sin(travel*Math.PI)*spread*13;x=e.x+(e.tx-e.x)*travel-Math.sin(e.angle)*curve;y=e.y+(e.ty-e.y)*travel+Math.cos(e.angle)*curve;rotation+=(p.spin??0)*t;}
-   else if(p.motion==='beam'){x=(e.x+e.tx)/2;y=(e.y+e.ty)/2;const a=VFX_ASSETS[e.asset];e.sprite.setDisplaySize(Math.max(40,distance),size*(.6+Math.sin(t*Math.PI)*.4)).setRotation(e.angle);e.sprite.setPosition(x,y).setDepth(y+35).setFrame(Math.min(a.frames-1,Math.floor(t*a.frames))).setAlpha(Math.min(1,(1-t)*4));continue;}
+   else if(p.motion==='beam'){x=(e.x+e.tx)/2;y=(e.y+e.ty)/2;const a=VFX_ASSETS[e.asset];e.sprite.setDisplaySize(Math.max(40,distance),size*(.6+Math.sin(t*Math.PI)*.4)).setRotation(e.angle);e.sprite.setPosition(x,y).setDepth(y+35).setFrame(effectFrame(e,t)).setAlpha(Math.min(1,(1-t)*4));continue;}
    else if(p.motion==='sweep'){x=e.x+Math.cos(e.angle)*(distance*.5);y=e.y+Math.sin(e.angle)*(distance*.5);rotation=e.angle+(t-.5)*.8;size*=.55+Math.sin(t*Math.PI)*.45;}
    else if(p.motion==='orbit'){const radius=(p.size*.7+35)*(Math.sin(t*Math.PI)*.3+.7),a=phase+(p.spin??6)*t;x=e.x+Math.cos(a)*radius;y=e.y+Math.sin(a)*radius*.65;rotation=a;size*=.55;}
    else if(p.motion==='burst'){const radius=e.count>1?t*e.size*.42:0;x=e.tx+Math.cos(phase)*radius;y=e.ty+Math.sin(phase)*radius;size*=.55+t*.65;rotation=phase;}
@@ -73,9 +162,9 @@ export class MoveVfxRenderer {
    else if(p.motion==='roots'){x=(p.anchor==='target'?e.tx:e.x)+Math.cos(phase)*(e.size*.5+e.index*8);y=(p.anchor==='target'?e.ty:e.y)+Math.sin(phase)*(e.size*.3+e.index*5);rotation=0;size*=.7+Math.sin(t*Math.PI)*.3;}
    else if(p.motion==='aura'){x=e.x+Math.cos(phase)*e.index*12;y=e.y-10-Math.sin(t*Math.PI)*12;rotation=0;size*=.8+Math.sin(t*Math.PI)*.2;}
    else{rotation=p.motion==='cross'?(e.index%2?-.7:.7):e.angle+.35;x=e.tx+spread*9;y=e.ty+spread*5;size*=.8+Math.sin(t*Math.PI)*.2;}
-   e.sprite.setPosition(x,y).setDisplaySize(size,size).setRotation(rotation).setFrame(Math.min(VFX_ASSETS[e.asset].frames-1,Math.floor(t*VFX_ASSETS[e.asset].frames))).setDepth(y+35).setAlpha(Math.min(1,(1-t)*4)).setVisible(true);
+   e.sprite.setPosition(x,y).setDisplaySize(size,size).setRotation(rotation).setFrame(effectFrame(e,t)).setDepth(y+35).setAlpha(Math.min(1,(1-t)*4)).setVisible(true);
   }
  }
- get diagnostics(){return{active:this.active.length,pooled:this.free.length,created:this.created,capacity:this.capacity,emitted:this.emitted,culled:this.culled};}
- destroy(){for(const e of this.active)e.sprite.destroy();for(const sprite of this.free)sprite.destroy();this.active=[];this.free=[];this.created=0;}
+ get diagnostics(){return{active:this.active.length,pooled:this.free.length,created:this.created,capacity:this.capacity,emitted:this.emitted,culled:this.culled,projectileActive:this.projectileViews.size,projectilePooled:this.freeProjectiles.length,projectileCreated:this.projectileCreated,projectileCapacity:this.projectileCapacity,trailActive:this.trailActive,trailCreated:this.trailViews.length,trailCapacity:this.trailCapacity};}
+ destroy(){for(const e of this.active)e.sprite.destroy();for(const sprite of this.free)sprite.destroy();for(const sprite of this.projectileViews.values())sprite.destroy();for(const sprite of this.freeProjectiles)sprite.destroy();for(const ghost of this.trailViews)ghost.destroy();this.trailViews=[];this.trailActive=0;this.active=[];this.free=[];this.created=0;this.projectileViews.clear();this.freeProjectiles=[];this.projectileCreated=0;}
 }

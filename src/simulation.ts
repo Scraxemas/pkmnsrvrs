@@ -15,7 +15,8 @@ import {fusionForResult} from './data/moveFusions';
 import {MOVE_UNLOCKS} from './data/moveUnlocks';
 import {RNG,seededRoll} from './random';
 import {CombatRuntime,buffStrength,freshCombatRuntime} from './combatRuntime';
-import {MOVE_COMBAT_PROFILES,activateProfileMove,stepEnemyMoveStatuses,stepMoveRuntime} from './moveCombat';
+import {MOVE_COMBAT_PROFILES,activateProfileMove,resolveProfileProjectileImpact,stepEnemyMoveStatuses,stepMoveRuntime} from './moveCombat';
+import {PlayerProjectile,isPlayerProjectileMove,launchPlayerProjectiles,projectileEndEvent,stepPlayerProjectiles} from './playerProjectiles';
 import {NpcMotion,resolveNpcMovement} from './npcMovement';
 export {RNG} from './random';
 export {rankEffect} from './moveEffects';
@@ -23,7 +24,7 @@ export interface Status { kind:'poison'|'toxic'|'burn'|'slow'|'seeded'|'sleep'|'
 export interface Entity extends NpcMotion { id:number; species:string; name:string; types:PokemonType[]; x:number; y:number; vx:number; vy:number; facing:Facing; hp:number; maxHp:number; speed:number; baseSpeed:number; elite:boolean; boss:boolean; behavior:string; xp:number; statuses:Status[]; aiCooldown:number; attackWindup:number; phase:number; blockedFor:number; avoidSign:1|-1;steeringX?:number;steeringY?:number;steeringUntil?:number;staggerUntil?:number;staggerImmuneUntil?:number;controlImmuneUntil?:number; }
 export interface EnemyProjectile { id:number;x:number;y:number;vx:number;vy:number;radius:number;damage:number;ttl:number;type:PokemonType;source:string;sourceEntityId?:number; }
 export interface Pickup { id:number; x:number; y:number; value:number; kind:'xp'|'ball'|'consumable'; tier?:1|2|3;consumableId?:string;attracted?:boolean;attractionSpeed?:number;attractedAt?:number; }
-export interface AttackEvent { id:number; moveId:string; kind:MoveDef['kind']; type:PokemonType; x:number;y:number;tx:number;ty:number;radius:number;hits:number[];damage:number;critical?:boolean;impacts?:{x:number;y:number}[];animationEligible?:boolean;signature?:boolean;phase?:'charge'|'fire'|'pulse';projectileCount?:number; }
+export interface AttackEvent { id:number; moveId:string; kind:MoveDef['kind']; type:PokemonType; x:number;y:number;tx:number;ty:number;radius:number;hits:number[];damage:number;critical?:boolean;impacts?:{x:number;y:number}[];animationEligible?:boolean;signature?:boolean;phase?:'charge'|'fire'|'pulse'|'impact';projectileCount?:number;projectileIds?:number[];contact?:'enemy'|'terrain'|'range'; }
 export interface PlayerStatus {kind:'poison'|'slow';remaining:number;tick:number;power:number;}
 export interface GroundHazard {id:number;kind:'spikes'|'powder';x:number;y:number;radius:number;damage:number;slow:number;armedAt:number;expiresAt:number;}
 export interface MoveSlot { id:string; rank:number;starter?:boolean;evolutionPower?:number;nextAttackAt?:number;cooldownDuration?:number; }
@@ -32,10 +33,11 @@ export type Vitamin='hpUp'|'protein'|'iron'|'calcium'|'zinc'|'carbos';
 export type Mastery='overcharge'|'multicast'|'expansion'|'sustain'|'efficiency';
 export interface SimState {discoveredTms:string[];fusionHistory:string[];moveHistory:string[];combatRuntime:CombatRuntime;}
 export interface SimState {nextNavigationAt?:number;}
+export interface SimState {playerProjectiles:PlayerProjectile[];}
 export interface SimState { time:number;level:number;xp:number;nextXp:number;hp:number;maxHp:number;player:{x:number;y:number;vx:number;vy:number;facing:Facing};pokemonId:string;pokemon:PokemonDef;world:StageMap;navigation:FlowField;navigationRebuilds:number;enemies:Entity[];projectiles:EnemyProjectile[];pickups:Pickup[];attacks:AttackEvent[];defeated:number;seed:number;bossSpawned:boolean;moveSlots:MoveSlot[];items:HeldItem[];vitamins:Record<Vitamin,number>;masteries:Partial<Record<Mastery,number>>;evolvedAt:string[];powerBonus:number;cooldownBonus:number;rangeBonus:number;eventId:number;collisionChecks:number;encounterPhase:string;maxRangedEnemies:number;maxEnemyProjectiles:number;itemRuntime:ItemRuntime;playerStatuses:PlayerStatus[];hazards:GroundHazard[];feedback:ItemFeedback[];collectedPickups:CollectedPickup[];totalExp:number;unlockedMoveSlots:number;moveUpgradeCredits:number;progressionNotices:ProgressionNotice[]; }
 const vitaminBase=():Record<Vitamin,number>=>({hpUp:0,protein:0,iron:0,calcium:0,zinc:0,carbos:0});
 export function xpForLevel(level:number){return level>=100?Number.POSITIVE_INFINITY:Math.floor(12+level*4+level*level*.22);}
-export function makeState(p:PokemonDef,seed=1,world:StageMap=generateMap(seed,'forest'),options:{discoveredTms?:readonly string[]}={}):SimState {const hp=startingStats(p).hp,player={...world.playerStart,vx:0,vy:0,facing:'south' as Facing};return {time:0,level:1,xp:0,nextXp:xpForLevel(1),hp,maxHp:hp,player,pokemonId:p.id,pokemon:p,world,navigation:buildFlowField(world,player.x,player.y,64),navigationRebuilds:1,enemies:[],projectiles:[],pickups:[],attacks:[],defeated:0,seed,bossSpawned:false,moveSlots:[{id:p.startingMove,rank:1,starter:true}],items:[],vitamins:vitaminBase(),masteries:{},evolvedAt:[],powerBonus:1,cooldownBonus:1,rangeBonus:1,eventId:0,collisionChecks:0,encounterPhase:'unconfigured',maxRangedEnemies:99,maxEnemyProjectiles:40,itemRuntime:freshItemRuntime(),playerStatuses:[],hazards:[],feedback:[],collectedPickups:[],totalExp:0,unlockedMoveSlots:moveCapacity(p,1),moveUpgradeCredits:0,progressionNotices:[],discoveredTms:[...new Set(options.discoveredTms??[])].sort(),fusionHistory:[],moveHistory:[p.startingMove],combatRuntime:freshCombatRuntime(hp)};}
+export function makeState(p:PokemonDef,seed=1,world:StageMap=generateMap(seed,'forest'),options:{discoveredTms?:readonly string[]}={}):SimState {const hp=startingStats(p).hp,player={...world.playerStart,vx:0,vy:0,facing:'south' as Facing};return {time:0,level:1,xp:0,nextXp:xpForLevel(1),hp,maxHp:hp,player,pokemonId:p.id,pokemon:p,world,navigation:buildFlowField(world,player.x,player.y,64),navigationRebuilds:1,enemies:[],projectiles:[],playerProjectiles:[],pickups:[],attacks:[],defeated:0,seed,bossSpawned:false,moveSlots:[{id:p.startingMove,rank:1,starter:true}],items:[],vitamins:vitaminBase(),masteries:{},evolvedAt:[],powerBonus:1,cooldownBonus:1,rangeBonus:1,eventId:0,collisionChecks:0,encounterPhase:'unconfigured',maxRangedEnemies:99,maxEnemyProjectiles:40,itemRuntime:freshItemRuntime(),playerStatuses:[],hazards:[],feedback:[],collectedPickups:[],totalExp:0,unlockedMoveSlots:moveCapacity(p,1),moveUpgradeCredits:0,progressionNotices:[],discoveredTms:[...new Set(options.discoveredTms??[])].sort(),fusionHistory:[],moveHistory:[p.startingMove],combatRuntime:freshCombatRuntime(hp)};}
 export function setEncounterLimits(state:SimState,phase:string,maxRangedEnemies:number,maxEnemyProjectiles:number){state.encounterPhase=phase;state.maxRangedEnemies=maxRangedEnemies;state.maxEnemyProjectiles=maxEnemyProjectiles;}
 export function spawnSpecies(state:SimState,species:string,count=1,elite=false,boss=false,position?:{x:number;y:number}){
  const def=ENEMIES[species]??ENEMIES.caterpie,rng=new RNG(state.seed);
@@ -61,7 +63,7 @@ export function beginBossEncounter(state:SimState){
  if(state.bossSpawned)return false;
  const arena=state.world.bossArena,x=arena.x+arena.width/2,y=arena.y+arena.height/2;
  Object.assign(state.player,{x,y:y+170,vx:0,vy:0});syncWorldChunks(state.world,x,y+170);
- state.enemies=[];state.projectiles=[];state.hazards=[];
+ state.enemies=[];state.projectiles=[];state.playerProjectiles=[];state.hazards=[];
  state.navigation=buildFlowField(state.world,state.player.x,state.player.y,state.navigation.cellSize);state.navigationRebuilds++;
  spawnSpecies(state,'beedrill',1,false,true,{x,y:y-100});
  state.bossSpawned=state.enemies.some(e=>e.boss);return state.bossSpawned;
@@ -102,6 +104,7 @@ function activate(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers):
    if(targets.some(target=>Math.hypot(candidate.x-target.x,candidate.y-target.y)<=mods.impact+14)||(move.kind==='piercing'&&along>=0&&cross<=mods.impact+14))targets.push(candidate);
   }
  }
+ if(isPlayerProjectileMove(move.id))return launchPlayerProjectiles(state,slot,move,targets,range,{count:Math.min(count,limit)});
  let dealt=0,critical=false,applied=false;
  for(const target of targets){
   if(move.damageClass!=='Status'||move.kind==='drain'){const hit=moveDamage(state,move,target,slot.rank,mods),amount=hit.amount*(move.kind==='spin'?fx.count:1);target.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,target,mods);if(move.kind==='drain')restoreHp(state,move.power*(1+mods.drain),'bigRoot');}
@@ -109,6 +112,18 @@ function activate(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers):
   if(move.kind==='charge'||move.kind==='piercing'||move.kind==='spin'){const dx=target.x-state.player.x,dy=target.y-state.player.y,d=Math.hypot(dx,dy)||1,push=move.kind==='spin'?18:10,nx=target.x+dx/d*push,ny=target.y+dy/d*push;if(!collides(state.world,nx,ny,14)){target.x=nx;target.y=ny;}}
  }
  successfulMove(state,mods,dealt>0,applied);const target=targets[0];return{id:++state.eventId,moveId:move.id,kind:move.kind,type:move.type,x:state.player.x,y:state.player.y,tx:target.x,ty:target.y,radius:range,hits:targets.map(e=>e.id),impacts:targets.map(e=>({x:e.x,y:e.y})),damage:dealt,critical,phase:'fire',animationEligible:move.damageClass!=='Status',signature:!!slot.starter||move.id===state.pokemon.startingMove};
+}
+function resolveLegacyProjectileImpact(state:SimState,p:PlayerProjectile,target:Entity,x:number,y:number,mods:ItemModifiers):AttackEvent {
+ const move=MOVES[p.moveId],fx=moveRankStats(move,p.rank),targets=[target];
+ if(mods.impact>8)targets.push(...state.enemies.filter(e=>e!==target&&e.hp>0&&Math.hypot(e.x-target.x,e.y-target.y)<=mods.impact+14).sort((a,b)=>a.id-b.id).slice(0,7));
+ let dealt=0,critical=false,applied=false;
+ for(const victim of targets){
+  if(victim.hp<=0)continue;
+  const hit=moveDamage(state,move,victim,p.rank,mods),amount=hit.amount*p.damageScale;victim.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,victim,mods);
+  if(move.status&&seededRoll(state)<fx.statusChance){applied=true;applyStatus(victim,move.status,moveDamage(state,{...move,damageClass:'Special'},victim,p.rank,mods,true).amount,fx.statusSeconds*(1+mods.duration));}
+ }
+ successfulMove(state,mods,dealt>0,applied);
+ return{id:++state.eventId,moveId:move.id,kind:move.kind,type:move.type,x,y,tx:x,ty:y,radius:p.radius,hits:targets.map(e=>e.id),impacts:targets.map(e=>({x:e.x,y:e.y})),damage:dealt,critical,phase:'impact',animationEligible:false,signature:p.signature,projectileIds:[p.id],contact:'enemy'};
 }
 function processStatuses(state:SimState,e:Entity,dt:number,mods:ItemModifiers){stepEnemyMoveStatuses(state,e,dt,mods);}
 export function syncMoveCapacity(state:SimState){const capacity=moveCapacity(state.pokemon,state.level);for(let slot=state.unlockedMoveSlots+1;slot<=capacity;slot++)state.progressionNotices.push({kind:'slot',slot});state.unlockedMoveSlots=Math.max(state.unlockedMoveSlots,capacity);}
@@ -176,19 +191,24 @@ export function processGroundEffects(state:SimState,dt:number,mods=aggregateItem
  for(const status of state.playerStatuses){status.remaining-=dt;status.tick+=dt;while(status.tick>=.5){status.tick-=.5;if(status.kind==='poison')hurtPlayer(state,status.power*.5,'poison',mods);}}
  state.playerStatuses=state.playerStatuses.filter(status=>status.remaining>0);
 }
-export function stateHash(state:SimState){let h=2166136261;const text=JSON.stringify({seed:state.seed,time:state.time,level:state.level,xp:state.xp,totalExp:state.totalExp,hp:state.hp,maxHp:state.maxHp,player:state.player,enemies:state.enemies,projectiles:state.projectiles,pickups:state.pickups,items:state.items,moves:state.moveSlots,vitamins:state.vitamins,masteries:state.masteries,itemRuntime:state.itemRuntime,statuses:state.playerStatuses,hazards:state.hazards,moveUpgradeCredits:state.moveUpgradeCredits,unlockedMoveSlots:state.unlockedMoveSlots,discoveredTms:state.discoveredTms,fusionHistory:state.fusionHistory,moveHistory:state.moveHistory,combatRuntime:state.combatRuntime});for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
+export function stateHash(state:SimState){let h=2166136261;const text=JSON.stringify({seed:state.seed,time:state.time,level:state.level,xp:state.xp,totalExp:state.totalExp,hp:state.hp,maxHp:state.maxHp,player:state.player,enemies:state.enemies,projectiles:state.projectiles,playerProjectiles:state.playerProjectiles,pickups:state.pickups,items:state.items,moves:state.moveSlots,vitamins:state.vitamins,masteries:state.masteries,itemRuntime:state.itemRuntime,statuses:state.playerStatuses,hazards:state.hazards,moveUpgradeCredits:state.moveUpgradeCredits,unlockedMoveSlots:state.unlockedMoveSlots,discoveredTms:state.discoveredTms,fusionHistory:state.fusionHistory,moveHistory:state.moveHistory,combatRuntime:state.combatRuntime});for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
 export function moveCooldown(state:SimState,slot:MoveSlot,mods=aggregateItems(state.items)){return Math.max(.15,moveRankStats(MOVES[slot.id],slot.rank).cooldownSeconds*state.cooldownBonus*(1-mods.cooldown)*(1-(state.masteries.efficiency??0)*.06));}
 export function tick(state:SimState,dt:number,input:{x:number;y:number},legacyMoves?:MoveDef[]):string[]{state.time+=dt;state.attacks=[];state.feedback=[];state.collectedPickups=[];state.progressionNotices=[];state.collisionChecks=0;const events:string[]=[],mods=aggregateItems(state.items);const oldPlayerX=state.player.x,oldPlayerY=state.player.y,len=Math.max(1,Math.hypot(input.x,input.y)),speed=state.pokemon.speed*playerMovementFactor(state,mods),nx=state.player.x+input.x/len*speed*dt,ny=state.player.y+input.y/len*speed*dt;state.collisionChecks+=2;if(!collides(state.world,nx,state.player.y,14))state.player.x=nx;if(!collides(state.world,state.player.x,ny,14))state.player.y=ny;state.player.vx=(state.player.x-oldPlayerX)/dt;state.player.vy=(state.player.y-oldPlayerY)/dt;if(Math.hypot(state.player.vx,state.player.vy)>.01)state.player.facing=facingFromVector(state.player.vx,state.player.vy,state.player.facing);
  const changed=syncWorldChunks(state.world,state.player.x,state.player.y);
  if(changed){
   // Combat actors are transient. Keep the simulation local as terrain unloads.
   const local=(p:{x:number;y:number})=>Math.abs(p.x-state.player.x)<1600&&Math.abs(p.y-state.player.y)<1600;
-  state.enemies=state.enemies.filter(e=>e.boss||e.species==='pikachu'||local(e));state.projectiles=state.projectiles.filter(local);state.pickups=state.pickups.filter(p=>p.kind==='ball'||local(p));state.hazards=state.hazards.filter(local);
+  state.enemies=state.enemies.filter(e=>e.boss||e.species==='pikachu'||local(e));state.projectiles=state.projectiles.filter(local);state.playerProjectiles=state.playerProjectiles.filter(local);state.pickups=state.pickups.filter(p=>p.kind==='ball'||local(p));state.hazards=state.hazards.filter(local);
  }
  const field=state.navigation,targetChanged=Math.floor(state.player.x/field.cellSize)!==field.targetGridX||Math.floor(state.player.y/field.cellSize)!==field.targetGridY;
  if(field.worldRevision!==(state.world.stream?.revision??0)||(targetChanged&&state.time>=(state.nextNavigationAt??0))){state.navigation=buildFlowField(state.world,state.player.x,state.player.y,field.cellSize);state.navigationRebuilds++;state.nextNavigationAt=state.time+.25;}
  discoverNearbyForest(state);
- stepMoveRuntime(state,dt,mods);for(const e of state.enemies)enemyAI(state,e,dt,events,mods);separateEnemies(state,dt);updateProjectiles(state,dt,mods);processGroundEffects(state,dt,mods);stepPickups(state,dt,mods,events);
+ stepMoveRuntime(state,dt,mods);for(const e of state.enemies)enemyAI(state,e,dt,events,mods);separateEnemies(state,dt);
+ stepPlayerProjectiles(state,dt,{
+  contact:(p,target,x,y)=>{const impact=MOVE_COMBAT_PROFILES[p.moveId]?resolveProfileProjectileImpact(state,p,target,x,y,mods):resolveLegacyProjectileImpact(state,p,target,x,y,mods);if(impact)state.attacks.push(impact);},
+  end:(p,x,y,reason)=>{const blast=p.detonates&&MOVE_COMBAT_PROFILES[p.moveId]?resolveProfileProjectileImpact(state,p,undefined,x,y,mods,reason):undefined;state.attacks.push(blast??projectileEndEvent(state,p,x,y,reason));},
+ });
+ updateProjectiles(state,dt,mods);processGroundEffects(state,dt,mods);stepPickups(state,dt,mods,events);
  const slots:MoveSlot[]=legacyMoves?legacyMoves.map(move=>({id:move.id,rank:1})):state.moveSlots;for(const slot of slots){const move=MOVES[slot.id];if(!move)continue;const cooldown=moveCooldown(state,slot,mods),previousTime=state.time-dt;if(slot.nextAttackAt===undefined)slot.nextAttackAt=(Math.floor(previousTime/cooldown)+1)*cooldown;else if(slot.cooldownDuration&&Math.abs(slot.cooldownDuration-cooldown)>1e-9)slot.nextAttackAt=previousTime+Math.max(0,slot.nextAttackAt-previousTime)/slot.cooldownDuration*cooldown;slot.cooldownDuration=cooldown;if(state.time+1e-9<slot.nextAttackAt)continue;slot.nextAttackAt+=Math.max(1,Math.floor((state.time-slot.nextAttackAt)/cooldown)+1)*cooldown;const attack=activate(state,slot,move,mods);if(attack)state.attacks.push(attack);}
  const dead=state.enemies.filter(enemy=>enemy.hp<=0);for(const enemy of dead){state.defeated++;const position=reachablePickupPosition(state,enemy.x,enemy.y);dropExperience(state,position.x,position.y,enemy.xp);if(enemy.boss||enemy.elite)state.pickups.push({id:++state.eventId,...position,value:1,kind:'ball',tier:enemy.boss?3:2});if(!enemy.boss)dropConsumable(state,position.x,position.y,enemy.elite);events.push(`defeated:${enemy.species}`);events.push(enemy.boss?'boss-defeated':enemy.elite?'elite-defeated':'enemy-defeated');}state.enemies=state.enemies.filter(enemy=>enemy.hp>0);
  const regen=mods.regen+(state.masteries.sustain??0)*.2;if(regen)restoreHp(state,regen*dt,'leftovers');while(state.level<100&&state.xp>=state.nextXp){state.xp-=state.nextXp;state.level++;state.nextXp=xpForLevel(state.level);state.maxHp+=Math.max(1,Math.round(state.pokemon.stats.hp*.025));if(state.hp>0)state.hp=Math.min(state.maxHp,state.hp+3);events.push(state.level%20===0?'mastery-up':'level-up');evolve(state,events);}return events;}

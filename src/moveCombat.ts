@@ -6,6 +6,7 @@ import {moveRankStats} from './moveEffects';
 import {seededRoll} from './random';
 import {collides} from './worldgen';
 import {BuffKind,buffStrength,grantMoveBuff,spendHealingBudget} from './combatRuntime';
+import {isPlayerProjectileMove,launchPlayerProjectiles,type PlayerProjectile} from './playerProjectiles';
 
 export type CombatPattern='single'|'line'|'radial'|'multishot'|'homing'|'explosion'|'cyclone'|'columns'|'charge'|'drain'|'cloud'|'beam'|'support';
 export type EnemyDebuffKind=Status['kind'];
@@ -105,6 +106,54 @@ function advancePlayer(state:SimState,tx:number,ty:number,amount:number){
  for(let moved=0;moved<amount;moved+=6){const step=Math.min(6,amount-moved),x=state.player.x+dx/length*step,y=state.player.y+dy/length*step;if(collides(state.world,x,y,14))break;state.player.x=x;state.player.y=y;}
 }
 
+/** Damage and its side effects happen together, at a strike or physical contact. */
+function resolveProfileHits(state:SimState,slot:MoveSlot,move:MoveDef,profile:MoveCombatProfile,targets:Entity[],mods:ItemModifiers,damageScale=1,multishot=true){
+ const fx=moveRankStats(move,slot.rank);let dealt=0,critical=false,applied=false;
+ const poisoned=(target:Entity)=>target.statuses.some(status=>status.kind==='poison'||status.kind==='toxic');
+ for(const target of targets){
+  if(target.hp<=0)continue;
+  if(move.damageClass!=='Status'||profile.pattern==='drain'){
+   const damageMove=move.damageClass==='Status'?{...move,damageClass:'Special' as const}:move;
+   const hit=moveDamage(state,damageMove,target,slot.rank,mods),strikes=multishot&&profile.pattern==='multishot'?Math.max(profile.strikes??1,fx.count)/Math.max(1,targets.length):1;
+   const synergy=profile.poisonBonus&&poisoned(target)?profile.poisonBonus:1;
+   const size=profile.sizeBonus?1+Math.min(profile.sizeBonus,target.boss?1:target.elite?.6:target.maxHp/2000):1;
+   const amount=Math.max(0,Math.round(hit.amount*Math.max(1,strikes)*damageScale*synergy*size));target.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,target,mods);
+  }
+  const effect=profile.effect??move.status;
+  if(effect){
+   const guaranteed=['toxic','weaken','sleep','exposed','worried','defenseBreak','rooted'].includes(effect);
+   if(guaranteed||seededRoll(state)<fx.statusChance){
+    const power=move.damageClass==='Status'&&move.power===0?(8+slot.rank*2)*(1+(mods.typeDamage[move.type]??0))*(1+mods.damage):moveDamage(state,{...move,damageClass:'Special'},target,slot.rank,mods,true).amount;
+    const seconds=(profile.duration?profile.duration*fx.duration:fx.statusSeconds)*(1+mods.duration);
+    applied=applyEnemyStatus(state,target,effect,power,seconds)||applied;
+   }
+  }
+  if(profile.pattern==='radial'||profile.pattern==='charge'||profile.pattern==='beam'){
+   const dx=target.x-state.player.x,dy=target.y-state.player.y,length=Math.hypot(dx,dy)||1,push=target.boss?3:profile.pattern==='charge'?22:12,x=target.x+dx/length*push,y=target.y+dy/length*push;if(!collides(state.world,x,y,14)){target.x=x;target.y=y;}
+  }
+ }
+ if((dealt>0||applied)&&(profile.healRatio||profile.healFlat)){const amount=(profile.healFlat??dealt*(profile.healRatio??0))*(1+mods.drain);restoreHp(state,spendHealingBudget(state,amount),move.id);}
+ if(profile.recoil&&dealt>0){const recoil=Math.min(Math.max(0,state.hp-1),state.maxHp*profile.recoil);state.hp-=recoil;if(recoil)state.feedback.push({kind:'recoil',...state.player,value:recoil,source:move.id});}
+ successfulMove(state,mods,dealt>0,applied);return{dealt,critical};
+}
+
+/**
+ * Resolve only contacts reported by the authoritative projectile simulation.
+ * `target` is the body that was struck; an explosive that stops on terrain or at the end of
+ * its range passes no target and detonates where it stopped (`end`).
+ */
+export function resolveProfileProjectileImpact(state:SimState,projectile:PlayerProjectile,target:Entity|undefined,x:number,y:number,mods:ItemModifiers,end?:'terrain'|'range'):AttackEvent|undefined {
+ const move=MOVES[projectile.moveId],profile=MOVE_COMBAT_PROFILES[projectile.moveId];if(!move||!profile)return;
+ if(target?target.hp<=0:profile.pattern!=='explosion')return;
+ const slot:MoveSlot={id:move.id,rank:projectile.rank,starter:projectile.signature},fx=moveRankStats(move,slot.rank);
+ const radius=profile.pattern==='explosion'?(profile.radius??40)*Math.sqrt(fx.area)+mods.impact:projectile.radius;
+ const nearby=profile.pattern==='explosion'?state.enemies.filter(enemy=>enemy!==target&&enemy.hp>0&&Math.hypot(enemy.x-x,enemy.y-y)<=radius).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)||a.id-b.id):[];
+ const targets=(target?[target,...nearby]:nearby).slice(0,profile.pattern==='explosion'?combatTargetLimit(move,slot.rank,state.masteries.multicast??0):1);
+ const result=targets.length?resolveProfileHits(state,slot,move,profile,targets,mods,projectile.damageScale,false):{dealt:0,critical:false};
+ const event=eventFor(state,slot,move,radius,targets,result.dealt,'impact');
+ Object.assign(event,{x,y,tx:x,ty:y,critical:result.critical,animationEligible:false,projectileIds:[projectile.id],contact:end??'enemy'});return event;
+}
+
 /** Called only by a real ready activation, never by the visual renderer. */
 export function activateProfileMove(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers,releasing=false,aim?:{x:number;y:number}):AttackEvent|undefined{
  const profile=MOVE_COMBAT_PROFILES[move.id];if(!profile)return;
@@ -124,34 +173,13 @@ export function activateProfileMove(state:SimState,slot:MoveSlot,move:MoveDef,mo
   if(profile.healFlat){const daylight=1+buffStrength(state,'sunlight');restoreHp(state,spendHealingBudget(state,(profile.healFlat+slot.rank*1.8)*daylight),move.id);}
   return eventFor(state,slot,move,range,[]);
  }
- let dealt=0,critical=false,applied=false;
- const poisoned=(target:Entity)=>target.statuses.some(status=>status.kind==='poison'||status.kind==='toxic');
- for(const target of targets){
-  if(move.damageClass!=='Status'||profile.pattern==='drain'){
-   const damageMove=move.damageClass==='Status'?{...move,damageClass:'Special' as const}:move;
-   const hit=moveDamage(state,damageMove,target,slot.rank,mods),strikes=profile.pattern==='multishot'?Math.max(profile.strikes??1,fx.count)/Math.max(1,targets.length):1;
-   const synergy=profile.poisonBonus&&poisoned(target)?profile.poisonBonus:1;
-   const size=profile.sizeBonus?1+Math.min(profile.sizeBonus,target.boss?1:target.elite?.6:target.maxHp/2000):1;
-   const amount=Math.max(0,Math.round(hit.amount*Math.max(1,strikes)*synergy*size));target.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,target,mods);
-  }
-  const effect=profile.effect??move.status;
-  if(effect){
-   const guaranteed=['toxic','weaken','sleep','exposed','worried','defenseBreak','rooted'].includes(effect);
-   if(guaranteed||seededRoll(state)<fx.statusChance){
-    const power=move.damageClass==='Status'&&move.power===0?(8+slot.rank*2)*(1+(mods.typeDamage[move.type]??0))*(1+mods.damage):moveDamage(state,{...move,damageClass:'Special'},target,slot.rank,mods,true).amount;
-    const seconds=(profile.duration?profile.duration*fx.duration:fx.statusSeconds)*(1+mods.duration);
-    applied=applyEnemyStatus(state,target,effect,power,seconds)||applied;
-   }
-  }
-  if(profile.pattern==='radial'||profile.pattern==='charge'||profile.pattern==='beam'){
-   const dx=target.x-state.player.x,dy=target.y-state.player.y,length=Math.hypot(dx,dy)||1,push=target.boss?3:profile.pattern==='charge'?22:12,x=target.x+dx/length*push,y=target.y+dy/length*push;if(!collides(state.world,x,y,14)){target.x=x;target.y=y;}
-  }
+ if(isPlayerProjectileMove(move.id)){
+  const limit=combatTargetLimit(move,slot.rank,state.masteries.multicast??0),count=profile.pattern==='multishot'?Math.max(targets.length,profile.strikes??1,fx.count):profile.pattern==='homing'||profile.pattern==='drain'?targets.length:1;
+  return launchPlayerProjectiles(state,slot,move,targets,range,{count,maxHits:profile.pattern==='line'?limit:1});
  }
- if(profile.healRatio||profile.healFlat){const amount=(profile.healFlat??dealt*(profile.healRatio??0))*(1+mods.drain);restoreHp(state,spendHealingBudget(state,amount),move.id);}
+ const {dealt,critical}=resolveProfileHits(state,slot,move,profile,targets,mods);
  if(profile.advance&&targets[0])advancePlayer(state,targets[0].x,targets[0].y,profile.advance);
- if(profile.recoil&&dealt>0){const recoil=Math.min(Math.max(0,state.hp-1),state.maxHp*profile.recoil);state.hp-=recoil;if(recoil)state.feedback.push({kind:'recoil',...state.player,value:recoil,source:move.id});}
  if(profile.recoverySeconds)grantMoveBuff(state,'leafRecovery',move.id,.25,profile.recoverySeconds);
- successfulMove(state,mods,dealt>0,applied);
  const event=eventFor(state,slot,move,range,targets,dealt);event.critical=critical;
  if(profile.advance){event.x=origin.x;event.y=origin.y;}
  if(profile.pattern==='multishot')event.projectileCount=Math.max(targets.length,profile.strikes??1,fx.count);
