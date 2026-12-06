@@ -14,10 +14,13 @@ export class PickupRenderer {
   readonly views=new Map<number,Phaser.GameObjects.Image>();
   private sparks:Spark[]=[];
   private graphics:Phaser.GameObjects.Graphics;
+  private shadows:Phaser.GameObjects.Graphics;
   private notice:Phaser.GameObjects.Text;
   private noticeUntil=0;
   constructor(private scene:Phaser.Scene,private worldLayer?:Phaser.GameObjects.Layer,effectsLayer?:Phaser.GameObjects.Layer){
     this.graphics=scene.add.graphics().setDepth(16010);
+    // Ground shadows sit below every y-sorted actor but above the terrain and canopy shade.
+    this.shadows=scene.add.graphics().setDepth(-1e7).setName('pickup-shadows');worldLayer?.add(this.shadows);
     effectsLayer?.add(this.graphics);
     this.notice=scene.add.text(640,646,'',{fontFamily:PRIMARY_FONT_FAMILY,fontSize:'16px',fontStyle:'bold',color:'#d5f8ff',stroke:'#102c32',strokeThickness:4,align:'center'}).setOrigin(.5).setScrollFactor(0).setDepth(20005).setVisible(false);
   }
@@ -39,12 +42,14 @@ export class PickupRenderer {
     if(upgrade.kind==='item'&&upgrade.id==='magnet')this.sparks.push({...state.player,born:state.time,kind:'magnet'});
   }
   draw(state:SimState,previous:Map<number,Position>,alpha:number,reduced:boolean){
-    const alive=new Set<number>(),g=this.graphics;g.clear();let sparkleBudget=20;
+    const alive=new Set<number>(),g=this.graphics,shade=this.shadows;g.clear();shade.clear().fillStyle(0x0e3428,.32);let sparkleBudget=20;
     for(const pickup of state.pickups){
       alive.add(pickup.id);
       const art=pickup.kind==='xp'?`candy:${candyTier(pickup.value)}`:pickup.kind==='ball'?`ball:${pickup.tier??1}`:CONSUMABLES[pickup.consumableId!].art,key=safeItemTexture(this.scene,art,true);
       let image=this.views.get(pickup.id);if(!image){image=this.scene.add.image(pickup.x,pickup.y,key).setName('world-pickup');this.worldLayer?.add(image);this.views.set(pickup.id,image);}else if(image.texture.key!==key)image.setTexture(key);image.setScale(pickupScale(pickup.kind));
       const p=interpolatePosition(previous.get(pickup.id),pickup,alpha),phase=state.time*3+pickup.id*1.71,bob=reduced?0:Math.sin(phase)*2;
+      // A two-step pixel ellipse on the ground; it narrows a little as the item bobs up.
+      {const sx=Math.round(p.x),sy=Math.round(p.y),half=pickup.kind==='xp'?5:7,lift=bob<-.8?1:0;shade.fillRect(sx-half+lift,sy,(half-lift)*2,2).fillRect(sx-half+2+lift,sy-1,(half-2-lift)*2,4);}
       image.setPosition(p.x,p.y-7+bob).setDepth(p.y+6).setAlpha(reduced?1:.94+Math.sin(phase*.7)*.06).setData('assetId',art);
       if(!reduced&&pickup.kind==='xp'&&sparkleBudget>0&&Math.sin(phase*.43)>.975){this.star(p.x+11,p.y-18,2,0xdafaff,.65);sparkleBudget--;}
     }
@@ -66,5 +71,5 @@ export class PickupRenderer {
     this.notice.setVisible(state.time<this.noticeUntil).setAlpha(reduced?1:Math.min(1,Math.max(0,(this.noticeUntil-state.time)*3)));
   }
   private star(x:number,y:number,size:number,color:number,opacity:number){this.graphics.fillStyle(color,opacity).fillRect(Math.round(x)-size,Math.round(y),size*2+1,1).fillRect(Math.round(x),Math.round(y)-size,1,size*2+1);}
-  destroy(){for(const view of this.views.values())view.destroy();this.views.clear();this.graphics.destroy();this.notice.destroy();}
+  destroy(){for(const view of this.views.values())view.destroy();this.views.clear();this.graphics.destroy();this.shadows.destroy();this.notice.destroy();}
 }
