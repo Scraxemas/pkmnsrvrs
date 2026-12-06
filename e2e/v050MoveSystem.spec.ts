@@ -77,7 +77,7 @@ test('accepting an obsolete on-screen Scratch choice regenerates the draft witho
 test('an exhausted queued move-credit draft stays banked and continues the next ordinary choice',async({page})=>{
  await boot(page,viewports[0],'charmeleon');
  await page.evaluate(()=>{
-  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.cancelChoices();s.devMoves.build('charmeleon',['metalClaw','ember','dragonRage','tackle'],5);s.state.moveUpgradeCredits=1;s.state.hp=10;
+  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.cancelChoices();/* v0.9.0: Ember now upgrades into Flamethrower, so it no longer makes an exhausted draft; Bite has no upgrade. */s.devMoves.build('charmeleon',['metalClaw','bite','dragonRage','tackle'],5);s.state.moveUpgradeCredits=1;s.state.hp=10;
   s.pendingChoices=[{id:++s.choiceSerial,title:'BANKED MOVE CREDIT',kind:'credit'},{id:++s.choiceSerial,title:'ORDINARY RECOVERY',kind:'fixed',options:[{kind:'heal',id:'heal',label:'Recovery'}]}];s.showNextChoice();
  });await waitCards(page);
  const queued=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{kind:s.activeChoice.request.kind,choices:s.activeChoice.options.map((choice:any)=>choice.kind),credits:s.state.moveUpgradeCredits};});
@@ -85,7 +85,7 @@ test('an exhausted queued move-credit draft stays banked and continues the next 
  await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('upgrade').choose(0));
  await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return !s.overlay&&!s.activeChoice;});
  const after=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{credits:s.state.moveUpgradeCredits,paused:s.scene.isPaused('game'),moves:s.state.moveSlots.map((slot:any)=>slot.id),hp:s.state.hp};});
- expect(after).toMatchObject({credits:1,paused:false,moves:['metalClaw','ember','dragonRage','tackle']});expect(after.hp).toBeGreaterThan(10);
+ expect(after).toMatchObject({credits:1,paused:false,moves:['metalClaw','bite','dragonRage','tackle']});expect(after.hp).toBeGreaterThan(10);
 });
 
 for(const viewport of viewports){

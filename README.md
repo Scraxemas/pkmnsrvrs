@@ -106,6 +106,14 @@ redraws enemy shots as pixel sprites, and adds pooled hit, defeat, pickup and
 evolution feedback. It changes no gameplay values; see the
 [before/after gallery](docs/qa/v080/index.html).
 
+The [v0.9.0 Kanto expansion](docs/V090_KANTO_EXPANSION.md) makes all 151 Kanto species
+real combat definitions, opens 79 playable families with save-driven unlocks, grows the
+move library to 290, and makes the whole campaign playable: 31 new bounded stages with
+their own layouts, residents, hazards and boss teams, eight badges, stage Technical
+Machines and two hidden areas. The generated [catalogues](docs/v090/) list every
+species, family, move, evolution, stage, boss, unlock and machine; the report says
+plainly what has and has not been verified.
+
 Runs also support a [floating touch/click-and-drag joystick](docs/TOUCH_MOVEMENT.md),
 alongside WASD, arrow keys, and controller left-stick/D-pad movement. Touch or
 left-click empty gameplay space, drag to move at proportional speed, and release

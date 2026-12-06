@@ -6,6 +6,8 @@ export interface CampaignNode {
   id:string;name:string;route:'main'|'optional';kind:CampaignKind;region:string;boss:string;bossId:string;
   description:string;duration:number|[number,number]|null;art:CampaignArt;artwork?:string;badge?:string;
   implementation:'ready'|'development'|'planned';requires:CampaignRequirement[];parent?:string;visible?:boolean;reward?:string;nextRegion?:string;
+  /** A hidden destination: it appears on the map only once its entrance has been discovered in play. */
+  secret?:boolean;
 }
 export interface HiddenLocation {id:string;parent:string;name:string;}
 export interface CampaignDefinition {id:string;name:string;trailName?:string;regionLabels?:readonly string[];mainOrder:readonly string[];nodes:readonly CampaignNode[];secrets:readonly HiddenLocation[];}
@@ -35,30 +37,35 @@ const story:StorySeed[]=[
 ];
 const main:CampaignNode[]=story.map(([id,name,kind,boss,bossId,art,description,badge],index)=>({
   id,name,route:'main',region:'Kanto',kind,boss,bossId,art,description,badge,duration:kind==='gym'?1200:id==='rockTunnel'?[600,720]:1800,
-  implementation:id==='viridian'?'ready':id==='mtMoon'?'development':'planned',requires:index?[{kind:'clear',stage:story[index-1][0]}]:[],
+  implementation:'ready',requires:index?[{kind:'clear',stage:story[index-1][0]}]:[],
   artwork:KANTO_STAGE_ARTWORK[id],...(id==='ceruleanCave'?{nextRegion:'Johto'}:{}),
 }));
 function optional(id:string,name:string,parent:string,kind:CampaignKind,boss:string,bossId:string,art:CampaignArt,description:string,extra:Partial<CampaignNode>={}):CampaignNode{
-  return{id,name,parent,route:'optional',region:'Kanto',kind,boss,bossId,art,artwork:KANTO_STAGE_ARTWORK[id],description,duration:kind==='survival'?1800:kind==='expedition'?[600,720]:null,implementation:'planned',requires:[{kind:'clear',stage:parent}],...extra};
+  return{id,name,parent,route:'optional',region:'Kanto',kind,boss,bossId,art,artwork:KANTO_STAGE_ARTWORK[id],description,duration:kind==='survival'?1800:kind==='expedition'?[600,720]:480,implementation:'ready',requires:[{kind:'clear',stage:parent}],...extra};
 }
 const branches:CampaignNode[]=[
   optional('diglettCave',"Diglett’s Cave",'vermilionGym','expedition','Diglett','diglett','burrow','An optional underground expedition linking the coast and the northern roads.'),
-  optional('gameCorner','Celadon Game Corner','rocketHideout','minigames','Minigames','minigames','arcade','A future stop for games and small diversions in Celadon.'),
+  optional('gameCorner','Celadon Game Corner','rocketHideout','minigames','Porygon','porygon','arcade','Coin Rush: clear the floor against the clock to claim the grand prize. Coins are earned only by playing; nothing is bought or wagered.'),
   optional('powerPlant','Power Plant','fuchsiaGym','survival','Zapdos','zapdos','power','An abandoned power station filled with electrical energy.'),
-  optional('fightingDojo','Fighting Dojo','silphCo','challenge','Dojo trainers','dojo-trainers','dojo','A future trainer challenge in Saffron’s traditional fighting dojo.'),
+  optional('fightingDojo','Fighting Dojo','silphCo','challenge','Karate Master','hitmonlee-hitmonchan','dojo','A trainer challenge on the mats of Saffron’s fighting dojo against Hitmonlee and Hitmonchan.'),
   optional('seafoam','Seafoam Islands','saffronGym','survival','Articuno','articuno','islands','Icy island caverns and cold currents hide a legendary bird.'),
-  optional('fossilLab','Cinnabar Fossil Lab','mansion','research','Research & fossil revival','fossil-research','lab','A future research stop for studying fossils and reviving ancient Pokémon.'),
+  optional('fossilLab','Cinnabar Fossil Lab','mansion','research','Aerodactyl','aerodactyl','lab','The revival machine is running by itself. Contain what it brings back.'),
   optional('mtEmber','Mt. Ember','cinnabarGym','survival','Moltres','moltres','volcano','Ascend an ash-covered volcanic trail toward a legendary encounter.'),
 ];
 const starterTrails:CampaignNode[]=[
-  optional('ceruleanGarden','Cerulean Garden','ceruleanGym','challenge','Bulbasaur rescue challenge','bulbasaur-rescue','garden','A future rescue challenge. This quest is not implemented.',{visible:false,reward:'Bulbasaur starter unlock · Future'}),
-  optional('nuggetBridge','Nugget Bridge','ceruleanGym','challenge','Charmander trainer challenge','charmander-challenge','bridge','A future trainer challenge. This quest is not implemented.',{visible:false,reward:'Charmander starter unlock · Future'}),
-  optional('vermilionHarbor','Vermilion Harbor','vermilionGym','challenge','Squirtle Squad challenge','squirtle-squad','harbor','A future Squirtle Squad challenge. This quest is not implemented.',{visible:false,reward:'Squirtle starter unlock · Future'}),
+  optional('ceruleanGarden','Cerulean Garden','ceruleanGym','challenge','Venusaur','venusaur','garden','A walled garden north of Cerulean where the Bulbasaur line gathers. Calm its elder.',{reward:'Oddish partner'}),
+  optional('nuggetBridge','Nugget Bridge','ceruleanGym','challenge','Bridge trainers','bridge-trainers','bridge','Five trainers in a row and a Charizard waiting at the far end.',{reward:'Spearow partner'}),
+  optional('vermilionHarbor','Vermilion Harbor','vermilionGym','challenge','Squirtle Squad','squirtle-squad','harbor','The Squirtle Squad has taken over the dock. Out-splash all of them.',{reward:'Krabby partner'}),
 ];
-export const KANTO_CAMPAIGN:CampaignDefinition={id:'kanto',name:'Kanto',trailName:'The Indigo Trail',regionLabels:['THE FIRST BADGE','COASTAL ROADS','SHADOWS OF KANTO','ISLAND PASSAGES','THE LEAGUE AWAITS'],mainOrder:main.map(node=>node.id),nodes:[...main,...branches,...starterTrails],secrets:[
+const hidden:CampaignNode[]=[
+  optional('mtMoonFossilChamber','Mt. Moon Fossil Chamber','mtMoon','challenge','Omastar / Kabutops','omastar-kabutops','moon','A sealed chamber behind Mt. Moon where the fossils are not as still as they should be.',{secret:true,artwork:KANTO_STAGE_ARTWORK.mtMoon,requires:[{kind:'discover',location:'mtMoonFossilChamber'}]}),
+  optional('mansionSecretLab','Mansion Secret Laboratory','mansion','challenge','Mew','mew','lab','The laboratory beneath the mansion, where the journals end.',{secret:true,artwork:KANTO_STAGE_ARTWORK.mansion,requires:[{kind:'discover',location:'mansionSecretLab'},{kind:'clear',stage:'ceruleanCave'}]}),
+];
+export const KANTO_CAMPAIGN:CampaignDefinition={id:'kanto',name:'Kanto',trailName:'The Indigo Trail',regionLabels:['THE FIRST BADGE','COASTAL ROADS','SHADOWS OF KANTO','ISLAND PASSAGES','THE LEAGUE AWAITS'],mainOrder:main.map(node=>node.id),nodes:[...main,...branches,...starterTrails,...hidden],secrets:[
   {id:'mtMoonFossilChamber',parent:'mtMoon',name:'Mt. Moon Fossil Chamber'},
   {id:'mansionSecretLab',parent:'mansion',name:'Pokémon Mansion Secret Laboratory'},
 ]};
 export const CAMPAIGN_KIND_LABELS:Record<CampaignKind,string>={survival:'Survival',gym:'Gym Rush',expedition:'Story Expedition',challenge:'Trainer Challenge',minigames:'Minigames',research:'Research',finale:'League Challenge'};
 export const campaignNode=(id:string,campaign=KANTO_CAMPAIGN)=>campaign.nodes.find(node=>node.id===id);
-export const visibleCampaignNodes=(campaign=KANTO_CAMPAIGN)=>campaign.nodes.filter(node=>node.visible!==false);
+/** Nodes drawn on the map. Hidden destinations are left out until the given save has discovered them. */
+export const visibleCampaignNodes=(campaign=KANTO_CAMPAIGN,discovered:readonly string[]=[])=>campaign.nodes.filter(node=>node.visible!==false&&(!node.secret||discovered.includes(node.id)));

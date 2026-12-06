@@ -1,5 +1,7 @@
 import {visibleCampaignNodes} from './campaign/data';
 import {BULBASAUR_ADDITIONAL_MOVES,BULBASAUR_MOVE_CATALOG} from './data/bulbasaurMoves';
+import {KANTO_MOVES} from './data/kantoMoves';
+import {buildKantoEnemies,buildKantoPokemon,kantoSpriteFrames} from './data/kantoRoster';
 export const TYPES=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'] as const;
 export type PokemonType=typeof TYPES[number];
 export type DamageClass='Physical'|'Special'|'Status';
@@ -10,9 +12,10 @@ export interface MoveDef { id:string; name:string; type:PokemonType; damageClass
 export interface PokemonDef { id:string; dex:number; name:string; types:PokemonType[]; stats:Stats; speed:number; startingMove:string; learnset:string[]; evolvesTo?:string; evolutionLevel?:number;moveProgression?:import('./moveProgression').MoveProgression; description:string; color:number; }
 export {ITEMS} from './items';
 export type {ItemDef} from './items';
-export interface EnemyDef { id:string; name:string; types:PokemonType[]; hp:number; speed:number; behavior:'pursue'|'fast'|'defend'|'ranged'|'charge'; xp:number; color:number; }
+export interface EnemyDef { id:string; name:string; types:PokemonType[]; hp:number; speed:number; behavior:'pursue'|'fast'|'defend'|'ranged'|'charge'|'lob'|'ambush'|'explode'|'support'; xp:number; color:number; }
 const ranks=(...values:RankEffect[])=>values;
 export const MOVES:Record<string,MoveDef>={
+ ...KANTO_MOVES,
  ...BULBASAUR_ADDITIONAL_MOVES,
  tackle:{id:'tackle',name:'Tackle',type:'Normal',damageClass:'Physical',kind:'charge',power:18,cooldown:.75,range:70,description:'A controlled forward impact with knockback.',ranks:ranks({},{damage:1.18,range:1.15},{cooldown:.85},{damage:1.25,range:1.2},{damage:1.2,count:2})},
  scratch:{id:'scratch',name:'Scratch',type:'Normal',damageClass:'Physical',kind:'slash',power:15,cooldown:.5,range:62,description:'Fast narrow claw arcs.',ranks:ranks({},{cooldown:.85},{count:2},{range:1.25},{damage:1.35,count:2})},
@@ -30,7 +33,8 @@ export const MOVES:Record<string,MoveDef>={
  rapidSpin:{id:'rapidSpin',name:'Rapid Spin',type:'Normal',damageClass:'Physical',kind:'spin',power:9,cooldown:1.4,range:90,description:'A repeated circular strike that pushes enemies outward.',ranks:ranks({count:2},{range:1.2,count:3},{damage:1.25},{cooldown:.8,count:4},{range:1.25,count:6})}
 };
 const S=(hp:number,attack:number,defense:number,specialAttack:number,specialDefense:number,speed:number):Stats=>({hp,attack,defense,specialAttack,specialDefense,speed});
-export const POKEMON:Record<string,PokemonDef>={
+/** The fifteen hand-tuned v0.5.0 definitions. Their stats, speeds and starting moves are kept exactly. */
+const TUNED_POKEMON:Record<string,PokemonDef>={
  bulbasaur:{id:'bulbasaur',dex:1,name:'Bulbasaur',types:['Grass','Poison'],stats:S(45,49,49,65,65,45),speed:170,startingMove:'vineWhip',learnset:[...BULBASAUR_MOVE_CATALOG],evolvesTo:'ivysaur',evolutionLevel:16,description:'Balanced sustain specialist with poison control.',color:0x68b85a},
  ivysaur:{id:'ivysaur',dex:2,name:'Ivysaur',types:['Grass','Poison'],stats:S(60,62,63,80,80,60),speed:176,startingMove:'powerWhip',learnset:[...BULBASAUR_MOVE_CATALOG],evolvesTo:'venusaur',evolutionLevel:32,description:'A stronger Grass and Poison combatant.',color:0x579c50},
  venusaur:{id:'venusaur',dex:3,name:'Venusaur',types:['Grass','Poison'],stats:S(80,82,83,100,100,80),speed:180,startingMove:'powerWhip',learnset:[...BULBASAUR_MOVE_CATALOG],description:'A durable master of draining fields.',color:0x438748},
@@ -44,11 +48,16 @@ export const POKEMON:Record<string,PokemonDef>={
  kakuna:{id:'kakuna',dex:14,name:'Kakuna',types:['Bug','Poison'],stats:S(45,25,50,25,25,35),speed:148,startingMove:'tackle',learnset:['tackle','poisonPowder'],evolvesTo:'beedrill',evolutionLevel:10,description:'A defensive cocoon preparing for its final evolution.',color:0xd5c75a},
  beedrill:{id:'beedrill',dex:15,name:'Beedrill',types:['Bug','Poison'],stats:S(65,90,40,45,80,75),speed:195,startingMove:'tackle',learnset:['tackle','poisonPowder'],description:'A fast forest evolution with strong physical impacts and poison control.',color:0xe3c33d}
 };
-export const ENEMIES:Record<string,EnemyDef>={caterpie:{id:'caterpie',name:'Caterpie',types:['Bug'],hp:34,speed:42,behavior:'pursue',xp:5,color:0x74b84e},weedle:{id:'weedle',name:'Weedle',types:['Bug','Poison'],hp:30,speed:58,behavior:'fast',xp:5,color:0xc7a84e},metapod:{id:'metapod',name:'Metapod',types:['Bug'],hp:70,speed:20,behavior:'defend',xp:8,color:0x7ab85b},kakuna:{id:'kakuna',name:'Kakuna',types:['Bug','Poison'],hp:65,speed:22,behavior:'defend',xp:8,color:0xd5c75a},pidgey:{id:'pidgey',name:'Pidgey',types:['Normal','Flying'],hp:40,speed:68,behavior:'ranged',xp:7,color:0xb99a72},butterfree:{id:'butterfree',name:'Butterfree',types:['Bug','Flying'],hp:90,speed:55,behavior:'ranged',xp:18,color:0x9b8cc4},pikachu:{id:'pikachu',name:'Pikachu',types:['Electric'],hp:90,speed:90,behavior:'pursue',xp:25,color:0xf4d44f},pidgeotto:{id:'pidgeotto',name:'Pidgeotto',types:['Normal','Flying'],hp:155,speed:90,behavior:'charge',xp:28,color:0xa97952},beedrill:{id:'beedrill',name:'Beedrill',types:['Bug','Poison'],hp:1400,speed:62,behavior:'charge',xp:100,color:0xe3c33d}};
+/** All 151 Kanto species are playable definitions; see data/kantoRoster.ts and data/kantoFamilies.ts. */
+export const POKEMON:Record<string,PokemonDef&{stoneEvolutions?:{to:string;item:string;level:number}[];genus?:string;legendary?:boolean;mythical?:boolean}>=buildKantoPokemon(TUNED_POKEMON);
+/** The nine hand-tuned Viridian Forest wild definitions, kept exactly. */
+const TUNED_ENEMIES:Record<string,EnemyDef>={caterpie:{id:'caterpie',name:'Caterpie',types:['Bug'],hp:34,speed:42,behavior:'pursue',xp:5,color:0x74b84e},weedle:{id:'weedle',name:'Weedle',types:['Bug','Poison'],hp:30,speed:58,behavior:'fast',xp:5,color:0xc7a84e},metapod:{id:'metapod',name:'Metapod',types:['Bug'],hp:70,speed:20,behavior:'defend',xp:8,color:0x7ab85b},kakuna:{id:'kakuna',name:'Kakuna',types:['Bug','Poison'],hp:65,speed:22,behavior:'defend',xp:8,color:0xd5c75a},pidgey:{id:'pidgey',name:'Pidgey',types:['Normal','Flying'],hp:40,speed:68,behavior:'ranged',xp:7,color:0xb99a72},butterfree:{id:'butterfree',name:'Butterfree',types:['Bug','Flying'],hp:90,speed:55,behavior:'ranged',xp:18,color:0x9b8cc4},pikachu:{id:'pikachu',name:'Pikachu',types:['Electric'],hp:90,speed:90,behavior:'pursue',xp:25,color:0xf4d44f},pidgeotto:{id:'pidgeotto',name:'Pidgeotto',types:['Normal','Flying'],hp:155,speed:90,behavior:'charge',xp:28,color:0xa97952},beedrill:{id:'beedrill',name:'Beedrill',types:['Bug','Poison'],hp:1400,speed:62,behavior:'charge',xp:100,color:0xe3c33d}};
+export const ENEMIES:Record<string,EnemyDef>=buildKantoEnemies(TUNED_ENEMIES);
 // Campaign metadata is shared with the map; only the existing forest has a game implementation.
 export const STAGES:Record<string,{id:string;name:string;region:string;biome:string;status:'available'|'locked'|'future';duration:number;boss:string;identity:string}>=Object.fromEntries(visibleCampaignNodes().map(node=>[node.id,{id:node.id,name:node.name,region:node.region,biome:node.art,status:node.implementation==='ready'?'available':node.implementation==='development'?'locked':'future',duration:Array.isArray(node.duration)?Math.round((node.duration[0]+node.duration[1])/2):node.duration??0,boss:node.bossId,identity:node.description}]));
 export const assetFor=(id:string,kind:'sprite'|'portrait')=>`${import.meta.env.BASE_URL}assets/pmdcollab/${kind}s/${id}.png`;
 export const SPRITE_FRAMES:Record<string,{width:number;height:number;frames:number}>={
+ ...kantoSpriteFrames(),
  beedrill:{width:32,height:48,frames:4},bellsprout:{width:24,height:32,frames:4},blastoise:{width:32,height:40,frames:4},bulbasaur:{width:40,height:40,frames:6},butterfree:{width:32,height:56,frames:12},caterpie:{width:32,height:32,frames:3},charizard:{width:40,height:48,frames:4},charmander:{width:32,height:32,frames:4},charmeleon:{width:24,height:32,frames:4},ivysaur:{width:32,height:32,frames:4},kakuna:{width:24,height:40,frames:5},metapod:{width:32,height:48,frames:10},oddish:{width:24,height:40,frames:8},pidgeotto:{width:32,height:40,frames:4},pidgey:{width:32,height:32,frames:5},pikachu:{width:32,height:40,frames:4},squirtle:{width:32,height:32,frames:4},venusaur:{width:32,height:32,frames:4},wartortle:{width:32,height:40,frames:4},weedle:{width:32,height:40,frames:3}
 };
 

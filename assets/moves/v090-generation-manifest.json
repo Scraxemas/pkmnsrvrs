@@ -1,0 +1,1716 @@
+{
+ "tool": "tools/make_move_icons.py",
+ "method": "Derived in code from the effect sheet each move shows in combat; no image generation and no external source.",
+ "icons": [
+  {
+   "id": "absorb",
+   "output": "public/assets/moves/absorb.png",
+   "outputSha256": "d7395dcc9fbf719c033e12ccb847fe65702afb91c01803865477a78f916a0e7f",
+   "sourceSheet": "public/assets/vfx/drain.png",
+   "variant": 0
+  },
+  {
+   "id": "acid",
+   "output": "public/assets/moves/acid.png",
+   "outputSha256": "c9481f43a4e8b5f5eb9e10c0b03c3ef83780b910866a344d8298666e91a08a34",
+   "sourceSheet": "public/assets/vfx/poison.png",
+   "variant": 0
+  },
+  {
+   "id": "acidArmor",
+   "output": "public/assets/moves/acidArmor.png",
+   "outputSha256": "e5b965d5a1eabc7f43f78af6bd9e7f2afb66f4eddde49599c7fffcc81ead1a6b",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "aerialAce",
+   "output": "public/assets/moves/aerialAce.png",
+   "outputSha256": "ba5836f37ab84500b7e4eadb398dee485e44d702b3bf437ce6d2e413c079ae56",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "agility",
+   "output": "public/assets/moves/agility.png",
+   "outputSha256": "b99f8b0dea9f5f26b3f868f6100f80b4707741d674c3a0a8c0050f258668adc6",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "airCutter",
+   "output": "public/assets/moves/airCutter.png",
+   "outputSha256": "d785fc9898e779bd57f3ce25cfd3c6754e98e6744e7980ccf7028051ca8a1536",
+   "sourceSheet": "public/assets/vfx/gust.png",
+   "variant": 0
+  },
+  {
+   "id": "airSlash",
+   "output": "public/assets/moves/airSlash.png",
+   "outputSha256": "0bcdb3ed2e3058896a2abcd3099be7cd216cb1791a8d91380cf355c0926e0402",
+   "sourceSheet": "public/assets/vfx/gust.png",
+   "variant": 0
+  },
+  {
+   "id": "amnesia",
+   "output": "public/assets/moves/amnesia.png",
+   "outputSha256": "39686f93e510e6e4c56da5b7db5f2a729acd1b61ea57183ddf22f08a2d4d5bb9",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "ancientPower",
+   "output": "public/assets/moves/ancientPower.png",
+   "outputSha256": "7eaa3877aad71dbf25686e6f9ba8f60d670b5e26128e03ae2d36f81cc7b1f726",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "aquaJet",
+   "output": "public/assets/moves/aquaJet.png",
+   "outputSha256": "79a0932561690d054fd1b02238d66271450c80d8f4a41d89afe152ce911b7cc3",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "aquaRing",
+   "output": "public/assets/moves/aquaRing.png",
+   "outputSha256": "1ebd3ef5c656d080cc66005d24d5960903fd0566e87cd40e05fe41ba17bc2854",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "aquaTail",
+   "output": "public/assets/moves/aquaTail.png",
+   "outputSha256": "0c5e1a07033e397870d3a09b5757ddc576956575b6f08d64681b3735429095fb",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "auroraBeam",
+   "output": "public/assets/moves/auroraBeam.png",
+   "outputSha256": "2e804c1c563749389cfb53ad3f5a6c4463a48c3189c6131238796bbc9c6845a8",
+   "sourceSheet": "public/assets/vfx/ice.png",
+   "variant": 0
+  },
+  {
+   "id": "barrage",
+   "output": "public/assets/moves/barrage.png",
+   "outputSha256": "ed5bf2c7f0aaee4e24f290d39e9611a04cd01c54db70a7c5ae39693ce308b33f",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "barrier",
+   "output": "public/assets/moves/barrier.png",
+   "outputSha256": "b09b38417a6b94e3d7d1af99bd617d4280929e3ba46b3101e9e50f0dd5a00014",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "bite",
+   "output": "public/assets/moves/bite.png",
+   "outputSha256": "2bc6fb4e650e2218c7ab175f6f82fe42916b32452ceb8d0c08da62dcdbd59d2d",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "blastBurn",
+   "output": "public/assets/moves/blastBurn.png",
+   "outputSha256": "59673b9dd56ec8f4e9c6bb74365de448cff888f443b6f667b9aea021a82e3c74",
+   "sourceSheet": "public/assets/vfx/fire.png",
+   "variant": 0
+  },
+  {
+   "id": "blizzard",
+   "output": "public/assets/moves/blizzard.png",
+   "outputSha256": "d090d823b88e596310f8a16929637a435040bda14590ba99ee2465caafcb9d47",
+   "sourceSheet": "public/assets/vfx/ice.png",
+   "variant": 0
+  },
+  {
+   "id": "boneClub",
+   "output": "public/assets/moves/boneClub.png",
+   "outputSha256": "b278403cbeeb322010e5adc97bd26b8ea67a380e140644b8bdcbe92d946956ea",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "boneRush",
+   "output": "public/assets/moves/boneRush.png",
+   "outputSha256": "984df1cfeb434084cc9e2f10d01a41bddc0b17642a3b6f79f1531d257e89ceaa",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "bonemerang",
+   "output": "public/assets/moves/bonemerang.png",
+   "outputSha256": "73265af2fdcc44fc60a24a80aca216a27483e0a24bb748b6a54fe5d7488cf24e",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "braveBird",
+   "output": "public/assets/moves/braveBird.png",
+   "outputSha256": "c3da005af977a724901b853c75b398aed124e3849df791b25ddaeed3f460463d",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "brickBreak",
+   "output": "public/assets/moves/brickBreak.png",
+   "outputSha256": "b1742918d1cbfe302513c079d8e8415d7848c848ef154cb9bb9ea0f4692cdbbd",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "brine",
+   "output": "public/assets/moves/brine.png",
+   "outputSha256": "6bc6bc00af600d7c561588c3900097856c5b0ba548e25ff5ba4a7f12bf350844",
+   "sourceSheet": "public/assets/vfx/water.png",
+   "variant": 0
+  },
+  {
+   "id": "bubbleBeam",
+   "output": "public/assets/moves/bubbleBeam.png",
+   "outputSha256": "66dc2c12fb8f936df8af2fa001669cf82d8c02a1d30c2601a8dd197d32357c74",
+   "sourceSheet": "public/assets/vfx/bubble.png",
+   "variant": 0
+  },
+  {
+   "id": "bugBite",
+   "output": "public/assets/moves/bugBite.png",
+   "outputSha256": "c53503779afe6bd6554a636844e8de94f3be42adb0875e1a0144aa9e65de9656",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "bugBuzz",
+   "output": "public/assets/moves/bugBuzz.png",
+   "outputSha256": "d27598214285b9be49fd2d32507421315cc41228d29e07c6fefd3a3c989f90c1",
+   "sourceSheet": "public/assets/vfx/seed.png",
+   "variant": 0
+  },
+  {
+   "id": "bulkUp",
+   "output": "public/assets/moves/bulkUp.png",
+   "outputSha256": "954a2b7ee98470048fe092d8258a495a83900e3040d7d30c2da158f0039b2381",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "bulldoze",
+   "output": "public/assets/moves/bulldoze.png",
+   "outputSha256": "afef1b786de4d3161cfab15094fc1058e88bddb4c44e752bee68ce81a8d85b61",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "calmMind",
+   "output": "public/assets/moves/calmMind.png",
+   "outputSha256": "7bdf6a51db2977d8c752f0604af58ff986834d9bd41930c00854022f34f923c6",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "chargeBeam",
+   "output": "public/assets/moves/chargeBeam.png",
+   "outputSha256": "1f6e315ab1507f4891851b4f60331741e4c2ef2f84a70e97db3555e324ad081c",
+   "sourceSheet": "public/assets/vfx/bolt.png",
+   "variant": 0
+  },
+  {
+   "id": "charm",
+   "output": "public/assets/moves/charm.png",
+   "outputSha256": "1eb4fc7dbed29bbb6647cead2837a57f2068187ff578d009f7b2d220ce4fbf4f",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "clamp",
+   "output": "public/assets/moves/clamp.png",
+   "outputSha256": "53f2748b9d82a967bcca7550e2760242cf506e145db993ed0fa5983ae57924d3",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "closeCombat",
+   "output": "public/assets/moves/closeCombat.png",
+   "outputSha256": "43f9634c69da739feef1a83e60d305b0cce693d741b14d0f99f3af54faf80521",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "cometPunch",
+   "output": "public/assets/moves/cometPunch.png",
+   "outputSha256": "001e45fc062d89068aacba82eb434ff7247c31c3dace78d78f69d8f83aa0d6f4",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "confuseRay",
+   "output": "public/assets/moves/confuseRay.png",
+   "outputSha256": "dcbf8f7ccdc68173dd6448d46f9a3745bea393cd65d7e733e9755dadc4b25562",
+   "sourceSheet": "public/assets/vfx/ghost.png",
+   "variant": 0
+  },
+  {
+   "id": "confusion",
+   "output": "public/assets/moves/confusion.png",
+   "outputSha256": "084da9f9f22eb823f4a3741bb5df54f8842258265505ed57c3b602e1f1b0bc0d",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "conversion",
+   "output": "public/assets/moves/conversion.png",
+   "outputSha256": "efa2f8e119cec32632361967ecf5afa59939844fa6eb9144efb5235e5ab4e5dd",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "counter",
+   "output": "public/assets/moves/counter.png",
+   "outputSha256": "03460212c0629ddc60384cb776143654b52de75cda93ab47ceff9d71d69e3410",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "crabhammer",
+   "output": "public/assets/moves/crabhammer.png",
+   "outputSha256": "5303b9cfac762d619345df151776de191f203069cf2eee433bd54405e934a405",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "crossChop",
+   "output": "public/assets/moves/crossChop.png",
+   "outputSha256": "c787adcd2a1e81a1bf4b1141c12a0718ae6aa6342c8a405e0813d0dee3a449cc",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "crossPoison",
+   "output": "public/assets/moves/crossPoison.png",
+   "outputSha256": "8a35d6102fced40771b75e7a2ba6f7fce01774c216d0f9d96dd921ecba1da56d",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "crunch",
+   "output": "public/assets/moves/crunch.png",
+   "outputSha256": "b9f2cfb4d0c5af713941a5f9230174ecd76000e30076294499be5919731143f9",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "curse",
+   "output": "public/assets/moves/curse.png",
+   "outputSha256": "de8741f27b59ba6c4a16be829be3ae38fb9d5c94df613fb2c0953edeedbb6974",
+   "sourceSheet": "public/assets/vfx/ghost.png",
+   "variant": 0
+  },
+  {
+   "id": "darkPulse",
+   "output": "public/assets/moves/darkPulse.png",
+   "outputSha256": "aa151d2d411ec6f509d207459bbc9e97e44b8b4c31d651d48ab4b47b96780353",
+   "sourceSheet": "public/assets/vfx/ghost.png",
+   "variant": 0
+  },
+  {
+   "id": "dazzlingGleam",
+   "output": "public/assets/moves/dazzlingGleam.png",
+   "outputSha256": "f274425e3c6cb233626463fa34943f2babe41d4d7c95340161efc560ea859998",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "defenseCurl",
+   "output": "public/assets/moves/defenseCurl.png",
+   "outputSha256": "e9d7cdd8e31e06b49892f3014cf5a0b48b36f1f8ae89f24c65b53e7d1adbdbc7",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "dig",
+   "output": "public/assets/moves/dig.png",
+   "outputSha256": "29946dfb2c276923f628c03ed1b8b4974ca44f4c73a28eeab499ef69ee5b0786",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "disarmingVoice",
+   "output": "public/assets/moves/disarmingVoice.png",
+   "outputSha256": "ee674273383f091b810b7c0973b417901284786ba9bd13c67882bd89a715a0be",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "discharge",
+   "output": "public/assets/moves/discharge.png",
+   "outputSha256": "82f25b2d86da98ae668d27566aff69e6528c9a7662394b24ea34f9cd95d710cf",
+   "sourceSheet": "public/assets/vfx/bolt.png",
+   "variant": 0
+  },
+  {
+   "id": "dizzyPunch",
+   "output": "public/assets/moves/dizzyPunch.png",
+   "outputSha256": "070bef605ab32a8d08d0f3961fb3bdc9c58227e690ba4c4d828b63f8f5f2221d",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "doubleEdge",
+   "output": "public/assets/moves/doubleEdge.png",
+   "outputSha256": "9447221de17d659930766b2d21c5474966412488cd16143b919b4ee40cb48cd1",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "doubleKick",
+   "output": "public/assets/moves/doubleKick.png",
+   "outputSha256": "f08c2edd1033d758ede7be358b1ebd678a7c2aadabe6fc294b8fa42071f7bbb3",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "dracoMeteor",
+   "output": "public/assets/moves/dracoMeteor.png",
+   "outputSha256": "f6add0812fefec9832aab927e0a4b035b0cc5a538858594f18ffdfc539d2ea3b",
+   "sourceSheet": "public/assets/vfx/dragonEnergy.png",
+   "variant": 0
+  },
+  {
+   "id": "dragonBreath",
+   "output": "public/assets/moves/dragonBreath.png",
+   "outputSha256": "7c0ed4646a64e7e6893013f393b6834dc237e2ec32d3e2ea30cfee61d65c1e39",
+   "sourceSheet": "public/assets/vfx/dragonEnergy.png",
+   "variant": 0
+  },
+  {
+   "id": "dragonDance",
+   "output": "public/assets/moves/dragonDance.png",
+   "outputSha256": "bcb4f0727f482e529d2e5d9849353fd894bbfc86407de3a9a6a4b7773f74634f",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "dragonPulse",
+   "output": "public/assets/moves/dragonPulse.png",
+   "outputSha256": "033bd8068f7c07ed5040db590d6808f05ac9069f2e3a84a782be6ea35853f8ea",
+   "sourceSheet": "public/assets/vfx/dragonEnergy.png",
+   "variant": 0
+  },
+  {
+   "id": "dragonRush",
+   "output": "public/assets/moves/dragonRush.png",
+   "outputSha256": "158d36d3aec232e6a2280aacebf2e03491b4feb586c058acdda85f445d180dc8",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "dragonTail",
+   "output": "public/assets/moves/dragonTail.png",
+   "outputSha256": "a087f30eeaa0cad3085439d46a6b41324a4732550a5ecb2010fa20b329264b80",
+   "sourceSheet": "public/assets/vfx/dragonEnergy.png",
+   "variant": 0
+  },
+  {
+   "id": "drainingKiss",
+   "output": "public/assets/moves/drainingKiss.png",
+   "outputSha256": "5a1808b29a30c0cd97f71e12da735744ee64ad2a718c56510afa06dcdc8a4631",
+   "sourceSheet": "public/assets/vfx/drain.png",
+   "variant": 0
+  },
+  {
+   "id": "dreamEater",
+   "output": "public/assets/moves/dreamEater.png",
+   "outputSha256": "fdc52f6208611a1a8759980e4b0f2ddc89057b6a7f18a8cd081d8b4c11ef6359",
+   "sourceSheet": "public/assets/vfx/drain.png",
+   "variant": 0
+  },
+  {
+   "id": "drillPeck",
+   "output": "public/assets/moves/drillPeck.png",
+   "outputSha256": "147556af4174961c8a1d2f4a6fc570fa87d591d886cee194e127c7601aa8e1a6",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "dynamicPunch",
+   "output": "public/assets/moves/dynamicPunch.png",
+   "outputSha256": "2a10d9b908784fa91f2cc17e709139e3fb97005c24796edc1129e6f683bf7a61",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "eggBomb",
+   "output": "public/assets/moves/eggBomb.png",
+   "outputSha256": "41e581572e2d8b93acf850ef655aca3b92171505c734ee23009206d76a5c551a",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "electroBall",
+   "output": "public/assets/moves/electroBall.png",
+   "outputSha256": "04debec9e8d967c99476d9b1e2652b0f7e41cb363fc7fdcbee30468500b445a2",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "explosion",
+   "output": "public/assets/moves/explosion.png",
+   "outputSha256": "7fc72b5d4246d0ed577a79aeb3b4a2ea75e2270946f5f2ba72bfaa644aa49bb4",
+   "sourceSheet": "public/assets/vfx/fire.png",
+   "variant": 0
+  },
+  {
+   "id": "fairyWind",
+   "output": "public/assets/moves/fairyWind.png",
+   "outputSha256": "0416b6889e1c2887b827e040030d483c4cfee02189b0d50e7de31ae3a2180817",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "featherDance",
+   "output": "public/assets/moves/featherDance.png",
+   "outputSha256": "18fb87f40a05d3d5d78f4a1928654b8be88ab4189145b2788826ad262479160e",
+   "sourceSheet": "public/assets/vfx/gust.png",
+   "variant": 0
+  },
+  {
+   "id": "feintAttack",
+   "output": "public/assets/moves/feintAttack.png",
+   "outputSha256": "2f08b6c647486add99e56fe5e5c844ad531bf61cefad62d3860fe565276326e1",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "fireBlast",
+   "output": "public/assets/moves/fireBlast.png",
+   "outputSha256": "dee20591e4d29779dccec77f9815880582b0b3c667fa3aac2f050e224679a7f0",
+   "sourceSheet": "public/assets/vfx/fire.png",
+   "variant": 0
+  },
+  {
+   "id": "fireFang",
+   "output": "public/assets/moves/fireFang.png",
+   "outputSha256": "90fab607a922bce31957f59ac428d1d4870e7c5a9ab1d489823fba0df6d7e8bc",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "firePunch",
+   "output": "public/assets/moves/firePunch.png",
+   "outputSha256": "9f8753ddefcd12074ea5deadd71e7c256ea89f3b347411aa556fa2f3dafe2675",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "fireSpin",
+   "output": "public/assets/moves/fireSpin.png",
+   "outputSha256": "1298b053a5fb12159b23ed1f6462a429d2599516a83439c62f2691f92a62417e",
+   "sourceSheet": "public/assets/vfx/fire.png",
+   "variant": 0
+  },
+  {
+   "id": "fissure",
+   "output": "public/assets/moves/fissure.png",
+   "outputSha256": "3c9fb4d19c6a7252f01258d40777c7c00e8db58b6977206222272fb257dcac5d",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "flameWheel",
+   "output": "public/assets/moves/flameWheel.png",
+   "outputSha256": "7a1073f1f2cd57d48ade54d10251f6ac9088ba5be10cdaa343ed50a8f481e374",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "flamethrower",
+   "output": "public/assets/moves/flamethrower.png",
+   "outputSha256": "de5224ce15e37305a2b49400d286e8bcc932bc13811d0a2855ff55d7526500df",
+   "sourceSheet": "public/assets/vfx/fire.png",
+   "variant": 0
+  },
+  {
+   "id": "flareBlitz",
+   "output": "public/assets/moves/flareBlitz.png",
+   "outputSha256": "10fbfcff34586c0170de47c1c18efd6d7b2d4b603fda6bb88c143f7f7a5ba37a",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "flashCannon",
+   "output": "public/assets/moves/flashCannon.png",
+   "outputSha256": "2825aad47601708dde40e36daddf496517e2ab224b675257fd033113aaa65df0",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "fly",
+   "output": "public/assets/moves/fly.png",
+   "outputSha256": "f125c5152881a2d35265cd0afad366fd4ff4ddad379c1e3037bf62a116539e9a",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "focusEnergy",
+   "output": "public/assets/moves/focusEnergy.png",
+   "outputSha256": "c4c4e0ee6a7d55354ab96af4681f6ae46f8908eeb1022c1452d51dd367b52186",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "focusPunch",
+   "output": "public/assets/moves/focusPunch.png",
+   "outputSha256": "a8d423698525e82ed1567c9f6efe32553b4bebd18157980b4d292a535a372312",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "furyAttack",
+   "output": "public/assets/moves/furyAttack.png",
+   "outputSha256": "e02327199687da5f2f2fcf64e53f3aa7849d13258ac7ec691bcc4c99eac0d6f6",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "furyCutter",
+   "output": "public/assets/moves/furyCutter.png",
+   "outputSha256": "98ba17ef2b5d2885c169e7095f5e1711bab23cc5a81be1fe9943e2c71caa55ad",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "furySwipes",
+   "output": "public/assets/moves/furySwipes.png",
+   "outputSha256": "c21ad223212d37aeaa5af9935f67152de951bdf2e955c733ffd2ad7b581eb3d1",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "futureSight",
+   "output": "public/assets/moves/futureSight.png",
+   "outputSha256": "fdd741cd35ce7b45162b6bf2d0638c2555526a97518c96ac0f411f16f899f823",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "glare",
+   "output": "public/assets/moves/glare.png",
+   "outputSha256": "37cf64e0a62090ea8bd46da87486bf7bee8658fe59ad11dc817ece2962e1badb",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "gunkShot",
+   "output": "public/assets/moves/gunkShot.png",
+   "outputSha256": "595bd2742b946972bbfcae084422e8a8021cfc87f964ad0696472a55829fccf4",
+   "sourceSheet": "public/assets/vfx/poison.png",
+   "variant": 0
+  },
+  {
+   "id": "gust",
+   "output": "public/assets/moves/gust.png",
+   "outputSha256": "260857bd738f4697272f1a7f7097090424559e610da16f5992b57cda42578e84",
+   "sourceSheet": "public/assets/vfx/gust.png",
+   "variant": 0
+  },
+  {
+   "id": "gyroBall",
+   "output": "public/assets/moves/gyroBall.png",
+   "outputSha256": "717061a088b5d957099ec1085b26208234e7e8c158df877c1008acff2d315db3",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "harden",
+   "output": "public/assets/moves/harden.png",
+   "outputSha256": "148cb9a00fcc25e3f81aee072808664fb26dc3f515d09598b35f3eafd2f44a23",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "headbutt",
+   "output": "public/assets/moves/headbutt.png",
+   "outputSha256": "49080c14726f4042466c7dcc64eb3cc9f942bac48c4af6de7680d05d41764c65",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "heatWave",
+   "output": "public/assets/moves/heatWave.png",
+   "outputSha256": "27cf6b4c05a14cd4d23fd3f9bb85ba07f164791517e5aeb9d01ffc05ec6e6162",
+   "sourceSheet": "public/assets/vfx/fire.png",
+   "variant": 0
+  },
+  {
+   "id": "hex",
+   "output": "public/assets/moves/hex.png",
+   "outputSha256": "095f3b02e7a295f3d78bc05dd1e914ec2662c30321f8eafa1a70ccce77b48d98",
+   "sourceSheet": "public/assets/vfx/ghost.png",
+   "variant": 0
+  },
+  {
+   "id": "highJumpKick",
+   "output": "public/assets/moves/highJumpKick.png",
+   "outputSha256": "83fc6386136b9342833d5ae819ce67a00feecee0956883eafaa3850072ad6b26",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "hornAttack",
+   "output": "public/assets/moves/hornAttack.png",
+   "outputSha256": "02fc0b0125ad8cd98baac8498ff56b07dbbe8a1842295a3ab1c65fc844607ee6",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "hurricane",
+   "output": "public/assets/moves/hurricane.png",
+   "outputSha256": "a3ea80d4c4bbcc493c436311d55a3e6559463fa8a6da180d2f28cde2b07b1d85",
+   "sourceSheet": "public/assets/vfx/gust.png",
+   "variant": 0
+  },
+  {
+   "id": "hydroCannon",
+   "output": "public/assets/moves/hydroCannon.png",
+   "outputSha256": "4013f6ef35194dead2e561bf39663ea084bada9be57c238e7cb28d30c2609d14",
+   "sourceSheet": "public/assets/vfx/beam.png",
+   "variant": 0
+  },
+  {
+   "id": "hyperBeam",
+   "output": "public/assets/moves/hyperBeam.png",
+   "outputSha256": "7ed9377c488f25d9a9a237366ea32b4660d327653f0c5f49897ce794b6905914",
+   "sourceSheet": "public/assets/vfx/beam.png",
+   "variant": 0
+  },
+  {
+   "id": "hyperFang",
+   "output": "public/assets/moves/hyperFang.png",
+   "outputSha256": "16b8265da0ec28e78ed6558b562835d2f7b3e11f014f36a04a8f4afd40f0484b",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "hypnosis",
+   "output": "public/assets/moves/hypnosis.png",
+   "outputSha256": "cafa130a72522519f9b73453ed4f661cc72fcc552d9dab054ac7ba6cad0ec964",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "iceBeam",
+   "output": "public/assets/moves/iceBeam.png",
+   "outputSha256": "5ea3f19adde96ca0348c48ee0d0678ba5769a7fde15b05ce2b0c8c15140c7b1a",
+   "sourceSheet": "public/assets/vfx/ice.png",
+   "variant": 0
+  },
+  {
+   "id": "icePunch",
+   "output": "public/assets/moves/icePunch.png",
+   "outputSha256": "429f9430b3574f5e22bb1dddffad851b1a079d937341f19fbb4159da7a7fd3c0",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "iceShard",
+   "output": "public/assets/moves/iceShard.png",
+   "outputSha256": "ae3ae7c5d2ff7c59829de53a17eb3b980128a5a6f29b3f5536488000944793e6",
+   "sourceSheet": "public/assets/vfx/ice.png",
+   "variant": 0
+  },
+  {
+   "id": "iceSpinner",
+   "output": "public/assets/moves/iceSpinner.png",
+   "outputSha256": "9f27ab2527da3bc7637cf9efd41599036a12ae6a61271098cf557bf938f96cce",
+   "sourceSheet": "public/assets/vfx/ice.png",
+   "variant": 0
+  },
+  {
+   "id": "icyWind",
+   "output": "public/assets/moves/icyWind.png",
+   "outputSha256": "dbf3a8865137511180f4d27887b5b397206acef670cfd62a86addf41a86625c1",
+   "sourceSheet": "public/assets/vfx/ice.png",
+   "variant": 0
+  },
+  {
+   "id": "infestation",
+   "output": "public/assets/moves/infestation.png",
+   "outputSha256": "2126e60f28b3a80dd566fd1d1e2576dc7943a941b892b7c3adea2259c0dbd70d",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "ironDefense",
+   "output": "public/assets/moves/ironDefense.png",
+   "outputSha256": "47788891097a7375666b1ef4cf79ee88ab424e3eaa35d75e8f24dc5129689c40",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "ironTail",
+   "output": "public/assets/moves/ironTail.png",
+   "outputSha256": "59c9d27c7483307bdb23de95f4601ab4937672ca50d10582302ab8220a0087a8",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "karateChop",
+   "output": "public/assets/moves/karateChop.png",
+   "outputSha256": "38b507e31d0c4c47ecd503167ce6b406c3c94eb3f93ed626f224cff1a862ac5f",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "kinesis",
+   "output": "public/assets/moves/kinesis.png",
+   "outputSha256": "e917fa27e232a29d1ff9ab557e180c5e4d0131c691fee0e55d1dbfe28c6cfbd3",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "leafBlade",
+   "output": "public/assets/moves/leafBlade.png",
+   "outputSha256": "0ca955192854cbd4e586fdcdcfaa2eafc681710505de6a1149a9d26cfb5baed8",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "leechLife",
+   "output": "public/assets/moves/leechLife.png",
+   "outputSha256": "32056112a18f8489555c3a6185ec5052a0681587579e9a227de05ad95029459a",
+   "sourceSheet": "public/assets/vfx/drain.png",
+   "variant": 0
+  },
+  {
+   "id": "leer",
+   "output": "public/assets/moves/leer.png",
+   "outputSha256": "6274b15b49b1f0571aee7cc8c989b18ea376dc28c2fc7b20d87ad904330eb72a",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "lick",
+   "output": "public/assets/moves/lick.png",
+   "outputSha256": "54cc75a0a881c5262cb887287ea430bd17f8add82a5f105a9221a754950354b7",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "lifeDew",
+   "output": "public/assets/moves/lifeDew.png",
+   "outputSha256": "fdb0086fb644779f0aadbd80a2af7bacd109409143bc1c5e0685f662aaf93548",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "lightScreen",
+   "output": "public/assets/moves/lightScreen.png",
+   "outputSha256": "ebd559ee4695cdf1b8d3ec82ee119a85446f6829787504fbcb8c2c6f53de8922",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "lovelyKiss",
+   "output": "public/assets/moves/lovelyKiss.png",
+   "outputSha256": "19e24655781c0df659d5c25d539b457f4e36cc7cafbaf63df7fdbc79a14f005a",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "lowKick",
+   "output": "public/assets/moves/lowKick.png",
+   "outputSha256": "d41756c5f3c23c2c52954a34b5c6aa7e067853121933073c0d8390c8145d6fd9",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "machPunch",
+   "output": "public/assets/moves/machPunch.png",
+   "outputSha256": "756497f0b49f591aff9e03921fcca8aa2369db3b5738d6bac164570bb2e9c75a",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "magnetBomb",
+   "output": "public/assets/moves/magnetBomb.png",
+   "outputSha256": "56e551781f1fcc67efdc26d6bd7587d850221c3b053ce71af4b77b1c2412b55e",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "magnitude",
+   "output": "public/assets/moves/magnitude.png",
+   "outputSha256": "cc14972cb9cd3358d4253f7c9dd3f2a00cea5cc84634e58a3e4d8ac9866b970f",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "meditate",
+   "output": "public/assets/moves/meditate.png",
+   "outputSha256": "1e2a5ae5c4a312ff98c0f100b4da3f4591878c5cbf4fbc5303854d65fa8d08e0",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "megaKick",
+   "output": "public/assets/moves/megaKick.png",
+   "outputSha256": "0bd22042dadb17046e71b88ed367cd62b2286144772a9f309f500f6d3a57be51",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "megaPunch",
+   "output": "public/assets/moves/megaPunch.png",
+   "outputSha256": "58dacacbe93f780cf4bb789503b60f4769e698b1da37fda153dff7e955ff4996",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "megahorn",
+   "output": "public/assets/moves/megahorn.png",
+   "outputSha256": "1144b4d10ff037c5bd207e73d7d889822114dd80cb7fe5ca4749f3398a0fa0a1",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "metronome",
+   "output": "public/assets/moves/metronome.png",
+   "outputSha256": "155122b38cf0b3a50342a04b46f596c80d2515c62c84aa3d90b9475d7e1e60da",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "minimize",
+   "output": "public/assets/moves/minimize.png",
+   "outputSha256": "dcf3bea1e716e94a5cb46d2bafb2d5bd2ec13287293252b04c4390ebbbfe9819",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "mirrorShot",
+   "output": "public/assets/moves/mirrorShot.png",
+   "outputSha256": "7b56c2801c8c48ef6e834ac7e5470edf6f48fa5e3353ee52be7afe4c7e80ecc9",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "mist",
+   "output": "public/assets/moves/mist.png",
+   "outputSha256": "a56eac80f9def08eac22ad1de672a4a496d5e42229c492f51131fda668cc647d",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "moonblast",
+   "output": "public/assets/moves/moonblast.png",
+   "outputSha256": "f788233866b88323baac9956345dc03678be7b6fcd8f7eba18f7abeaf841d19e",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "moonlight",
+   "output": "public/assets/moves/moonlight.png",
+   "outputSha256": "64cdb4375a66231bfb95c9cd38389bfdd2837c562249e039861691001d676bed",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "mudShot",
+   "output": "public/assets/moves/mudShot.png",
+   "outputSha256": "2abe32d96fd293cf6b761d6b953fa8b445b8329d6538500cc9d7aa30a728cd38",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "mudSlap",
+   "output": "public/assets/moves/mudSlap.png",
+   "outputSha256": "ee0a7d438811a9afbf8830412dd2a52c1adfed2b5d3ea2fcfd538225da21ca1e",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "muddyWater",
+   "output": "public/assets/moves/muddyWater.png",
+   "outputSha256": "120c2d8edcdce072ee600e9f3eace1692a656fa3fca20b53e5e61ba864ac6704",
+   "sourceSheet": "public/assets/vfx/water.png",
+   "variant": 0
+  },
+  {
+   "id": "nightShade",
+   "output": "public/assets/moves/nightShade.png",
+   "outputSha256": "951cc24df2259c3742be1157b10c690af22a671d9848104ed80104ca3e19de63",
+   "sourceSheet": "public/assets/vfx/ghost.png",
+   "variant": 0
+  },
+  {
+   "id": "nightSlash",
+   "output": "public/assets/moves/nightSlash.png",
+   "outputSha256": "9ce0ee2e79717331190a7007e0f72086f829696e981083364192bb3b8d8f834a",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "ominousWind",
+   "output": "public/assets/moves/ominousWind.png",
+   "outputSha256": "9db397f294a40ae7d4af943d27c353da755dfee89e002e7c1a92196df7db090b",
+   "sourceSheet": "public/assets/vfx/ghost.png",
+   "variant": 0
+  },
+  {
+   "id": "outrage",
+   "output": "public/assets/moves/outrage.png",
+   "outputSha256": "f80f7e1f33446bf01ecac30c1745968c53b5fc51e504f67b52113bd47b6cc8e4",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "payDay",
+   "output": "public/assets/moves/payDay.png",
+   "outputSha256": "b5cfd8efbfbbc5728443090d3e257138c1a74bd925089de9ed70e8cd8e3a407f",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "peck",
+   "output": "public/assets/moves/peck.png",
+   "outputSha256": "22eae5b368abf9b3c865937069b7fcc2d615d42b7c749248fa5e25643b23debe",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "phantomForce",
+   "output": "public/assets/moves/phantomForce.png",
+   "outputSha256": "4dc58e41272d1d08f7736eb42288822bb74fa78031c17a7df799d7a75d122fab",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "pinMissile",
+   "output": "public/assets/moves/pinMissile.png",
+   "outputSha256": "def6e721e540aa2947dc5147d4af9b3df4e0ab09a6338cacc287f1debfad8cda",
+   "sourceSheet": "public/assets/vfx/seed.png",
+   "variant": 0
+  },
+  {
+   "id": "playRough",
+   "output": "public/assets/moves/playRough.png",
+   "outputSha256": "8fdb81888aac8b2dd5031eaad1566617a707f393daa2cb7038a9379167285552",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "poisonFang",
+   "output": "public/assets/moves/poisonFang.png",
+   "outputSha256": "7a7eba39bf424ae03efccd21d9c9995efff95b52ae670d3897fb84701b92dbd5",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "poisonGas",
+   "output": "public/assets/moves/poisonGas.png",
+   "outputSha256": "07988df1565440d2f0ecae02b98a544971f6f864ec9d7ef743d6dbb049a43339",
+   "sourceSheet": "public/assets/vfx/poison.png",
+   "variant": 0
+  },
+  {
+   "id": "poisonSting",
+   "output": "public/assets/moves/poisonSting.png",
+   "outputSha256": "924ab6790416b9ef48f8d76590cc1b027a2f9a791dab56b71d6346ba5170b70e",
+   "sourceSheet": "public/assets/vfx/poison.png",
+   "variant": 0
+  },
+  {
+   "id": "pollenPuff",
+   "output": "public/assets/moves/pollenPuff.png",
+   "outputSha256": "454c608bff2731939452c72b0e1af08914c40a78d8e16edd9cd47d23fc3456a1",
+   "sourceSheet": "public/assets/vfx/bloom.png",
+   "variant": 0
+  },
+  {
+   "id": "pound",
+   "output": "public/assets/moves/pound.png",
+   "outputSha256": "dd180f5ee03b22936a63f3e5def431dd35c395bba7c18bf2dcff0ee356bbea98",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "powderSnow",
+   "output": "public/assets/moves/powderSnow.png",
+   "outputSha256": "ee344907af2931cab947ea876037e504389c2c3ac2a690be858b5fe766a9222c",
+   "sourceSheet": "public/assets/vfx/ice.png",
+   "variant": 0
+  },
+  {
+   "id": "powerGem",
+   "output": "public/assets/moves/powerGem.png",
+   "outputSha256": "19fc3a72058966ca65931ccb70e2fa44f24472088512b674fef1632ee4d8a8e4",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "psybeam",
+   "output": "public/assets/moves/psybeam.png",
+   "outputSha256": "a77939a85a865f5896c57a071c8eb83bff5a99a978e35e0ea87fbef2ae775c15",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "psychic",
+   "output": "public/assets/moves/psychic.png",
+   "outputSha256": "07dbd54dc85b4ddb16e08a2079e424682cfb798e919e057ca71263dd81555618",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "psychoCut",
+   "output": "public/assets/moves/psychoCut.png",
+   "outputSha256": "e5a476e4f02ce6e2c6f92e42a534102083cb8620ee63aff3116d5ff02a0e5f23",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "psystrike",
+   "output": "public/assets/moves/psystrike.png",
+   "outputSha256": "06acd4381647aedda8f388545c94c7203063c9d63085f3b6b92cf122226bca11",
+   "sourceSheet": "public/assets/vfx/beam.png",
+   "variant": 0
+  },
+  {
+   "id": "psywave",
+   "output": "public/assets/moves/psywave.png",
+   "outputSha256": "53992d0c05fa42ac7ff96a1e301c048d177ea755ab22dfbc4a75fb2d505c38f3",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  },
+  {
+   "id": "pursuit",
+   "output": "public/assets/moves/pursuit.png",
+   "outputSha256": "521e9e9950f3b13e892b3787666eb6eb2200757d7999d693cc37eb99bec05be3",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "quickAttack",
+   "output": "public/assets/moves/quickAttack.png",
+   "outputSha256": "f4dfda2cf521adc3212eaa3c869ac5555c34fd7e2bc88f4a753a8c3315d32694",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "quiverDance",
+   "output": "public/assets/moves/quiverDance.png",
+   "outputSha256": "c19ebb719c0eb64d1b43910bc7a3c50519a3616947b5dde588b0bcde30073b91",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "rainDance",
+   "output": "public/assets/moves/rainDance.png",
+   "outputSha256": "26ea681ddaea5076cecbda02cc07da898edfcd20fa9a90f094d6a34a837f31db",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "recover",
+   "output": "public/assets/moves/recover.png",
+   "outputSha256": "8a4465c1802014fccd5b5649ccfb39fde80c5d609ea74650f09afcd53e5007a3",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "reflect",
+   "output": "public/assets/moves/reflect.png",
+   "outputSha256": "70b4bf5a166f404ba7b3910b83674a691d1e34d3e689b48d0d7f872dff7dccf5",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "rest",
+   "output": "public/assets/moves/rest.png",
+   "outputSha256": "d7c037117199eafada876cad2a8f6c77c85e7ae437894536af36614846b872bc",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "rockBlast",
+   "output": "public/assets/moves/rockBlast.png",
+   "outputSha256": "7392ea8b617039e9f21cfb357d1aec1f58a73853e2b8860c813a4dccb19e7059",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "rockPolish",
+   "output": "public/assets/moves/rockPolish.png",
+   "outputSha256": "b010051b71ece1a40e4c96946baff79d3a38922c696a65cae2f4978bbfa5fe17",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "rockSlide",
+   "output": "public/assets/moves/rockSlide.png",
+   "outputSha256": "d95670b28990fde332aecc3570442879e5cecc230a8200dd2e845ec9a9909031",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "rockThrow",
+   "output": "public/assets/moves/rockThrow.png",
+   "outputSha256": "fca169f2ac6f0a7da291926339b13f07969f42d32a789c70a15a1e9e920bd541",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "rockTomb",
+   "output": "public/assets/moves/rockTomb.png",
+   "outputSha256": "3335788909a1ac5cc740f8281bfed61d868707a2bf2b4af8c659366fc7d975b4",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "rollingKick",
+   "output": "public/assets/moves/rollingKick.png",
+   "outputSha256": "1be9948f8920d995aa25583361cae16cd22e92c1728b4f97cc553031c63bfa0e",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "rollout",
+   "output": "public/assets/moves/rollout.png",
+   "outputSha256": "9bcac68ef28c6c222860b4f23ece1835a3c3c7d34f38742239da0996dc964365",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "roost",
+   "output": "public/assets/moves/roost.png",
+   "outputSha256": "2d7b69f9cdfb5ff0ca8504789212e5f0a81af9726c7d4626b530d1bfb775b870",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "sandAttack",
+   "output": "public/assets/moves/sandAttack.png",
+   "outputSha256": "aa86d3834ef74953b2d0d0d6770e807c3db05df00ec493156c7d0a5ded9cc4a9",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "sandTomb",
+   "output": "public/assets/moves/sandTomb.png",
+   "outputSha256": "32b5d460cc91a72a87c2cae9a933ee1128383248b23c1adcc0217cafb0d5456e",
+   "sourceSheet": "public/assets/vfx/ground.png",
+   "variant": 0
+  },
+  {
+   "id": "sandstorm",
+   "output": "public/assets/moves/sandstorm.png",
+   "outputSha256": "b55b6bb06673c86d0dc141ced2b39521017c0562709f3a411269744ba0caae91",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "scald",
+   "output": "public/assets/moves/scald.png",
+   "outputSha256": "08820326f3199de35e8c55e8121b7c8b4634b553f9646f1eb4cb535726b02e01",
+   "sourceSheet": "public/assets/vfx/water.png",
+   "variant": 0
+  },
+  {
+   "id": "screech",
+   "output": "public/assets/moves/screech.png",
+   "outputSha256": "cfc6b23fb65c7c1814f4fd0dde6748790c35c915d71e37c920cbca80b317b43f",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "seismicToss",
+   "output": "public/assets/moves/seismicToss.png",
+   "outputSha256": "17a1d5965badf35c243f4bf2c1419ba5535fae4c365834be7661582d946d5060",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "selfDestruct",
+   "output": "public/assets/moves/selfDestruct.png",
+   "outputSha256": "504ddcb42a6d8a869ab27da5904858b8099b599f9e33577481ffb5679ad5acc2",
+   "sourceSheet": "public/assets/vfx/fire.png",
+   "variant": 0
+  },
+  {
+   "id": "shadowBall",
+   "output": "public/assets/moves/shadowBall.png",
+   "outputSha256": "15bd3c89b7b2cc60fb323a87832b1f8711a3633acf54a079f4a77b09d57b75e1",
+   "sourceSheet": "public/assets/vfx/ghost.png",
+   "variant": 0
+  },
+  {
+   "id": "shadowClaw",
+   "output": "public/assets/moves/shadowClaw.png",
+   "outputSha256": "86b35412d71ec4aa39fafe8ef3508249ac66bc1b236bd402c2c0f8958bc83e6f",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "shadowPunch",
+   "output": "public/assets/moves/shadowPunch.png",
+   "outputSha256": "aa592c3bf47e171c881b809d793ac7fbbd05bd3f60e0d47942209ec394c8284f",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "shadowSneak",
+   "output": "public/assets/moves/shadowSneak.png",
+   "outputSha256": "40a8db22798ca562379ecb4cdd4c97719bb94ba0c803dc219538fd8f682dae4d",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "sharpen",
+   "output": "public/assets/moves/sharpen.png",
+   "outputSha256": "fcd4d88accd3a24655144cb6898ef61ed282a02a0856197af288194ee3648183",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "sheerCold",
+   "output": "public/assets/moves/sheerCold.png",
+   "outputSha256": "962c4fc4121525821e989dfe31888e7b3a99674168f67768067ea0b5f6667eb4",
+   "sourceSheet": "public/assets/vfx/ice.png",
+   "variant": 0
+  },
+  {
+   "id": "signalBeam",
+   "output": "public/assets/moves/signalBeam.png",
+   "outputSha256": "56c66f1461480f8e245ddb5447c266e1eaccfb25d530edd6ca069a72efa23327",
+   "sourceSheet": "public/assets/vfx/seed.png",
+   "variant": 0
+  },
+  {
+   "id": "silverWind",
+   "output": "public/assets/moves/silverWind.png",
+   "outputSha256": "65a62e3de6be5a43a9cbc3b7b0bf061e912e5177e498f5dc945b56d571d0a842",
+   "sourceSheet": "public/assets/vfx/seed.png",
+   "variant": 0
+  },
+  {
+   "id": "sing",
+   "output": "public/assets/moves/sing.png",
+   "outputSha256": "329b988ab915c42a9f28edbfc0f84ea80bd198fe18c18d797e1316915532bd40",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "skullBash",
+   "output": "public/assets/moves/skullBash.png",
+   "outputSha256": "37f743e2605cb13a5d439efad82d8759178edf3ed13f6c2e343d54aa549b608e",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "skyAttack",
+   "output": "public/assets/moves/skyAttack.png",
+   "outputSha256": "b12df074d744dc9107f3dda697c57ab14f7cebe84580487a4b16d4f928f7f7f5",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "slam",
+   "output": "public/assets/moves/slam.png",
+   "outputSha256": "3bae04b5569c6d98e22a8533059f2787f7e23bc313bc7fc30c69a666d157b197",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "slashMove",
+   "output": "public/assets/moves/slashMove.png",
+   "outputSha256": "d88609e4f6ccb8dec108db9b69e035a779bab550a4d367d891eb40821b03834a",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "sludge",
+   "output": "public/assets/moves/sludge.png",
+   "outputSha256": "060367770fea29d080610d8e825a619f00cd87d2f82bd26efccec2e5b6cde763",
+   "sourceSheet": "public/assets/vfx/poison.png",
+   "variant": 0
+  },
+  {
+   "id": "smog",
+   "output": "public/assets/moves/smog.png",
+   "outputSha256": "867aa5ffee38dd6c8eb004d5f77b0b5a4b2c35807c8aa5b021de2f0aa545e7b3",
+   "sourceSheet": "public/assets/vfx/poison.png",
+   "variant": 0
+  },
+  {
+   "id": "softBoiled",
+   "output": "public/assets/moves/softBoiled.png",
+   "outputSha256": "416b114bb706ffb3c2d2385464b7a759fc3c583df2931a50b717154686ddb92b",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "sonicBoom",
+   "output": "public/assets/moves/sonicBoom.png",
+   "outputSha256": "b3c1e77c8370089914369f81825d84907f86fd6bcfafd0b2018a7404607e5073",
+   "sourceSheet": "public/assets/vfx/gust.png",
+   "variant": 0
+  },
+  {
+   "id": "spark",
+   "output": "public/assets/moves/spark.png",
+   "outputSha256": "dcf406a23e1c64da04e603e0fdc8a2c5d5e4cacd430f66a6ae46283e318d9127",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "spikeCannon",
+   "output": "public/assets/moves/spikeCannon.png",
+   "outputSha256": "0e87271bbdcdb9110a45f624bfcc67b4eb425957e848552680235d6994022556",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "spore",
+   "output": "public/assets/moves/spore.png",
+   "outputSha256": "9ca65ef0ce5c466f3271927ce19fc0bac9fa11ec35694153fe65568423090bbb",
+   "sourceSheet": "public/assets/vfx/leaf.png",
+   "variant": 0
+  },
+  {
+   "id": "stealthRock",
+   "output": "public/assets/moves/stealthRock.png",
+   "outputSha256": "47d4d22191146d18b6c1c6efe4731422a4d58d94c72bef950ccd86397d6142ff",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "steelWing",
+   "output": "public/assets/moves/steelWing.png",
+   "outputSha256": "f255e17b70856f644f74f5979bcb87e57cb518f63478174679542d0a3f45d313",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "stickyWeb",
+   "output": "public/assets/moves/stickyWeb.png",
+   "outputSha256": "65ea1bc45f3a07e010f12d04d26dda172426c9c487d3db067f6a5a4cb197976a",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "stomp",
+   "output": "public/assets/moves/stomp.png",
+   "outputSha256": "976e981d1bcd420cd602cc8e129838dc5c583dab64657c0f808621a58f00171c",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "stoneEdge",
+   "output": "public/assets/moves/stoneEdge.png",
+   "outputSha256": "24163c33b263850cd495fd93664084f81398e71b352d1b93c4cd84c0bc489b45",
+   "sourceSheet": "public/assets/vfx/rock.png",
+   "variant": 0
+  },
+  {
+   "id": "strength",
+   "output": "public/assets/moves/strength.png",
+   "outputSha256": "650b8d12e0327d6b677cb8fce7bca630ce78f8833da13ec1b47e0c107809aee6",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "stringShot",
+   "output": "public/assets/moves/stringShot.png",
+   "outputSha256": "0a7e3aed7ed7a13a321c3a0a3daefc1b78d43d9d96feeb255b463253c596267b",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "stunSpore",
+   "output": "public/assets/moves/stunSpore.png",
+   "outputSha256": "0fa40401908747fe8982cf24c2fca76fe1b8374fffd05b243329967b4e414257",
+   "sourceSheet": "public/assets/vfx/leaf.png",
+   "variant": 0
+  },
+  {
+   "id": "submission",
+   "output": "public/assets/moves/submission.png",
+   "outputSha256": "d3177daae330fc0fdcdcb5d5a4941c797e86cf00525d0a34408b920da10cc99a",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "suckerPunch",
+   "output": "public/assets/moves/suckerPunch.png",
+   "outputSha256": "2cfb2516d0e080d7ad14ce4ac8f933cf65201ff7ee16da48146af3d44de93a69",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "superFang",
+   "output": "public/assets/moves/superFang.png",
+   "outputSha256": "f6e5521af53803d516d3f47879ec4e9fb79251b259c5753754ca9f90a02880dd",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 0
+  },
+  {
+   "id": "supersonic",
+   "output": "public/assets/moves/supersonic.png",
+   "outputSha256": "3f6ec16f58bd9eec4e09c1853f93d785ade4436a47493ebb6c23efad6ee3bda6",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "surf",
+   "output": "public/assets/moves/surf.png",
+   "outputSha256": "bf1230b8f57638c9908d7cc3677ed34038ef65b819b0bc208b1d095bcbb68869",
+   "sourceSheet": "public/assets/vfx/water.png",
+   "variant": 0
+  },
+  {
+   "id": "sweetKiss",
+   "output": "public/assets/moves/sweetKiss.png",
+   "outputSha256": "ec7e585aeb9c3b351d4ffcf61f1b3240fd33c6309ef3a14053eb73dd1e7b91c4",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "swift",
+   "output": "public/assets/moves/swift.png",
+   "outputSha256": "e2fef2ebc960e91d9ab7f8a8ab1dc6fe71c14b5dd11b795a3b0dbcede08a8857",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "tailWhip",
+   "output": "public/assets/moves/tailWhip.png",
+   "outputSha256": "1540d6ae0fe4d6669e9ba8a9d8050183c344ac5f03114a0ee9d1636019aa5f24",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "tailwind",
+   "output": "public/assets/moves/tailwind.png",
+   "outputSha256": "377c603709953096af30187b94deb58860d8d2cd5edb3ae59be5d3c423d8b650",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "teleport",
+   "output": "public/assets/moves/teleport.png",
+   "outputSha256": "dea9af136659eb4464899fdd9de147e10e4e2f94e38352d32ab5f7adca92e579",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "thunder",
+   "output": "public/assets/moves/thunder.png",
+   "outputSha256": "523756c363c8a33b41f7a82f57e8076dd3432f90cd3d2f8aa4b7ae66955740f5",
+   "sourceSheet": "public/assets/vfx/bolt.png",
+   "variant": 0
+  },
+  {
+   "id": "thunderPunch",
+   "output": "public/assets/moves/thunderPunch.png",
+   "outputSha256": "6403025d9ffc7d39227381b0e7e96642be1c5a3279ee0d733d93acce7101020c",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "thunderShock",
+   "output": "public/assets/moves/thunderShock.png",
+   "outputSha256": "53f200ddc2fad68fb8778f257197bb461812abfdff1a2a3a3c6ba940ab7650ed",
+   "sourceSheet": "public/assets/vfx/bolt.png",
+   "variant": 0
+  },
+  {
+   "id": "thunderWave",
+   "output": "public/assets/moves/thunderWave.png",
+   "outputSha256": "8e1f54ce4c2acc91d228a670136104a105e87fc12f585ba5cc37d74f00846085",
+   "sourceSheet": "public/assets/vfx/bolt.png",
+   "variant": 0
+  },
+  {
+   "id": "thunderbolt",
+   "output": "public/assets/moves/thunderbolt.png",
+   "outputSha256": "27a3ea55f8a994a9142fed8ac11e493b9e3743e78c8b98394fec79f23115a78e",
+   "sourceSheet": "public/assets/vfx/bolt.png",
+   "variant": 0
+  },
+  {
+   "id": "toxicSpikes",
+   "output": "public/assets/moves/toxicSpikes.png",
+   "outputSha256": "8a35a9db10d6ae5df0895f4e5b10104cac7507baec24819b4a578e3f047ba828",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "transform",
+   "output": "public/assets/moves/transform.png",
+   "outputSha256": "5798996b85ddf8273be4856652f0bad0482c335ebb56b6e4c973f12cfb9029eb",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "triAttack",
+   "output": "public/assets/moves/triAttack.png",
+   "outputSha256": "3964dbdc0f058da5df21cc8a2eda6dd1006957a70f8ab90bdf9a2d4063044c0b",
+   "sourceSheet": "public/assets/vfx/star.png",
+   "variant": 0
+  },
+  {
+   "id": "twineedle",
+   "output": "public/assets/moves/twineedle.png",
+   "outputSha256": "8293596f31cdf9b1eace9d924035e06c96dfc24260006b2e10b6dc2542a90e3e",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "twister",
+   "output": "public/assets/moves/twister.png",
+   "outputSha256": "98dbe1bbc6527d2bba077eeef915152039893f017c35d1b9453c1352b6c7e48c",
+   "sourceSheet": "public/assets/vfx/dragonEnergy.png",
+   "variant": 0
+  },
+  {
+   "id": "voltTackle",
+   "output": "public/assets/moves/voltTackle.png",
+   "outputSha256": "3a5417c62952638be56b7a8a595c98771faa670d75dfe92e5b26e2cc5b1bafa2",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "waterPulse",
+   "output": "public/assets/moves/waterPulse.png",
+   "outputSha256": "8e9ee42f8c502ccaacf0870103d7d96b44f720874e7895fd5e778448ef3ed59f",
+   "sourceSheet": "public/assets/vfx/water.png",
+   "variant": 0
+  },
+  {
+   "id": "waterShuriken",
+   "output": "public/assets/moves/waterShuriken.png",
+   "outputSha256": "28e0ba4e697828e442733b6e3a231c43a204828d275fcb77b1429a8662921108",
+   "sourceSheet": "public/assets/vfx/water.png",
+   "variant": 0
+  },
+  {
+   "id": "waterSpout",
+   "output": "public/assets/moves/waterSpout.png",
+   "outputSha256": "b7ac20e9338932f57a9da4a53d8c5fe0cbee151c0435304123c670f8113c9d4b",
+   "sourceSheet": "public/assets/vfx/water.png",
+   "variant": 0
+  },
+  {
+   "id": "waterfall",
+   "output": "public/assets/moves/waterfall.png",
+   "outputSha256": "2f5dac619c6c86b3837f464c35d179fb809d6debfb1fc64b86f5b0236613c292",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "whirlpool",
+   "output": "public/assets/moves/whirlpool.png",
+   "outputSha256": "f7d19397ffa088402d73e7521f6851fd07bd2beb8a9eecf808b0c6ff828ef837",
+   "sourceSheet": "public/assets/vfx/water.png",
+   "variant": 0
+  },
+  {
+   "id": "whirlwind",
+   "output": "public/assets/moves/whirlwind.png",
+   "outputSha256": "5a98f350bad5cac6c1ec1bfa952fc6a55f9390c4baf9f51d3a8d978060051ba1",
+   "sourceSheet": "public/assets/vfx/gust.png",
+   "variant": 0
+  },
+  {
+   "id": "willOWisp",
+   "output": "public/assets/moves/willOWisp.png",
+   "outputSha256": "8cb8505b6c686d96286860f85de866f23e4a91a0143780e3605fb9e3cc4fc754",
+   "sourceSheet": "public/assets/vfx/fire.png",
+   "variant": 0
+  },
+  {
+   "id": "wingAttack",
+   "output": "public/assets/moves/wingAttack.png",
+   "outputSha256": "074342574bc94ef674272a286e8e12b671d2c30a2abfeaf4c83b7984b84e3ed3",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "withdraw",
+   "output": "public/assets/moves/withdraw.png",
+   "outputSha256": "0a15843cedaefe29e4f4897a05be979321c109b605104d91bb5adbfa9530d50f",
+   "sourceSheet": "public/assets/vfx/aura.png",
+   "variant": 0
+  },
+  {
+   "id": "wrap",
+   "output": "public/assets/moves/wrap.png",
+   "outputSha256": "74f6ef287a29d46ba2c70d3cf9970cb5cc50da755a09735b0da78dcd48106b62",
+   "sourceSheet": "public/assets/vfx/impact.png",
+   "variant": 1
+  },
+  {
+   "id": "xScissor",
+   "output": "public/assets/moves/xScissor.png",
+   "outputSha256": "e3f52aeb49aa25a71990f27d3d51972909d2e50c20eca4fe48232205f3a99c76",
+   "sourceSheet": "public/assets/vfx/slash.png",
+   "variant": 0
+  },
+  {
+   "id": "zapCannon",
+   "output": "public/assets/moves/zapCannon.png",
+   "outputSha256": "520cd71c38e8b5c32fbcf971d8cd2f194aede9498ccf920ab25fa5a33b4a7359",
+   "sourceSheet": "public/assets/vfx/psy.png",
+   "variant": 0
+  }
+ ],
+ "vfx": [
+  {
+   "id": "bolt",
+   "output": "public/assets/vfx/bolt.png",
+   "outputSha256": "9128ee3d03287a6f34bdfa8fbde752fd2d40f4daeb09d3800f0af7f5c791971a",
+   "tool": "tools/make_kanto_vfx.py"
+  },
+  {
+   "id": "ice",
+   "output": "public/assets/vfx/ice.png",
+   "outputSha256": "d9454291cf160379756bd75db83a582fec1632911f9d21003c8ffb885501a6a7",
+   "tool": "tools/make_kanto_vfx.py"
+  },
+  {
+   "id": "rock",
+   "output": "public/assets/vfx/rock.png",
+   "outputSha256": "eafaa59362e08869d179e2c4e9fd1ed404557ab5cdbba1c677522b91116625b9",
+   "tool": "tools/make_kanto_vfx.py"
+  },
+  {
+   "id": "psy",
+   "output": "public/assets/vfx/psy.png",
+   "outputSha256": "499e1571dd50455765b77977a6a0b710531188f423acdd317b2ecc94fa0c568c",
+   "tool": "tools/make_kanto_vfx.py"
+  },
+  {
+   "id": "ghost",
+   "output": "public/assets/vfx/ghost.png",
+   "outputSha256": "5b5d39f09d51aa85d11397eb47d6076b47c55958b13a401ced160cfb8a1bdb5a",
+   "tool": "tools/make_kanto_vfx.py"
+  },
+  {
+   "id": "gust",
+   "output": "public/assets/vfx/gust.png",
+   "outputSha256": "03bccf5b11b59e5f0596fe5c0183b62ee3c09bdb26c066332b4173a7695a9381",
+   "tool": "tools/make_kanto_vfx.py"
+  },
+  {
+   "id": "star",
+   "output": "public/assets/vfx/star.png",
+   "outputSha256": "ee13922cf96c62c926b0f627b7a8a70227fb5b63780602ac2442014c9818506c",
+   "tool": "tools/make_kanto_vfx.py"
+  }
+ ]
+}

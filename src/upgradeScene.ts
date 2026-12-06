@@ -88,6 +88,9 @@ export class UpgradeScene extends Phaser.Scene {
         card.add(this.add.text(13,-112,'→',{fontFamily:PRIMARY_FONT_FAMILY,fontSize:'21px',color:'#ffe3a1'}).setOrigin(.5));
         card.add(pixelArt(this,76,-110,moveTexture(d.transition.to),64,'move-art').setData('assetId',d.transition.to));
         card.setData('transition',d.transition.kind).setData('ingredients',d.transition.from);
+      }else if(d.portrait&&this.textures.exists(`${d.portrait}-portrait`)){
+        const backing=this.add.graphics().setPosition(0,-110);backing.fillStyle(0x102c32,1).fillRoundedRect(-60,-40,120,80,6).lineStyle(1,d.color,.5).strokeRoundedRect(-60,-40,120,80,6);card.add(backing);
+        card.add(pixelArt(this,0,-110,`${d.portrait}-portrait`,72,'evolution-portrait').setData('assetId',d.portrait));
       }else if(d.artKey||moveReady){
         const backing=this.add.graphics().setPosition(0,-110);backing.fillStyle(0x102c32,1).fillRoundedRect(-60,-40,120,80,6).lineStyle(1,d.color,.3).strokeRoundedRect(-60,-40,120,80,6);card.add(backing);
         const picture=pixelArt(this,0,-110,d.artKey?itemTexture(d.artKey,true):moveTexture(d.moveId!),UPGRADE_ART_DISPLAY_SIZE,d.artKey?'item-art':'move-art');picture.setData('assetId',d.artKey??d.moveId);card.add(picture);
