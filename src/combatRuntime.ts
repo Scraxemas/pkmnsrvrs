@@ -1,9 +1,9 @@
 import type {DamageClass,PokemonType} from './content';
 import type {SimState} from './simulation';
 
-export type BuffKind='growth'|'swordsDance'|'helpingHand'|'sunlight'|'protect'|'trailblaze'|'leafRecovery'|'ingrain';
+export type BuffKind='growth'|'swordsDance'|'helpingHand'|'sunlight'|'protect'|'trailblaze'|'leafRecovery'|'ingrain'|'rain'|'calmMind';
 export interface TimedBuff {kind:BuffKind;remaining:number;strength:number;source:string;}
-export interface MoveTerrain {id:number;moveId:string;kind:'poison'|'grass'|'roots'|'petals';x:number;y:number;radius:number;remaining:number;tick:number;strength:number;rank:number;followPlayer:boolean;}
+export interface MoveTerrain {id:number;moveId:string;kind:'poison'|'grass'|'roots'|'petals'|'hazard'|'storm';x:number;y:number;radius:number;remaining:number;tick:number;strength:number;rank:number;followPlayer:boolean;}
 export interface ChargedMove {moveId:string;rank:number;fireAt:number;tx:number;ty:number;signature:boolean;}
 export interface CombatRuntime {buffs:TimedBuff[];terrains:MoveTerrain[];charges:ChargedMove[];healingTokens:number;healingAt:number;}
 export const freshCombatRuntime=(maxHp:number):CombatRuntime=>({buffs:[],terrains:[],charges:[],healingTokens:maxHp*.2,healingAt:0});
@@ -21,6 +21,8 @@ export function moveOffenseFactor(state:SimState,damageClass:DamageClass,type:Po
  let factor=1+buffStrength(state,'growth')+buffStrength(state,'helpingHand');
  if(damageClass==='Physical')factor+=buffStrength(state,'swordsDance');
  if(type==='Grass'||type==='Fire')factor+=buffStrength(state,'sunlight');
+ if(type==='Water')factor+=buffStrength(state,'rain');
+ if(damageClass==='Special')factor+=buffStrength(state,'calmMind');
  if(type==='Grass'&&state.combatRuntime?.terrains.some(zone=>zone.kind==='grass'&&zone.remaining>0&&Math.hypot(state.player.x-zone.x,state.player.y-zone.y)<=zone.radius))factor+=.08;
  if(damageClass==='Special')factor*=1-buffStrength(state,'leafRecovery');
  return Math.max(.65,Math.min(2.1,factor));

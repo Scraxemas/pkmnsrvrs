@@ -1,4 +1,5 @@
-import {MOVES,MoveDef} from './content';
+import {MOVES,MoveDef,POKEMON} from './content';
+import {KANTO_COMBAT_PROFILES,METRONOME_POOL} from './data/kantoMoves';
 import type {AttackEvent,Entity,MoveSlot,SimState,Status} from './simulation';
 import {ItemModifiers} from './items';
 import {moveDamage,restoreHp,staggerEnemy,successfulMove} from './itemCombat';
@@ -9,12 +10,13 @@ import {bodyExtent} from './hitboxes';
 import {BuffKind,buffStrength,grantMoveBuff,spendHealingBudget} from './combatRuntime';
 import {isPlayerProjectileMove,launchPlayerProjectiles,type PlayerProjectile} from './playerProjectiles';
 
-export type CombatPattern='single'|'line'|'radial'|'multishot'|'homing'|'explosion'|'cyclone'|'columns'|'charge'|'drain'|'cloud'|'beam'|'support';
+export type CombatPattern='single'|'line'|'radial'|'multishot'|'homing'|'explosion'|'cyclone'|'columns'|'charge'|'drain'|'cloud'|'beam'|'support'|'chain'|'cone';
 export type EnemyDebuffKind=Status['kind'];
-export interface MoveCombatProfile {pattern:CombatPattern;effect?:EnemyDebuffKind;duration?:number;targets?:number;radius?:number;healRatio?:number;healFlat?:number;poisonBonus?:number;sizeBonus?:number;recoil?:number;chargeSeconds?:number;recoverySeconds?:number;support?:BuffKind;strength?:number;terrain?:'poison'|'grass'|'roots'|'petals';strikes?:number;advance?:number;}
+export interface MoveCombatProfile {pattern:CombatPattern;effect?:EnemyDebuffKind;duration?:number;targets?:number;radius?:number;healRatio?:number;healFlat?:number;poisonBonus?:number;sizeBonus?:number;recoil?:number;chargeSeconds?:number;recoverySeconds?:number;support?:BuffKind;strength?:number;terrain?:'poison'|'grass'|'roots'|'petals'|'hazard'|'storm';strikes?:number;advance?:number;}
 
 /** Composable mechanics, independent of species/learnsets and of the visual registry. */
 export const MOVE_COMBAT_PROFILES:Readonly<Record<string,MoveCombatProfile>>={
+ ...KANTO_COMBAT_PROFILES,
  vineWhip:{pattern:'line',radius:24},powerWhip:{pattern:'line',targets:3,radius:34},
  magicalLeaf:{pattern:'homing',targets:3},leafStorm:{pattern:'cyclone',targets:20,recoverySeconds:2},
  bulletSeed:{pattern:'multishot',targets:3,strikes:3},seedBomb:{pattern:'explosion',radius:56,targets:12},
@@ -59,7 +61,7 @@ export function combatTargetLimit(move:MoveDef,rank:number,multicast=0){
 }
 export function applyEnemyStatus(state:SimState,target:Entity,kind:EnemyDebuffKind,power:number,duration:number){
  if(target.hp<=0)return false;
- if(kind==='sleep'||kind==='rooted'){
+ if(kind==='sleep'||kind==='rooted'||kind==='freeze'){
   if(state.time<(target.controlImmuneUntil??0))return false;
   if(target.boss){duration=Math.min(.35,duration);target.controlImmuneUntil=state.time+2.5;}
   else if(target.elite){duration=Math.min(1,duration);target.controlImmuneUntil=state.time+1.8;}
@@ -87,6 +89,17 @@ function targetsFor(state:SimState,profile:MoveCombatProfile,move:MoveDef,rank:n
   const width=(profile.radius??14)+mods.impact;
   return candidates.filter(enemy=>((enemy.x-origin.x)*dx+(enemy.y-origin.y)*dy)/length>=-10&&Math.abs((enemy.x-origin.x)*dy-(enemy.y-origin.y)*dx)/length<=width+bodyExtent(enemy)).slice(0,limit);
  }
+ if(profile.pattern==='cone'){
+  // A wedge in front of the user: about 40 degrees either side of the aim, widened by the profile radius.
+  const spread=(profile.radius??44)+mods.impact;
+  return candidates.filter(enemy=>{const along=((enemy.x-origin.x)*dx+(enemy.y-origin.y)*dy)/length,cross=Math.abs((enemy.x-origin.x)*dy-(enemy.y-origin.y)*dx)/length;return along>=-6&&cross<=spread*.35+along*.72+bodyExtent(enemy);}).slice(0,limit);
+ }
+ if(profile.pattern==='chain'){
+  // Each jump goes to the closest foe not yet struck, within a short hop of the previous one.
+  const picked=[candidates[0]];
+  while(picked.length<limit){const last=picked[picked.length-1];let best:Entity|undefined,bestDistance=150+mods.impact;for(const enemy of state.enemies){if(enemy.hp<=0||picked.includes(enemy))continue;const gap=distance(enemy,last);if(gap<bestDistance||(gap===bestDistance&&best&&enemy.id<best.id)){best=enemy;bestDistance=gap;}}if(!best)break;picked.push(best);}
+  return picked;
+ }
  if(profile.pattern==='explosion')return candidates.filter(enemy=>distance(enemy,candidates[0])<=(profile.radius??40)*Math.sqrt(fx.area)+mods.impact+bodyExtent(enemy)).slice(0,limit);
  if(profile.pattern==='columns'){
   const centers=candidates.slice(0,Math.min(limit,6)),radius=(profile.radius??30)*Math.sqrt(fx.area);
@@ -98,7 +111,7 @@ function targetsFor(state:SimState,profile:MoveCombatProfile,move:MoveDef,rank:n
 function createTerrain(state:SimState,slot:MoveSlot,move:MoveDef,profile:MoveCombatProfile,range:number,mods:ItemModifiers){
  const runtime=state.combatRuntime,old=runtime.terrains.find(zone=>zone.moveId===move.id),fx=moveRankStats(move,slot.rank);
  const duration=Math.min(12,profile.duration?profile.duration*fx.duration:fx.statusSeconds);
- const data={moveId:move.id,kind:profile.terrain!,x:state.player.x,y:state.player.y,radius:Math.min(330,range),remaining:duration,tick:0,strength:profile.terrain==='poison'?(8+slot.rank*2)*(1+(mods.typeDamage[move.type]??0))*(1+mods.damage):profile.terrain==='grass'?.45+slot.rank*.12:profile.terrain==='roots'?.65+slot.rank*.15:move.power*.12,rank:slot.rank,followPlayer:profile.terrain==='roots'||profile.terrain==='petals'};
+ const data={moveId:move.id,kind:profile.terrain!,x:state.player.x,y:state.player.y,radius:Math.min(330,range),remaining:duration,tick:0,strength:profile.terrain==='poison'?(8+slot.rank*2)*(1+(mods.typeDamage[move.type]??0))*(1+mods.damage):profile.terrain==='grass'?.45+slot.rank*.12:profile.terrain==='roots'?.65+slot.rank*.15:move.power*.12,rank:slot.rank,followPlayer:profile.terrain==='roots'||profile.terrain==='petals'||profile.terrain==='storm'};
  if(old)Object.assign(old,data);else if(runtime.terrains.length<6)runtime.terrains.push({id:++state.eventId,...data});
 }
 
@@ -115,7 +128,7 @@ function resolveProfileHits(state:SimState,slot:MoveSlot,move:MoveDef,profile:Mo
   if(target.hp<=0)continue;
   if(move.damageClass!=='Status'||profile.pattern==='drain'){
    const damageMove=move.damageClass==='Status'?{...move,damageClass:'Special' as const}:move;
-   const hit=moveDamage(state,damageMove,target,slot.rank,mods),strikes=multishot&&profile.pattern==='multishot'?Math.max(profile.strikes??1,fx.count)/Math.max(1,targets.length):1;
+   const hit=moveDamage(state,damageMove,target,slot.rank,mods),strikes=multishot&&profile.pattern==='multishot'?Math.max(profile.strikes??1,fx.count)/Math.max(1,targets.length):profile.pattern!=='multishot'?profile.strikes??1:1;
    const synergy=profile.poisonBonus&&poisoned(target)?profile.poisonBonus:1;
    const size=profile.sizeBonus?1+Math.min(profile.sizeBonus,target.boss?1:target.elite?.6:target.maxHp/2000):1;
    const amount=Math.max(0,Math.round(hit.amount*Math.max(1,strikes)*damageScale*synergy*size));target.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,target,mods);
@@ -129,7 +142,7 @@ function resolveProfileHits(state:SimState,slot:MoveSlot,move:MoveDef,profile:Mo
     applied=applyEnemyStatus(state,target,effect,power,seconds)||applied;
    }
   }
-  if(profile.pattern==='radial'||profile.pattern==='charge'||profile.pattern==='beam'){
+  if(profile.pattern==='radial'||profile.pattern==='charge'||profile.pattern==='beam'||profile.pattern==='cone'){
    const dx=target.x-state.player.x,dy=target.y-state.player.y,length=Math.hypot(dx,dy)||1,push=target.boss?3:profile.pattern==='charge'?22:12,x=target.x+dx/length*push,y=target.y+dy/length*push;if(!collides(state.world,x,y,14)){target.x=x;target.y=y;}
   }
  }
@@ -158,6 +171,14 @@ export function resolveProfileProjectileImpact(state:SimState,projectile:PlayerP
 /** Called only by a real ready activation, never by the visual renderer. */
 export function activateProfileMove(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers,releasing=false,aim?:{x:number;y:number}):AttackEvent|undefined{
  const profile=MOVE_COMBAT_PROFILES[move.id];if(!profile)return;
+ if(move.id==='metronome'||move.id==='transform'){
+  // Both call another registered move at this slot's rank. The choice uses the simulation RNG, so replays match.
+  const nearest=state.enemies.filter(enemy=>enemy.hp>0).sort((a,b)=>distance(a,state.player)-distance(b,state.player)||a.id-b.id)[0];
+  const called=move.id==='metronome'?METRONOME_POOL[Math.min(METRONOME_POOL.length-1,Math.floor(seededRoll(state)*METRONOME_POOL.length))]:nearest&&POKEMON[nearest.species]?.startingMove;
+  const calledMove=called&&MOVE_COMBAT_PROFILES[called]?MOVES[called]:MOVES.tackle;if(calledMove.id===move.id||!nearest)return;
+  const proxy:MoveSlot={id:calledMove.id,rank:slot.rank,evolutionPower:slot.evolutionPower};
+  return MOVE_COMBAT_PROFILES[calledMove.id]?activateProfileMove(state,proxy,calledMove,mods,false,aim):undefined;
+ }
  const origin={x:state.player.x,y:state.player.y};
  const fx=moveRankStats(move,slot.rank),range=fx.rangeUnits*state.rangeBonus*(1+(state.masteries.expansion??0)*.12);
  const targets=targetsFor(state,profile,move,slot.rank,range,mods,aim);
@@ -203,7 +224,8 @@ export function stepMoveRuntime(state:SimState,dt:number,mods:ItemModifiers){
    continue;
   }
   const targets=state.enemies.filter(enemy=>enemy.hp>0&&distance(enemy,zone)<=zone.radius+bodyExtent(enemy)).slice(0,24);let damage=0;
-  for(const target of targets){if(zone.kind==='poison')applyEnemyStatus(state,target,'poison',zone.strength,Math.min(4,zone.remaining+1)*(1+mods.duration));else{const amount=moveDamage(state,move,target,zone.rank,mods).amount*.22;target.hp-=amount;damage+=amount;}}
+  const zoneMove=move.damageClass==='Status'?{...move,damageClass:'Special' as const,power:Math.max(move.power,20)}:move,zoneEffect=MOVE_COMBAT_PROFILES[zone.moveId]?.effect;
+  for(const target of targets){if(zone.kind==='poison')applyEnemyStatus(state,target,'poison',zone.strength,Math.min(4,zone.remaining+1)*(1+mods.duration));else{const amount=moveDamage(state,zoneMove,target,zone.rank,mods).amount*.22;target.hp-=amount;damage+=amount;if(zoneEffect&&(zone.kind==='hazard'||zone.kind==='storm'))applyEnemyStatus(state,target,zoneEffect,amount,1.2*(1+mods.duration));}}
   if(targets.length){const event=eventFor(state,{id:move.id,rank:zone.rank},move,zone.radius,targets,damage,'pulse');event.x=zone.x;event.y=zone.y;state.attacks.push(event);}
  }
  runtime.terrains=runtime.terrains.filter(zone=>zone.remaining>0);
@@ -218,7 +240,9 @@ export function stepEnemyMoveStatuses(state:SimState,enemy:Entity,dt:number,mods
   if(status.kind==='slow')enemy.speed*=.65;
   if(status.kind==='worried')enemy.speed*=.85;
   if(status.kind==='rooted')enemy.speed*=enemy.boss?.7:.15;
-  if(status.kind==='sleep')enemy.speed=0;
+  if(status.kind==='sleep'||status.kind==='freeze')enemy.speed=0;
+  if(status.kind==='paralysis')enemy.speed*=.45;
+  if(status.kind==='confusion')enemy.speed*=.7;
   while(status.tick>=.5){status.tick-=.5;
    if(['poison','toxic','burn','seeded'].includes(status.kind)){
     const ramp=status.kind==='toxic'?1+Math.min(3,(status.elapsed??0)*.3):1;

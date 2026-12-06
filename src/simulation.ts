@@ -22,7 +22,7 @@ import {applyKnockback} from './knockback';
 import {NpcMotion,resolveNpcMovement} from './npcMovement';
 export {RNG} from './random';
 export {rankEffect} from './moveEffects';
-export interface Status { kind:'poison'|'toxic'|'burn'|'slow'|'seeded'|'sleep'|'weaken'|'exposed'|'worried'|'defenseBreak'|'rooted'; remaining:number; tick:number; sourcePower:number;elapsed?:number; }
+export interface Status { kind:'poison'|'toxic'|'burn'|'slow'|'seeded'|'sleep'|'weaken'|'exposed'|'worried'|'defenseBreak'|'rooted'|'paralysis'|'freeze'|'confusion'; remaining:number; tick:number; sourcePower:number;elapsed?:number; }
 export interface Entity extends NpcMotion { id:number; species:string; name:string; types:PokemonType[]; x:number; y:number; vx:number; vy:number; facing:Facing; hp:number; maxHp:number; speed:number; baseSpeed:number; elite:boolean; boss:boolean; behavior:string; xp:number; statuses:Status[]; aiCooldown:number; attackWindup:number; phase:number; blockedFor:number; avoidSign:1|-1;steeringX?:number;steeringY?:number;steeringUntil?:number;staggerUntil?:number;staggerImmuneUntil?:number;controlImmuneUntil?:number;knockbackImmuneUntil?:number; }
 export interface EnemyProjectile { id:number;x:number;y:number;vx:number;vy:number;radius:number;damage:number;ttl:number;type:PokemonType;source:string;sourceEntityId?:number; }
 export interface Pickup { id:number; x:number; y:number; value:number; kind:'xp'|'ball'|'consumable'; tier?:1|2|3;consumableId?:string;attracted?:boolean;attractionSpeed?:number;attractedAt?:number; }
@@ -176,7 +176,7 @@ export function createGroundHazard(state:SimState,kind:GroundHazard['kind'],x:nu
 }
 function enemyAI(state:SimState,e:Entity,dt:number,events:string[],mods:ItemModifiers){
  if(state.world.stream&&!chunkAtWorld(state.world,e.x,e.y)){e.vx=e.vy=0;return;}
- processStatuses(state,e,dt,mods);if(e.hp<=0)return;if(state.time<(e.staggerUntil??0)||e.statuses.some(status=>status.kind==='sleep')){e.vx=e.vy=0;return;}
+ processStatuses(state,e,dt,mods);if(e.hp<=0)return;if(state.time<(e.staggerUntil??0)||e.statuses.some(status=>status.kind==='sleep'||status.kind==='freeze')){e.vx=e.vy=0;return;}
  const dx=state.player.x-e.x,dy=state.player.y-e.y,d=Math.hypot(dx,dy)||1;e.aiCooldown-=dt;const previousWindup=e.attackWindup;e.attackWindup=Math.max(0,e.attackWindup-dt);
  if(e.boss){
   const phase=e.hp/e.maxHp>.66?1:e.hp/e.maxHp>.33?2:3;
@@ -215,6 +215,8 @@ function enemyAI(state:SimState,e:Entity,dt:number,events:string[],mods:ItemModi
   }else {dirX=e.steeringX??dirX;dirY=e.steeringY??dirY;}
  }
  if(e.boss&&e.attackWindup>0)movement*=.2;if(e.behavior==='defend'&&d>125&&!e.statuses.some(status=>status.kind==='worried'))movement*=.3;if(e.behavior==='charge'&&e.aiCooldown>.8)movement*=1.8;
+ // A confused foe wanders away from the player instead of closing in.
+ if(e.statuses.some(status=>status.kind==='confusion'))movement=-Math.abs(movement);
  if(movement<0){dirX=-dirX;dirY=-dirY;movement=-movement;}
  moveEnemy(state,e,dirX,dirY,movement*dt,dt);
  if(d<24)hurtPlayer(state,Math.max(1,8-state.vitamins.iron*.15)*dt,'contact',mods,e);
@@ -295,7 +297,7 @@ export function applyUpgrade(state:SimState,u:Upgrade){
   state.moveHistory.push(...[from,u.id].filter(id=>!state.moveHistory.includes(id)));
   state.progressionNotices.push({kind:'move',from,to:u.id,rank:slot.rank,refund:0});
  }else if(u.kind==='moveFusion'){
-  const recipe=fusionForResult(u.id)!,indices=recipe.ingredients.map(id=>state.moveSlots.findIndex(slot=>slot.id===id));
+  const recipe=fusionForResult(u.id,state.pokemonId)!,indices=recipe.ingredients.map(id=>state.moveSlots.findIndex(slot=>slot.id===id));
   const ingredients=indices.map(index=>state.moveSlots[index]),rank=Math.min(5,Math.max(...ingredients.map(slot=>slot.rank))),index=Math.min(...indices);
   const slot:MoveSlot={id:u.id,rank,...(ingredients.some(ingredient=>ingredient.starter)?{starter:true}:{})};
   for(const at of [...indices].sort((a,b)=>b-a))state.moveSlots.splice(at,1);

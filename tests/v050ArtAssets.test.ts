@@ -8,6 +8,9 @@ import {decodeRgba} from './helpers/png';
 
 const sha=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
 const retained:Record<string,string>=JSON.parse(readFileSync('assets/moves/v043-retained-hashes.json','utf8'));
+// v0.9.0 art is derived in code and recorded in its own manifest; the v0.5.0 manifest stays an immutable record of the image-generated set.
+const v090:{icons:{id:string;output:string;outputSha256:string}[];vfx:{id:string;output:string;outputSha256:string}[]}=JSON.parse(readFileSync('assets/moves/v090-generation-manifest.json','utf8'));
+const v090Icons=new Set(v090.icons.map(entry=>entry.id)),v090Vfx=new Set(v090.vfx.map(entry=>entry.id));
 
 describe('v0.5.0 original and imported artwork',()=>{
   it('preserves all fourteen approved v0.4.3 icons byte for byte',()=>{
@@ -17,9 +20,11 @@ describe('v0.5.0 original and imported artwork',()=>{
   it('records each new icon and VFX source with exact prompts and matching output hashes',()=>{
     const manifest=JSON.parse(readFileSync('assets/moves/v050-generation-manifest.json','utf8')) as {tool:string;moves:{id:string}[];generations:{id:string;kind:string;prompt:string;sourceFile:string;sourceSha256:string;output:string;outputSha256:string}[]};
     expect(manifest.tool).toBe('Codex built-in image_gen.imagegen');
-    expect(manifest.moves.map(move=>move.id).sort()).toEqual(Object.keys(MOVES).sort());
-    expect(manifest.generations.filter(entry=>entry.kind==='icon').map(entry=>entry.id).sort()).toEqual(Object.keys(MOVES).filter(id=>!(id in retained)).sort());
-    expect(manifest.generations.filter(entry=>entry.kind==='vfx').map(entry=>entry.id).sort()).toEqual(Object.keys(VFX_ASSETS).sort());
+    expect(manifest.moves.map(move=>move.id).sort()).toEqual(Object.keys(MOVES).filter(id=>!v090Icons.has(id)).sort());
+    expect(manifest.generations.filter(entry=>entry.kind==='icon').map(entry=>entry.id).sort()).toEqual(Object.keys(MOVES).filter(id=>!(id in retained)&&!v090Icons.has(id)).sort());
+    expect(manifest.generations.filter(entry=>entry.kind==='vfx').map(entry=>entry.id).sort()).toEqual(Object.keys(VFX_ASSETS).filter(id=>!v090Vfx.has(id)).sort());
+    // Every asset outside the v0.5.0 record must be accounted for, byte for byte, by the v0.9.0 manifest.
+    for(const entry of [...v090.icons,...v090.vfx])expect(sha(readFileSync(entry.output)),entry.id).toBe(entry.outputSha256);
     const outputs=manifest.generations.map(entry=>entry.output);expect(new Set(outputs).size).toBe(outputs.length);
     for(const entry of manifest.generations){
       expect(entry.prompt.length,entry.id).toBeGreaterThan(200);

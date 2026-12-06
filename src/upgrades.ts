@@ -18,7 +18,7 @@ const masteryInfo:Record<string,[string,string]>={overcharge:['Overcharge','Move
 
 export function describeUpgrade(state:SimState,u:Upgrade):UpgradeDetails {
   if(u.kind==='moveEvolution'||u.kind==='moveFusion'){
-    const move=MOVES[u.id],fusion=u.kind==='moveFusion'?fusionForResult(u.id):undefined,from=fusion?[...fusion.ingredients]:[ordinaryPredecessor(u.id,state.pokemonId)!.id],ranks=from.map(id=>state.moveSlots.find(slot=>slot.id===id)?.rank??0),rank=Math.min(5,Math.max(...ranks)),tms=moveUnlockRequirements(u.id,state.pokemonId),requirements=[...tms.map(tmLabel),...(fusion?.species?['Venusaur']:[])].join(' · ');
+    const move=MOVES[u.id],fusion=u.kind==='moveFusion'?fusionForResult(u.id,state.pokemonId):undefined,from=fusion?[...fusion.ingredients]:[ordinaryPredecessor(u.id,state.pokemonId)!.id],ranks=from.map(id=>state.moveSlots.find(slot=>slot.id===id)?.rank??0),rank=Math.min(5,Math.max(...ranks)),tms=moveUnlockRequirements(u.id,state.pokemonId),requirements=[...tms.map(tmLabel),...(fusion?.species?['Venusaur']:[])].join(' · ');
     return{name:move.name.toUpperCase(),action:fusion?'MOVE FUSION':'MOVE EVOLUTION',category:`${move.type} · ${move.damageClass}`,description:from.map(id=>MOVES[id].name).join(fusion?' + ':' → ')+(fusion?'':` → ${move.name}`),rank:`RANK ${rank} PRESERVED`,benefit:`${fusion?'Consumes 2 moves · Creates 1 · Frees 1 slot.':'Transforms in the same slot.'}\n${move.description}${requirements?`\nUnlocked: ${requirements}.`:''}`,color:TYPE_COLORS[move.type],icon:u.id,moveId:u.id,type:move.type,rarity:fusion?'rare':undefined,transition:{from,ranks,to:u.id,kind:fusion?'fusion':'evolution',requirements}};
   }
   if(u.kind==='move'){
