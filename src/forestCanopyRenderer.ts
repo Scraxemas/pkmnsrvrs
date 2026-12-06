@@ -1,11 +1,14 @@
 import type Phaser from 'phaser';
 import {
- canopyLighting,sunOpeningsForRegion,type CanopyIntensity,type CanopyLandmark
+ canopyLighting,dappledSunlight,sunlightOpeningDistance,sunOpeningsForRegion,LANDMARK_MASK_MARGIN,SHADE_STANDARD,SHADE_SUBTLE,type CanopyIntensity,type CanopyLandmark
 } from './forestCanopy';
 
 export const CANOPY_TEXTURE_RESOLUTION=128;
 export const CANOPY_TEXTURE_GUTTER=1;
 const SHADE_COLOR=[13,45,34] as const;
+/** Sunlit ground gets a faint warm wash, so light and shade differ in temperature as well as value. */
+const SUN_COLOR=[255,232,150] as const;
+const SUN_WASH=.085;
 
 /** A single continuous dark-green canopy shadow layer, punched through by
  * rounded sunlit areas. No overhead art and no camera-space vignette.
@@ -29,7 +32,7 @@ export class ForestCanopyRenderer{
    const ctx=texture.getContext(),pixels=ctx.createImageData(width,width);
    const openings=sunOpeningsForRegion(this.seed,left-pitch,top-pitch,size+pitch*2,size+pitch*2);
    const relevant=landmarks.filter(site=>{
-    const r=Math.max(150,site.radius+70)+pitch;
+    const r=Math.max(150,site.radius+70)+LANDMARK_MASK_MARGIN+pitch;
     return site.x+r>left&&site.x-r<left+size&&site.y+r>top&&site.y-r<top+size;
    });
    // Gutters are sampled in world coordinates, NOT copied from the adjacent
@@ -37,12 +40,16 @@ export class ForestCanopyRenderer{
    for(let row=0;row<width;row++)for(let col=0;col<width;col++){
     const x=left+(col-gutter+.5)*pitch;
     const y=top+(row-gutter+.5)*pitch;
-    const shade=canopyLighting(this.seed,x,y,this.intensity,relevant,openings).shade;
+    const model=canopyLighting(this.seed,x,y,this.intensity,relevant,openings);
+    // Dapple is layered on the model's sunlight; near a landmark clearing the model already opened it.
+    const sunlight=dappledSunlight(this.seed,x,y,model.sunlight,model.sunlight>.5?-999:sunlightOpeningDistance(x,y,openings));
+    const deep=this.intensity==='standard'?SHADE_STANDARD:SHADE_SUBTLE,shade=deep*(1-sunlight)+(this.intensity==='standard'?.025:.02)*sunlight;
+    const wash=SUN_WASH*sunlight*(this.intensity==='standard'?1:.6),alpha=shade+wash;
     const i=(row*width+col)*4;
-    pixels.data[i]=SHADE_COLOR[0];
-    pixels.data[i+1]=SHADE_COLOR[1];
-    pixels.data[i+2]=SHADE_COLOR[2];
-    pixels.data[i+3]=Math.round(shade*255);
+    pixels.data[i]=Math.round((SHADE_COLOR[0]*shade+SUN_COLOR[0]*wash)/alpha);
+    pixels.data[i+1]=Math.round((SHADE_COLOR[1]*shade+SUN_COLOR[1]*wash)/alpha);
+    pixels.data[i+2]=Math.round((SHADE_COLOR[2]*shade+SUN_COLOR[2]*wash)/alpha);
+    pixels.data[i+3]=Math.round(alpha*255);
    }
    ctx.putImageData(pixels,0,0);
    texture.refresh();

@@ -11,6 +11,8 @@ export const SUN_OPENING_REACH=340;
 export const SUN_EDGE_SOFTNESS=16;
 export const SHADE_STANDARD=.39;
 export const SHADE_SUBTLE=.27;
+/** The landmark opening's soft edge and slight skew reach this far past its nominal radius. */
+export const LANDMARK_MASK_MARGIN=48;
 const U32=4294967295;
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 const smoothstep=(a:number,b:number,x:number)=>{
@@ -25,7 +27,9 @@ export function regionalCanopyDensity(seed:number,x:number,y:number):number{
  return forestNoise(seed,x,y,1360,0x641a);
 }
 function makeLobe(x:number,y:number,rx:number,ry:number,angle:number):SunLobe{
- return{x,y,rx,ry,cos:Math.cos(angle),sin:Math.sin(angle),reach:Math.max(rx,ry)};
+ // The distance estimate below is scaled by the minor radius, so along the major axis the soft edge
+ // extends further than SUN_EDGE_SOFTNESS. The reach includes that, or the early-out cuts a straight edge.
+ return{x,y,rx,ry,cos:Math.cos(angle),sin:Math.sin(angle),reach:Math.max(rx,ry)+SUN_EDGE_SOFTNESS*(Math.max(rx,ry)/Math.min(rx,ry)-1)};
 }
 function openingForCell(seed:number,cx:number,cy:number):SunOpening|null{
  const h=forestHash(seed,cx,cy,0x5ca1),density=regionalCanopyDensity(seed,(cx+.5)*SUN_OPENING_CELL,(cy+.5)*SUN_OPENING_CELL);
@@ -106,7 +110,7 @@ export function canopyShadowField(seed:number,x:number,y:number){return 1-sunlig
 
 function landmarkMask(site:CanopyLandmark,x:number,y:number):number{
  const dx=x-site.x,dy=y-site.y,r=Math.max(150,site.radius+70);
- if(Math.abs(dx)>r||Math.abs(dy)>r)return 0;
+ if(Math.abs(dx)>r+LANDMARK_MASK_MARGIN||Math.abs(dy)>r+LANDMARK_MASK_MARGIN)return 0;
  // A soft, slightly asymmetric opening; no hard spotlight circle.
  const a=(dx+.10*dy)/r,b=(dy-.08*dx)/(r*.79);
  const d=(Math.sqrt(a*a+b*b)-1)*r;
@@ -140,3 +144,28 @@ export function canopyLighting(seed:number,x:number,y:number,intensity:CanopyInt
  return{shade,sunlight,density:regionalCanopyDensity(seed,x,y)};
 }
 export function canopyCoverage(seed:number,x:number,y:number){return 1-sunlightOpeningMask(seed,x,y);}
+
+/** v0.8.0 dappled light: leaf-gap flecks, presentation only (the lighting model above is unchanged). */
+export const DAPPLE_CELL=46;
+export const DAPPLE_REACH=170;
+/**
+ * Small rounded flecks of light in the shade near an opening, small leaf shadows just inside its rim,
+ * and rare pinholes deep under the canopy. `sunlight` is the smooth model value at this point and
+ * `distance` its signed distance to the nearest opening edge (negative inside). Returns the dappled
+ * sunlight in [0,1]. A pure function of seed and world position, so pages agree at every seam.
+ */
+export function dappledSunlight(seed:number,x:number,y:number,sunlight:number,distance:number):number{
+ const gx=Math.floor(x/DAPPLE_CELL),gy=Math.floor(y/DAPPLE_CELL);let light=0,leaf=0;
+ for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){
+  const cx=gx+ox,cy=gy+oy,h=forestHash(seed,cx,cy,0xda91);
+  const fx=(cx+.5)*DAPPLE_CELL+(unit(forestHash(seed,cx,cy,0xda92))-.5)*DAPPLE_CELL*.8,fy=(cy+.5)*DAPPLE_CELL+(unit(forestHash(seed,cx,cy,0xda93))-.5)*DAPPLE_CELL*.8;
+  // Each fleck is a small ellipse at its own angle, so a group never reads as a row of dots.
+  const radius=5+(h>>>8)%13,angle=((h>>>16)%64)/64*Math.PI,stretch=1.15+((h>>>22)%8)/10,ca=Math.cos(angle),sa=Math.sin(angle);
+  const dx=x-fx,dy=y-fy,d=Math.hypot(dx*ca+dy*sa,(-dx*sa+dy*ca)*stretch);if(d>=radius)continue;
+  const strength=1-smoothstep(radius*.4,radius,d),roll=unit(h);
+  // Chance depends only on how far this point is from the opening's rim.
+  if(distance>0){const chance=distance<DAPPLE_REACH?.62*Math.pow(1-distance/DAPPLE_REACH,1.3)+.02:.02;if(roll<chance)light=Math.max(light,strength*(distance<DAPPLE_REACH?.62:.3));}
+  else if(distance>-64){const chance=.55*(1+distance/64);if(roll>1-chance)leaf=Math.max(leaf,strength*.62);}
+ }
+ return clamp(Math.max(sunlight,light)*(1-leaf));
+}
