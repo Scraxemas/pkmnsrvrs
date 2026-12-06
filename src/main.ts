@@ -11,7 +11,7 @@ import {seedForRun} from './runSeed';
 import {RENDER_SETTINGS} from './renderSettings';
 import {renderProfile} from './renderProfiles';
 import {bodyRadius,presentationScale} from './hitboxes';
-import { applyUpgrade, AttackEvent, beginBossEncounter, beginStageBoss, enterStage, isUpgradeAvailable, makeState, masteryOptions, rewardRoll, SimState, spawnSpecies, stateHash, tick, Upgrade, upgradeOptions, canSpendMoveCredit } from './simulation';
+import { applyUpgrade, AttackEvent, beginBossEncounter, enterStage, isUpgradeAvailable, makeState, masteryOptions, rewardRoll, SimState, spawnSpecies, stateHash, tick, Upgrade, upgradeOptions, canSpendMoveCredit } from './simulation';
 import {UpgradeScene} from './upgradeScene';
 import {RunResultsScene} from './ui/runResultsScene';
 import { discover, discoverTm, loadSave, recordEvolution, recordForestDiscoveries,recordStageDiscovery, recordRun, recordSessionEvents } from './save';
@@ -20,7 +20,7 @@ import {PokemonAnimationController} from './animationState';
 import {encounterPhaseAt,weightedSpecies} from './encounters';
 import {stageDef,type StageDef} from './stages/kantoStages';
 import {buildStageMap} from './stages/layout';
-import {isRangedRole,meleeFallback,runSpecies,stageEncounterPhase} from './stages/stageEncounters';
+import {directStage,isRangedRole,runSpecies} from './stages/stageEncounters';
 import {StageGroundRenderer,drawStageZones,preloadStageArt} from './stages/stageRenderer';
 import {frameGroundOffset} from './groundOffsets';
 import {interpolatePosition,interpolationAlpha,Position} from './interpolation';
@@ -56,6 +56,7 @@ import './style.css';
 const W=1280,H=720,FONT=PRIMARY_FONT_FAMILY;
 interface GrassView {back:Phaser.GameObjects.Image;front:Phaser.GameObjects.Image;blades:Phaser.GameObjects.Image;x:number;y:number;}
 interface ChoiceRequest {id:number;title:string;kind:'level'|'mastery'|'fixed'|'credit';options?:Upgrade[];onDone?:()=>void;}
+const DEV_TOOL_SPECIES=['bulbasaur','ivysaur','venusaur','charmander','charmeleon','charizard','squirtle','wartortle','blastoise'] as const;
 class GameScene extends Phaser.Scene {
  groundLayer!:Phaser.GameObjects.Layer;groundPages!:GroundPageRenderer;canopyRenderer!:ForestCanopyRenderer;worldLayer!:Phaser.GameObjects.Layer;effectsLayer!:Phaser.GameObjects.Layer;
  preferences!:PlayerSettings;
@@ -92,7 +93,9 @@ class GameScene extends Phaser.Scene {
  }
  preload(){preloadItemArt(this);preloadMoveArt(this);preloadMoveVfx(this);preloadStageArt(this);
   // Only this run's Pokémon are loaded: the player's line and the stage's residents and bosses, not all 151.
-  const ids=runSpecies(this.state.pokemonId,this.stage);preloadNativeActions(this,ids);for(const id of ids){if(this.textures.exists(`${id}-sprite`))continue;const f=SPRITE_FRAMES[id];if(f)this.load.spritesheet(`${id}-sprite`,assetFor(id,'sprite'),{frameWidth:f.width,frameHeight:f.height});this.load.image(`${id}-portrait`,assetFor(id,'portrait'));}for(const name of new Set(Object.values(ENVIRONMENT_ASSETS))){if(ENVIRONMENT_ATLASES.has(name))this.load.spritesheet(environmentKey(name),environmentUrl(name),{frameWidth:16,frameHeight:16});else if(name.startsWith('original/'))this.load.svg(environmentKey(name),environmentUrl(name));else this.load.image(environmentKey(name),environmentUrl(name));}}
+  const ids=runSpecies(this.state.pokemonId,this.stage);
+  // Development builds also load the nine original starter forms: the move development tools switch to them mid-run.
+  if(import.meta.env.DEV)for(const id of DEV_TOOL_SPECIES)ids.add(id);preloadNativeActions(this,ids);for(const id of ids){if(this.textures.exists(`${id}-sprite`))continue;const f=SPRITE_FRAMES[id];if(f)this.load.spritesheet(`${id}-sprite`,assetFor(id,'sprite'),{frameWidth:f.width,frameHeight:f.height});this.load.image(`${id}-portrait`,assetFor(id,'portrait'));}for(const name of new Set(Object.values(ENVIRONMENT_ASSETS))){if(ENVIRONMENT_ATLASES.has(name))this.load.spritesheet(environmentKey(name),environmentUrl(name),{frameWidth:16,frameHeight:16});else if(name.startsWith('original/'))this.load.svg(environmentKey(name),environmentUrl(name));else this.load.image(environmentKey(name),environmentUrl(name));}}
  create(){
   stopFrontendScenes(this);
   // World-coordinate depths sort only inside these layers. Their bounded
@@ -200,7 +203,7 @@ class GameScene extends Phaser.Scene {
   const width=Math.max(35,Math.min(55,renderProfile(this.state.pokemonId).shadowWidth+5))/zoom,height=5/zoom,x=this.renderPlayer.x-width/2,y=head-10/zoom;
   this.playerHpBounds={x,y,width,height,fillWidth:width*hpRatio};this.playerHpGraphics.clear().setVisible(hpRatio<1);
   if(hpRatio<1)this.playerHpGraphics.fillStyle(0x071411,1).fillRect(x-2/zoom,y-2/zoom,width+4/zoom,height+4/zoom).fillStyle(0x402c31,1).fillRect(x,y,width,height).fillStyle(hpBarColor(hpRatio),1).fillRect(x,y,width*hpRatio,height).fillStyle(0xffffff,.28).fillRect(x,y,width*hpRatio,Math.max(1,height/3));
-  const boss=this.state.enemies.find(enemy=>enemy.boss),bg=this.bossGraphics,b=layout.boss;bg.clear();if(!boss){this.bossText.setVisible(false);return;}const bossRatio=Math.max(0,Math.min(1,boss.hp/Math.max(1,boss.maxHp)));drawPixelFrame(bg,b.x-8,b.y-8,b.width+16,b.height+16,0xf1d5a8);drawPixelBar(bg,b.x,b.y,b.width,b.height,bossRatio,{track:0x3b2023,fill:0xcc4b5d,light:0xf07f8c,border:0x5a2c30},3);this.bossText.setVisible(true).setText(`BEEDRILL · PHASE ${boss.phase}     ${Math.max(0,Math.ceil(boss.hp))} / ${Math.ceil(boss.maxHp)}`);
+  const boss=this.state.enemies.find(enemy=>enemy.boss),bg=this.bossGraphics,b=layout.boss;bg.clear();if(!boss){this.bossText.setVisible(false);return;}const bossRatio=Math.max(0,Math.min(1,boss.hp/Math.max(1,boss.maxHp)));drawPixelFrame(bg,b.x-8,b.y-8,b.width+16,b.height+16,0xf1d5a8);drawPixelBar(bg,b.x,b.y,b.width,b.height,bossRatio,{track:0x3b2023,fill:0xcc4b5d,light:0xf07f8c,border:0x5a2c30},3);this.bossText.setVisible(true).setText(`${boss.name.toUpperCase()} · PHASE ${boss.phase}     ${Math.max(0,Math.ceil(boss.hp))} / ${Math.ceil(boss.maxHp)}`);
  }
  terrainTexture(x:number,y:number){
   return terrainAt(this.state.world.terrain,x,y)===TERRAIN.water?ENVIRONMENT_ASSETS.waterAtlas:ENVIRONMENT_ASSETS.pathAtlas;
@@ -429,21 +432,12 @@ class GameScene extends Phaser.Scene {
   const shots=new Set<number>();for(const p of this.state.projectiles){shots.add(p.id);let v=this.projectileViews.get(p.id);const position=interpolatePosition(this.previousProjectiles.get(p.id),p,alpha);const art=enemyShotArt(p.source,p.type);if(!v){v=this.add.image(position.x,position.y,enemyShotTexture(this,art)).setScale(art.scale).setName('enemy-projectile');this.worldLayer.add(v);this.projectileViews.set(p.id,v);}v.setPosition(Math.round(position.x),Math.round(position.y)-10).setDepth(position.y+30);if(art.turns)v.setRotation(Math.atan2(p.vy,p.vx));}for(const [id,v] of this.projectileViews)if(!shots.has(id)){v.destroy();this.projectileViews.delete(id);}
  }
  scheduleStage(def:StageDef){
-  const state=this.state,phase=stageEncounterPhase(def,state.time,this.duration);state.encounterPhase=phase.id;state.maxRangedEnemies=phase.maxRanged;state.maxEnemyProjectiles=phase.projectileCap;
   if(!this.introShown){this.introShown=true;this.showEventBanner(def.intro,'#f1e9b1',3600);}
-  if(state.bossSpawned)return;
-  if(state.time>=this.nextSpawn&&state.enemies.length<phase.maxAlive){
-   const roll=((state.seed>>>8)%100000)/100000;let species=weightedSpecies(phase,roll);
-   if(isRangedRole(species)&&state.enemies.filter(e=>isRangedRole(e.species)).length>=phase.maxRanged)species=meleeFallback(def);
-   spawnSpecies(state,species,this.fast?2:Math.min(1+Math.floor(state.time/360),5));this.nextSpawn=state.time+phase.spawnInterval*(this.fast?.55:1);
+  for(const event of directStage(this.state,def,this)){
+   if(event==='warning'){this.showEventBanner(def.warning,'#ffe0a0',3200);playGameCue('boss-warning',this.preferences);}
+   else if(event==='squad')this.showEventBanner('A GYM TRAINER STEPS FORWARD','#ffd9a0',2200,146);
+   else if(event==='boss'){const state=this.state;this.announceBosses();this.previousPlayer={x:state.player.x,y:state.player.y};this.previousEnemies.clear();this.cameraTarget.setPosition(state.player.x,state.player.y);this.cameras.main.centerOn(state.player.x,state.player.y);this.syncWorldChunks(true);this.cameras.main.fadeIn(400,0,0,0);}
   }
-  if(!this.bossWarningShown&&state.time>=this.duration-(this.fast?5:30)){this.bossWarningShown=true;this.showEventBanner(def.warning,'#ffe0a0',3200);playGameCue('boss-warning',this.preferences);}
-  // Gyms send trainer squads (pairs of elites) instead of lone elites.
-  const progress=state.time/this.duration;if(def.elites.length&&this.miniIndex<this.miniProgress.length&&progress>=this.miniProgress[this.miniIndex]){
-   const squad=def.mode==='gym'?2:1;for(let i=0;i<squad;i++)spawnSpecies(state,def.elites[(this.miniIndex+i)%def.elites.length],1,true);
-   if(def.mode==='gym')this.showEventBanner('A GYM TRAINER STEPS FORWARD','#ffd9a0',2200,146);this.miniIndex++;
-  }
-  if(state.time>=this.duration&&beginStageBoss(state)){this.announceBosses();this.previousPlayer={x:state.player.x,y:state.player.y};this.previousEnemies.clear();this.cameraTarget.setPosition(state.player.x,state.player.y);this.cameras.main.centerOn(state.player.x,state.player.y);this.syncWorldChunks(true);this.cameras.main.fadeIn(400,0,0,0);}
  }
  announceBosses(){const names=this.state.enemies.filter(e=>e.boss).map(e=>e.name);if(names.length){this.showEventBanner(names.join('   &   '),'#ffafb7',3600);playGameCue('boss-phase',this.preferences);}}
  /** Points of interest are found by walking up to them; some open hidden destinations on the campaign map. */
@@ -534,4 +528,5 @@ document.fonts.load(`16px ${PRIMARY_FONT_FAMILY}`)
  .then(()=>{
   const game=new Phaser.Game({type:Phaser.AUTO,width:W,height:H,parent:'app',scene:[MenuScene,PokemonScene,StageScene,DexScene,ResearchScene,SettingsScene,GameScene,UpgradeScene,RunResultsScene],input:{activePointers:3},render:{pixelArt:true,antialias:false},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH}});
   (window as unknown as {__POKEMON_SURVIVORS__:Phaser.Game}).__POKEMON_SURVIVORS__=game;
+  if(import.meta.env.DEV)void import('./devStageTools').then(({installStageDevelopmentTools})=>installStageDevelopmentTools(game));
  });

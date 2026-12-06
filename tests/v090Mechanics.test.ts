@@ -29,10 +29,11 @@ describe('evolution keeps what the run has earned',()=>{
   }
  });
  it('grants the family evolution move when a slot is free and never duplicates it',()=>{
-  const s=state('caterpie');expect(s.moveSlots.map(slot=>slot.id)).toEqual(['stringShot']);
-  evolveTo(s,'metapod');expect(s.moveSlots.map(slot=>slot.id)).toEqual(['stringShot','harden']);
-  evolveTo(s,'butterfree');expect(s.moveSlots.map(slot=>slot.id)).toEqual(['stringShot','harden','gust']);
-  const full=state('caterpie');full.moveSlots.push({id:'tackle',rank:1},{id:'bugBite',rank:1});evolveTo(full,'metapod');
+  // The balance runs showed a String Shot-only start can never defeat anything, so a damage-less start also brings the learnset's first damaging move.
+  const s=state('caterpie');expect(s.moveSlots.map(slot=>slot.id)).toEqual(['stringShot','tackle']);expect(s.moveSlots[0].starter).toBe(true);
+  evolveTo(s,'metapod');expect(s.moveSlots.map(slot=>slot.id)).toEqual(['stringShot','tackle','harden']);
+  evolveTo(s,'butterfree');expect(s.moveSlots.map(slot=>slot.id)).toEqual(['stringShot','tackle','harden','gust']);
+  const full=state('caterpie');full.moveSlots.push({id:'bugBite',rank:1});evolveTo(full,'metapod');
   expect(full.moveSlots.some(slot=>slot.id==='harden')).toBe(true); // Metapod's fourth slot is open
   const owned=state('caterpie');owned.moveSlots.push({id:'harden',rank:3});evolveTo(owned,'metapod');expect(owned.moveSlots.filter(slot=>slot.id==='harden')).toHaveLength(1);
  });

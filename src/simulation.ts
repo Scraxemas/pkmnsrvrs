@@ -13,7 +13,7 @@ import {canLearnMove,canEvolveMove,canFuseMove,hasLineageConflict,moveProgressio
 import {kantoFamilyOf} from './data/kantoFamilies';
 import type {KantoPokemonDef} from './data/kantoRoster';
 import {resolveBossSpecies,stageDef,type BossSpec,type BossStep,type BossStyle} from './stages/kantoStages';
-import {BOSS_KITS,bossHealth,bossShare,stageScale} from './stages/bossKits';
+import {BOSS_KITS,bossHealth,bossShare,stageScaleAt} from './stages/bossKits';
 import {zoneLive} from './stages/layout';
 import {ordinaryPredecessor} from './data/moveChains';
 import {fusionForResult} from './data/moveFusions';
@@ -39,14 +39,29 @@ export interface HeldItem { id:string; rank:number; }
 export type Vitamin='hpUp'|'protein'|'iron'|'calcium'|'zinc'|'carbos';
 export type Mastery='overcharge'|'multicast'|'expansion'|'sustain'|'efficiency';
 /** Set for v0.9.0 stages: scaling for the stage tier and the bosses still to come. */
-export interface StageRuntime {id:string;tier:number;hpScale:number;damageScale:number;queue:BossStep[];steps:number;nextBossAt?:number;}
+export interface StageRuntime {id:string;tier:number;duration:number;hpScale:number;damageScale:number;queue:BossStep[];steps:number;nextBossAt?:number;}
 export interface SimState {stage?:StageRuntime;discoveredTms:string[];fusionHistory:string[];moveHistory:string[];combatRuntime:CombatRuntime;}
 export interface SimState {nextNavigationAt?:number;}
 export interface SimState {playerProjectiles:PlayerProjectile[];}
 export interface SimState { time:number;level:number;xp:number;nextXp:number;hp:number;maxHp:number;player:{x:number;y:number;vx:number;vy:number;facing:Facing};pokemonId:string;pokemon:PokemonDef;world:StageMap;navigation:FlowField;navigationRebuilds:number;enemies:Entity[];projectiles:EnemyProjectile[];pickups:Pickup[];attacks:AttackEvent[];defeated:number;seed:number;bossSpawned:boolean;moveSlots:MoveSlot[];items:HeldItem[];vitamins:Record<Vitamin,number>;masteries:Partial<Record<Mastery,number>>;evolvedAt:string[];powerBonus:number;cooldownBonus:number;rangeBonus:number;eventId:number;collisionChecks:number;encounterPhase:string;maxRangedEnemies:number;maxEnemyProjectiles:number;itemRuntime:ItemRuntime;playerStatuses:PlayerStatus[];hazards:GroundHazard[];feedback:ItemFeedback[];collectedPickups:CollectedPickup[];totalExp:number;unlockedMoveSlots:number;moveUpgradeCredits:number;progressionNotices:ProgressionNotice[]; }
 const vitaminBase=():Record<Vitamin,number>=>({hpUp:0,protein:0,iron:0,calcium:0,zinc:0,carbos:0});
 export function xpForLevel(level:number){return level>=100?Number.POSITIVE_INFINITY:Math.floor(12+level*4+level*level*.22);}
-export function makeState(p:PokemonDef,seed=1,world:StageMap=generateMap(seed,'forest'),options:{discoveredTms?:readonly string[]}={}):SimState {const hp=startingStats(p).hp,player={...world.playerStart,vx:0,vy:0,facing:'south' as Facing};return {time:0,level:1,xp:0,nextXp:xpForLevel(1),hp,maxHp:hp,player,pokemonId:p.id,pokemon:p,world,navigation:buildFlowField(world,player.x,player.y,64),navigationRebuilds:1,enemies:[],projectiles:[],playerProjectiles:[],pickups:[],attacks:[],defeated:0,seed,bossSpawned:false,moveSlots:[{id:p.startingMove,rank:1,starter:true}],items:[],vitamins:vitaminBase(),masteries:{},evolvedAt:[],powerBonus:1,cooldownBonus:1,rangeBonus:1,eventId:0,collisionChecks:0,encounterPhase:'unconfigured',maxRangedEnemies:99,maxEnemyProjectiles:40,itemRuntime:freshItemRuntime(),playerStatuses:[],hazards:[],feedback:[],collectedPickups:[],totalExp:0,unlockedMoveSlots:moveCapacity(p,1),moveUpgradeCredits:0,progressionNotices:[],discoveredTms:[...new Set(options.discoveredTms??[])].sort(),fusionHistory:[],moveHistory:[p.startingMove],combatRuntime:freshCombatRuntime(hp)};}
+/**
+ * A partner whose starting move deals no damage (Caterpie's String Shot, Abra's Teleport, Ditto's Transform)
+ * could never defeat anything, level up or learn a move. It also begins with the first damaging move of its
+ * own learnset, so the approved starting move stays and the run is winnable.
+ */
+export function startingSlots(p:PokemonDef):MoveSlot[]{
+ const slots:MoveSlot[]=[{id:p.startingMove,rank:1,starter:true}],start=MOVES[p.startingMove];
+ if(start&&(start.damageClass==='Status'||!(start.power>0))){
+  const hits=(id:string)=>id!==p.startingMove&&!!MOVES[id]&&MOVES[id].damageClass!=='Status'&&MOVES[id].power>0;
+  // Abra knows nothing but Teleport, so it borrows the first damaging move of its evolved form (Kadabra's Confusion).
+  let backup=p.learnset.find(hits);for(let next=p.evolvesTo?POKEMON[p.evolvesTo]:undefined,guard=0;!backup&&next&&guard<3;next=next.evolvesTo?POKEMON[next.evolvesTo]:undefined,guard++)backup=[next.startingMove,...next.learnset].find(hits);
+  if(backup)slots.push({id:backup,rank:1});
+ }
+ return slots;
+}
+export function makeState(p:PokemonDef,seed=1,world:StageMap=generateMap(seed,'forest'),options:{discoveredTms?:readonly string[]}={}):SimState {const hp=startingStats(p).hp,player={...world.playerStart,vx:0,vy:0,facing:'south' as Facing};return {time:0,level:1,xp:0,nextXp:xpForLevel(1),hp,maxHp:hp,player,pokemonId:p.id,pokemon:p,world,navigation:buildFlowField(world,player.x,player.y,64),navigationRebuilds:1,enemies:[],projectiles:[],playerProjectiles:[],pickups:[],attacks:[],defeated:0,seed,bossSpawned:false,moveSlots:startingSlots(p),items:[],vitamins:vitaminBase(),masteries:{},evolvedAt:[],powerBonus:1,cooldownBonus:1,rangeBonus:1,eventId:0,collisionChecks:0,encounterPhase:'unconfigured',maxRangedEnemies:99,maxEnemyProjectiles:40,itemRuntime:freshItemRuntime(),playerStatuses:[],hazards:[],feedback:[],collectedPickups:[],totalExp:0,unlockedMoveSlots:moveCapacity(p,1),moveUpgradeCredits:0,progressionNotices:[],discoveredTms:[...new Set(options.discoveredTms??[])].sort(),fusionHistory:[],moveHistory:[p.startingMove],combatRuntime:freshCombatRuntime(hp)};}
 export function setEncounterLimits(state:SimState,phase:string,maxRangedEnemies:number,maxEnemyProjectiles:number){state.encounterPhase=phase;state.maxRangedEnemies=maxRangedEnemies;state.maxEnemyProjectiles=maxEnemyProjectiles;}
 export function spawnSpecies(state:SimState,species:string,count=1,elite=false,boss=false,position?:{x:number;y:number}){
  const def=ENEMIES[species]??ENEMIES.caterpie,rng=new RNG(state.seed);
@@ -68,7 +83,7 @@ export function spawnSpecies(state:SimState,species:string,count=1,elite=false,b
  state.seed=rng.seed;
 }
 /** Puts a run on a v0.9.0 stage: scaling for its tier and its boss steps. */
-export function enterStage(state:SimState,id:string){const def=stageDef(id);if(!def)return false;const scale=stageScale(def.tier);state.stage={id,tier:def.tier,hpScale:scale.hp,damageScale:scale.damage,queue:def.bosses.map(step=>[...step]),steps:def.bosses.length};return true;}
+export function enterStage(state:SimState,id:string){const def=stageDef(id);if(!def)return false;const scale=stageScaleAt(def.tier,state.time/def.duration);state.stage={id,tier:def.tier,duration:def.duration,hpScale:scale.hp,damageScale:scale.damage,queue:def.bosses.map(step=>[...step]),steps:def.bosses.length};return true;}
 function safeArrival(state:SimState,index=0){
  const {x,y}=state.player;
  for(const distance of [320,400,480,560,260])for(let n=0;n<32;n++){
@@ -99,6 +114,7 @@ export function beginStageBoss(state:SimState){
 /** Per-tick stage rules: environmental zones, and the next boss step once the current one has fallen. */
 function stepStage(state:SimState,dt:number,events:string[],mods:ItemModifiers){
  const stage=state.stage;
+ if(stage){const scale=stageScaleAt(stage.tier,state.time/stage.duration);stage.hpScale=scale.hp;stage.damageScale=scale.damage;}
  for(const zone of state.world.zones??[]){
   if(zone.kind==='slow'||Math.hypot(zone.x-state.player.x,zone.y-state.player.y)>=zone.radius)continue;
   if(zone.kind==='burn'||zoneLive(zone,state.time))hurtPlayer(state,zone.damage*(stage?.damageScale??1)*dt,'terrain',mods);

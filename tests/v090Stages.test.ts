@@ -3,10 +3,10 @@ import {ENEMIES,POKEMON} from '../src/content';
 import {KANTO_CAMPAIGN} from '../src/campaign/data';
 import {KANTO_STAGES,resolveBossSpecies,stageDef,stageSpecies} from '../src/stages/kantoStages';
 import {buildStageMap,stageMapMetrics,walkableTerrain,zoneLive,ZONE_TUNING} from '../src/stages/layout';
-import {BOSS_KITS,bossHealth,bossShare,stageScale} from '../src/stages/bossKits';
+import {BOSS_KITS,bossHealth,bossShare,STAGE_OPENING_HP,STAGE_RAMP_END,stageScale,stageScaleAt} from '../src/stages/bossKits';
 import {STAGE_THEMES} from '../src/stages/themes';
 import {STAGE_PROPS} from '../src/stages/propAtlas';
-import {FOREST_SPECIES,familyLine,isRangedRole,meleeFallback,runSpecies,stageEncounterPhase,stageIntensity} from '../src/stages/stageEncounters';
+import {FOREST_SPECIES,directStage,familyLine,isRangedRole,isVolatileRole,meleeFallback,runSpecies,stageEncounterPhase,stageIntensity,volatileCap,type StageDirector} from '../src/stages/stageEncounters';
 import {beginStageBoss,enterStage,makeState,spawnSpecies,stateHash,tick,type SimState} from '../src/simulation';
 import {collides} from '../src/worldgen';
 
@@ -69,14 +69,32 @@ describe('v0.9.0 stage maps',()=>{
  it('treats walls and liquid as the only blocking terrain',()=>{expect(walkableTerrain(0)).toBe(true);const def=stageDef('seafoam')!,map=buildStageMap(3,def.id,def.theme,def.layout);expect(collides(map,16,16,10)).toBe(true);});
 });
 
+describe('v0.9.0 stage openings',()=>{
+ it('keeps self-destructing residents out of the opening and caps them afterwards',()=>{
+  expect(volatileCap(0)).toBe(0);expect(volatileCap(.099)).toBe(0);expect(volatileCap(.1)).toBe(2);expect(volatileCap(1)).toBe(10);
+  for(const id of ['vermilionGym','powerPlant','pewterGym','silphCo']){
+   const def=stageDef(id)!,state=run(id),director:StageDirector={duration:def.duration,fast:false,nextSpawn:0,miniIndex:0,bossWarningShown:false};immortal(state);
+   expect(isVolatileRole(meleeFallback(def)),id).toBe(false);expect(isRangedRole(meleeFallback(def)),id).toBe(false);
+   let peak=0;for(let i=0;i<30*def.duration*.6;i++){directStage(state,def,director);state.time+=1/30;const alive=state.enemies.filter(e=>!e.elite&&isVolatileRole(e.species)).length; // elites arrive on their own schedule
+    if(state.time<def.duration*.1)expect(alive,`${id} at ${state.time.toFixed(1)}s`).toBe(0);else expect(alive).toBeLessThanOrEqual(volatileCap(state.time/def.duration));peak=Math.max(peak,alive);}
+   // They are still part of the stage once the opening is over.
+   expect(peak,id).toBeGreaterThan(0);
+  }
+ });
+});
 describe('v0.9.0 stage rules',()=>{
  it('a stage run is deterministic',()=>{
   const play=()=>{const s=run('rocketHideout');for(let i=0;i<240;i++){if(i%20===0)spawnSpecies(s,'rattata',2);tick(s,1/30,{x:i%60<30?1:-1,y:.3});}return stateHash(s);};
   expect(play()).toBe(play());
  });
  it('toughens wild Pokémon by tier but leaves the forest untouched',()=>{
-  const forest=makeState(POKEMON.squirtle,5);spawnSpecies(forest,'zubat');const late=run('ceruleanCave');spawnSpecies(late,'zubat');
-  expect(forest.stage).toBeUndefined();expect(late.enemies[0].maxHp/forest.enemies[0].maxHp).toBeCloseTo(stageScale(stageDef('ceruleanCave')!.tier).hp,5);
+  const def=stageDef('ceruleanCave')!,peak=stageScale(def.tier),forest=makeState(POKEMON.squirtle,5);spawnSpecies(forest,'zubat');const late=run('ceruleanCave');spawnSpecies(late,'zubat');
+  // Every run starts at level 1, so even the last stage opens at half health and plain damage.
+  expect(forest.stage).toBeUndefined();expect(late.enemies[0].maxHp/forest.enemies[0].maxHp).toBeCloseTo(STAGE_OPENING_HP,5);expect(late.stage!.damageScale).toBe(1);
+  expect(stageScaleAt(def.tier,0)).toEqual({hp:STAGE_OPENING_HP,damage:1});expect(stageScaleAt(def.tier,STAGE_RAMP_END)).toEqual(peak);expect(stageScaleAt(def.tier,1)).toEqual(peak);expect(stageScaleAt(def.tier,STAGE_RAMP_END/2).hp).toBeCloseTo((STAGE_OPENING_HP+peak.hp)/2,5);
+  // From the ramp's end on, the full tier scale applies in the running simulation.
+  const at=def.duration*STAGE_RAMP_END+1;immortal(late);late.time=at;forest.time=at;tick(late,1/30,{x:0,y:0});late.enemies.length=0;spawnSpecies(late,'zubat');forest.enemies.length=0;spawnSpecies(forest,'zubat');
+  expect(late.stage!.damageScale).toBeCloseTo(peak.damage,5);expect(late.enemies[0].maxHp/forest.enemies[0].maxHp).toBeCloseTo(peak.hp,2);
  });
  it('burn zones hurt, slow zones slow, pulse zones only hurt while live',()=>{
   const state=run('cinnabarGym');immortal(state);const zones=state.world.zones!;expect(zones.length).toBeGreaterThan(0);
