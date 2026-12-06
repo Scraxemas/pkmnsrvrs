@@ -93,7 +93,7 @@ export class StageScene extends FrontendScene {
   create(){
     this.mount('stage','Choose your destination',`Kanto campaign · Travelling with ${POKEMON[this.pokemon].name} · Viridian Forest demo`);
     const back=()=>this.scene.start('pokemon',{pokemon:this.pokemon});
-    this.campaign=new CampaignView(this.root,this.content,loadSave(),id=>{if(id==='viridian')this.scene.start('game',{pokemon:this.pokemon,fast:new URLSearchParams(location.search).has('fast')});});
+    this.campaign=new CampaignView(this.root,this.content,loadSave(),id=>this.scene.start('game',{pokemon:this.pokemon,stage:id==='viridian'?undefined:id,fast:new URLSearchParams(location.search).has('fast')}));
     this.footer.append(actionButton('Back',back,'ui-button ui-button--back','back'));
     const hints=element('span','input-hints');hints.append(element('span','keyboard-hint','← → Story   ↑ ↓ Side trails   Enter Select / Enter   Esc Back   ·   Drag / Wheel to explore'),element('span','controller-hint','D-pad / Stick Travel   A Inspect / Enter   B Back'));this.footer.append(hints);
     this.navigation=new MenuInput(this.root,back,{focusOnHover:false,initialFocus:()=>this.campaign?.selectedButton(),move:direction=>this.campaign?.move(direction)??false});this.events.once('shutdown',()=>this.campaign?.destroy());

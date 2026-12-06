@@ -17,7 +17,7 @@ function clearBosses(state:SimState,events:string[]){for(const e of state.enemie
 
 describe('v0.9.0 stage catalogue',()=>{
  it('covers every campaign destination except the forest, once each',()=>{
-  const ids=KANTO_STAGES.map(s=>s.id),wanted=[...KANTO_CAMPAIGN.nodes.map(n=>n.id).filter(id=>id!=='viridian'),...KANTO_CAMPAIGN.secrets.map(s=>s.id)];
+  const ids=KANTO_STAGES.map(s=>s.id),wanted=[...new Set([...KANTO_CAMPAIGN.nodes.map(n=>n.id).filter(id=>id!=='viridian'),...KANTO_CAMPAIGN.secrets.map(s=>s.id)])];
   expect(new Set(ids).size).toBe(ids.length);expect([...ids].sort()).toEqual([...wanted].sort());expect(ids).toHaveLength(31);
  });
  it('uses only registered species, themes and props, and the campaign art for its theme',()=>{

@@ -125,7 +125,7 @@ export const KANTO_STAGES:readonly StageDef[]=[
   ['meowth rattata voltorb porygon','persian electrode abra clefairy eevee','persian porygon dratini vaporeon jolteon flareon'],'persian electrode',
   [[boss('porygon','PORYGON · GRAND PRIZE','caster')]],
   'Game Corner · Coin Rush: clear the floor to claim the prize. No wagers, no purchases.','The prize case opens... Porygon!',{paths:true}),
- stage('powerPlant','Power Plant','power','survival',8,'rooms',[['generator',18],['coil',22],['machine',16],['console',12],['crate',10]],
+ stage('powerPlant','Power Plant','power','survival',9,'rooms',[['generator',18],['coil',22],['machine',16],['console',12],['crate',10]],
   ['voltorb magnemite pikachu','electrode magneton electabuzz raichu','electabuzz magneton electrode raichu'],'electabuzz magneton',
   [[boss('zapdos','ZAPDOS · STORM LEGEND','legend')]],
   'Power Plant · The generators never stopped.','The lights fail... Zapdos descends!',{zones:[['pulse',10,70]],landmarks:{'main-generator':'Main Generator'}}),

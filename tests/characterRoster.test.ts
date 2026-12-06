@@ -27,7 +27,7 @@ describe('character roster and independent selections',()=>{
     expect(isBaseStartingForm(122)).toBe(true);expect(isBaseStartingForm(143)).toBe(true);
   });
   it('has 151 stable catalogue slots, each backed by a real combat definition',()=>{
-    const roster=regionRoster(ROSTER_REGIONS[0]);expect(roster).toHaveLength(151);expect(new Set(roster.map(r=>r.dex)).size).toBe(151);/* v0.9.0: slot 151 is Mew with a real definition rather than an empty placeholder. */expect(roster[150]).toMatchObject({dex:151,id:'mew',types:['Psychic'],startingPartner:false});expect(roster[150].combat).toBe(POKEMON.mew);expect(roster.filter(r=>r.combat)).toHaveLength(151);expect(Object.keys(POKEMON)).toHaveLength(151);
+    const roster=regionRoster(ROSTER_REGIONS[0]);expect(roster).toHaveLength(151);expect(new Set(roster.map(r=>r.dex)).size).toBe(151);/* v0.9.0: slot 151 is Mew with a real definition rather than an empty placeholder. */expect(roster[150]).toMatchObject({dex:151,id:'mew',types:['Psychic'],startingPartner:true});/* v0.9.0: Mew is a playable partner, unlocked by clearing the Mansion Secret Laboratory. */expect(rosterRequirement(roster[150],{...freshSave(),pokedex:['mew']})).toContain('Mansion Secret Laboratory');expect(roster[150].combat).toBe(POKEMON.mew);expect(roster.filter(r=>r.combat)).toHaveLength(151);expect(Object.keys(POKEMON)).toHaveLength(151);
     expect(ROSTER_REGIONS.map(r=>[r.first,r.last,r.available])).toEqual([[1,151,true],[152,251,false],[252,386,false]]);
     expect(regionRoster({id:'future',name:'Future',first:1,last:386,available:true})).toHaveLength(386);
   });
@@ -35,9 +35,9 @@ describe('character roster and independent selections',()=>{
     const save=freshSave(),caterpie=find('caterpie'),ivysaur=find('ivysaur');
     expect(rosterState(caterpie,save)).toBe('undiscovered');expect(rosterName(ivysaur,save)).toBe('Undiscovered');
     save.pokedex.push('caterpie','ivysaur');save.unlockedPokemon.push('caterpie','ivysaur');
-    expect(rosterState(caterpie,save)).toBe('unavailable');expect(rosterState(ivysaur,save)).toBe('unavailable');expect(rosterRequirement(ivysaur,save)).toContain('Evolve Bulbasaur at level 16');
+    /* v0.9.0: Caterpie is a playable family now; an evolved form such as Ivysaur still is not a starting partner. */expect(rosterState(caterpie,save)).toBe('unlocked');expect(rosterState(ivysaur,save)).toBe('unavailable');expect(rosterRequirement(ivysaur,save)).toContain('Evolve Bulbasaur at level 16');
     save.unlockedPokemon=save.unlockedPokemon.filter(id=>id!=='charmander');expect(rosterState(find('charmander'),save)).toBe('locked');
-    expect(filterRoster(regionRoster(ROSTER_REGIONS[0]),save,'dex','unlocked').map(r=>r.id)).toEqual(['bulbasaur','squirtle']);
+    expect(filterRoster(regionRoster(ROSTER_REGIONS[0]),save,'dex','unlocked').map(r=>r.id)).toEqual(['bulbasaur','squirtle','caterpie']);
   });
   it('sorts actual visible identities without exposing undiscovered names',()=>{
     const save=freshSave(),roster=regionRoster(ROSTER_REGIONS[0]),byName=filterRoster(roster,save,'name','all');
