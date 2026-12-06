@@ -3,9 +3,13 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 
 /**
  * v0.8.0 visual gallery. Fixed seeds, fixed player positions and scripted, paused stepping, so the same
- * spec produces comparable "before" and "after" captures. V080_OUT selects the output folder.
+ * spec produces comparable "before" and "after" captures. V080_OUT selects the output folder, e.g.
+ * V080_OUT=docs/qa/v080/after npx playwright test e2e/v080Gallery.spec.ts
  */
 const folder=process.env.V080_OUT??'docs/qa/v080/after';
+// A capture harness, not a regression test: it only runs when asked, so the ordinary suite neither
+// rewrites the committed captures nor measures frame times while other workers load the machine.
+test.skip(!process.env.V080_OUT,'capture harness: set V080_OUT to the output folder to run it');
 const game='(window as any).__POKEMON_SURVIVORS__';
 
 async function boot(page:Page,seed:number,pokemon='venusaur',settings:Record<string,unknown>={},size={width:1280,height:720}){
