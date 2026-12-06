@@ -33,6 +33,10 @@ export function recordForestDiscoveries(ids:readonly string[],storage:Storage=lo
  for(const id of ids){const key=`viridian:${id}`;if((known.has(id)||id==='campsite'||id.startsWith('campsite:')||id.startsWith('ancient-tree:')||id.startsWith('tm-cache:'))&&!save.discoveredLocations.includes(key)){save.discoveredLocations.push(key);changed=true;}}
  if(changed)writeSave(save,storage);return changed;
 }
+/** A point of interest found on a v0.9.0 stage. Hidden destinations use their own id (see campaign secrets). */
+export function recordStageDiscovery(stage:string,id:string,storage:Storage=localStorage){const save=loadSave(storage),keys=[`${stage}:${id}`,...(STAGE_SECRET_LANDMARKS[`${stage}:${id}`]?[STAGE_SECRET_LANDMARKS[`${stage}:${id}`]]:[])];let changed=false;save.discoveredLocations??=[];for(const key of keys)if(!save.discoveredLocations.includes(key)){save.discoveredLocations.push(key);changed=true;}if(changed)writeSave(save,storage);return changed;}
+/** Landmarks that reveal a hidden campaign destination. */
+export const STAGE_SECRET_LANDMARKS:Readonly<Record<string,string>>={'mtMoon:fossil-chamber-entrance':'mtMoonFossilChamber','mansion:secret-door':'mansionSecretLab'};
 export function toggleFavorite(dex:number,storage:Storage=localStorage){const save=loadSave(storage),favorites=save.favoritePokemon??[];save.favoritePokemon=favorites.includes(dex)?favorites.filter(value=>value!==dex):[...favorites,dex];writeSave(save,storage);return save;}
 export function updateSettings(patch:Partial<PlayerSettings>,storage:Storage=localStorage){const save=loadSave(storage);save.settings={...save.settings,...patch};writeSave(save,storage);return save.settings;}
 export function discover(species:string,storage:Storage=localStorage){const save=loadSave(storage);if(!save.pokedex.includes(species)){save.pokedex.push(species);writeSave(save,storage);}}
