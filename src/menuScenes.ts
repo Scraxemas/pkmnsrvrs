@@ -91,7 +91,7 @@ export class StageScene extends FrontendScene {
   constructor(){super('stage');}
   init(data?:{pokemon?:string}){this.pokemon=data?.pokemon&&POKEMON[data.pokemon]?data.pokemon:'bulbasaur';}
   create(){
-    this.mount('stage','Choose your destination',`Kanto campaign · Travelling with ${POKEMON[this.pokemon].name} · Viridian Forest demo`);
+    this.mount('stage','Choose your destination',`Kanto campaign · Travelling with ${POKEMON[this.pokemon].name} · The Indigo Trail`);
     const back=()=>this.scene.start('pokemon',{pokemon:this.pokemon});
     this.campaign=new CampaignView(this.root,this.content,loadSave(),id=>this.scene.start('game',{pokemon:this.pokemon,stage:id==='viridian'?undefined:id,fast:new URLSearchParams(location.search).has('fast')}));
     this.footer.append(actionButton('Back',back,'ui-button ui-button--back','back'));

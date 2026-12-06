@@ -63,7 +63,7 @@ export function rosterRequirement(record:RosterRecord,save:SaveData){
   if(state==='unlocked')return 'Ready for your next run.';
   if(!record.id)return 'Reserved National Dex slot. A playable Pokémon is not available here yet.';
   if(state==='undiscovered')return 'Explore and meet Pokémon to reveal their identities. Discovery does not unlock a playable partner.';
-  if(state==='locked'){const rule=KANTO_UNLOCKS[record.id];return record.restriction??(rule?unlockRuleText(rule,save,{species:id=>POKEMON[id]?.name??ENEMIES[id]?.name??id,stage:id=>campaignNode(id)?.name??id}):'This starter is locked in your save. No additional unlock challenge is currently available.');}
+  if(state==='locked'){const rule=KANTO_UNLOCKS[record.id];return record.restriction??(rule&&rule.kind!=='start'?unlockRuleText(rule,save,{species:id=>POKEMON[id]?.name??ENEMIES[id]?.name??id,stage:id=>campaignNode(id)?.name??id}):'This starter is locked in your save. No additional unlock challenge is currently available.');}
   return record.restriction??'A playable partner unlock is not available yet.';
 }
 export function filterRoster(records:readonly RosterRecord[],save:SaveData,sort:RosterSort,filter:RosterFilter,mode:RosterMode='character'){

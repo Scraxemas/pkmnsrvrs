@@ -1,4 +1,5 @@
 import {MOVES} from '../content';
+import {dexEntry} from './dexEntry';
 import {startingStats} from '../playerStats';
 import {loadSave,SaveData,toggleFavorite} from '../save';
 import {TYPE_COLORS} from '../upgrades';
@@ -85,7 +86,7 @@ export class CharacterRosterView {
   }
   private renderSpeciesInfo(record:RosterRecord,known:boolean,body:HTMLElement){
     if(!known){body.append(element('p','partner-unknown-info',record.id?'This species has not been discovered in your save.':'No field record is available for this species yet.'));return;}
-    const notes=element('section','dex-species-notes');notes.append(element('h3','eyebrow','Species record'),element('p','',record.combat?.description??(record.restriction?.startsWith('Encountered')?'Encountered in the wild.':'Field notes are not available yet.')));
+    const notes=element('section','dex-species-notes');notes.append(element('h3','eyebrow','Species record'),element('p','',record.id?dexEntry(record.id):'Field notes are not available yet.'));
     const family=element('section','dex-evolution-family');family.append(element('h3','eyebrow','Evolution family'));const chain=element('p');
     chain.textContent=evolutionFamily(record.dex).map(dex=>{const relative=CHARACTER_RECORDS.find(record=>record.dex===dex);return `${number(dex)} ${relative&&rosterState(relative,this.save)!=='undiscovered'?relative.name:'???'}`;}).join(' → ');family.append(chain);body.append(notes,family);
     if(record.combat){const stats=element('dl','dex-base-stats');stats.setAttribute('aria-label','Species base stats');for(const [key,label] of [['hp','HP'],['attack','ATK'],['defense','DEF'],['specialAttack','SP. ATK'],['specialDefense','SP. DEF'],['speed','SPD']] as const){const row=element('div');row.append(element('dt','',label),element('dd','',String(record.combat.stats[key])));stats.append(row);}body.append(stats);}
