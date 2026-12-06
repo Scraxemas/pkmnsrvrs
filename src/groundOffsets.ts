@@ -1,4 +1,5 @@
 import {SPRITE_FRAMES} from './content';
+import {KANTO_BOTTOM_PADDING} from './data/kantoGrounding';
 
 /** Bottom transparent padding measured from every PMD walk frame. */
 const FRAME_BOTTOM_PADDING:Record<string,readonly (readonly number[])[]>={
@@ -25,12 +26,12 @@ const FRAME_BOTTOM_PADDING:Record<string,readonly (readonly number[])[]>={
 };
 
 export function frameGroundOffset(species:string,frameIndex:number){
-  const metadata=SPRITE_FRAMES[species],rows=FRAME_BOTTOM_PADDING[species];
+  const metadata=SPRITE_FRAMES[species],rows=measuredGroundOffsets(species);
   if(!metadata||!rows)return 0;
   const row=Math.max(0,Math.min(7,Math.floor(frameIndex/metadata.frames)));
   const column=Math.max(0,Math.min(metadata.frames-1,frameIndex%metadata.frames));
   return rows[row]?.[column]??0;
 }
 
-export const measuredGroundOffsets=(species:string)=>FRAME_BOTTOM_PADDING[species];
+export const measuredGroundOffsets=(species:string)=>FRAME_BOTTOM_PADDING[species]??KANTO_BOTTOM_PADDING[species];
 
