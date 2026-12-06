@@ -99,6 +99,13 @@ Seed Bomb and Sludge Bomb, configurable knockback and a `?debug=1` hitbox view.
 It was built as v0.5.1 and integrated with the v0.6.0–v0.7.2 endless forest,
 landmarks and canopy lighting without changing them.
 
+The [v0.8.0 graphics overhaul](docs/V080_GRAPHICS_OVERHAUL.md) repaints the forest
+floor in five dithered grass tones with ground details and contact shadows, adds
+dappled canopy light, dresses the campsite, ancient tree and hidden TM cache,
+redraws enemy shots as pixel sprites, and adds pooled hit, defeat, pickup and
+evolution feedback. It changes no gameplay values; see the
+[before/after gallery](docs/qa/v080/index.html).
+
 Runs also support a [floating touch/click-and-drag joystick](docs/TOUCH_MOVEMENT.md),
 alongside WASD, arrow keys, and controller left-stick/D-pad movement. Touch or
 left-click empty gameplay space, drag to move at proportional speed, and release

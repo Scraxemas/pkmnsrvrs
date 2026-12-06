@@ -1,4 +1,4 @@
-# Implementation status (v0.7.3)
+# Implementation status (v0.8.0)
 
 This page describes the current repository, checked against the code and the test suite. The
 per-version reports in this folder hold the detail and the history; this page says what is true now.
@@ -100,6 +100,11 @@ See [V073_PLAYER_PROJECTILES.md](V073_PLAYER_PROJECTILES.md).
     three-phase Beedrill boss that arrives near the player with readable windups.
 - **Rendering (v0.6.2).** Pokémon, attack and VFX sprites use NEAREST filtering, and missing pickup,
   item or prop textures fall back to generated art instead of Phaser's placeholder squares.
+- **Presentation (v0.8.0).** The forest floor is baked into one texture per 512-unit page with five
+  grass tones, ground details and prop contact shadows. The canopy has dappled light and a warm wash
+  in openings. Landmarks have ground dressing, pickups have contact shadows, enemy shots are pixel
+  sprites, and hit, defeat, pickup, level-up and evolution feedback is pooled and capped. Entity
+  shadows remain off. See [V080_GRAPHICS_OVERHAUL.md](V080_GRAPHICS_OVERHAUL.md).
 - **Campaign map.** A Kanto map shows 27 locations, each with artwork. Every location except Viridian
   Forest is a labelled preview.
 
@@ -122,6 +127,13 @@ See [V073_PLAYER_PROJECTILES.md](V073_PLAYER_PROJECTILES.md).
   progress and TM discoveries.
 
 ## Validation
+
+### Graphics overhaul (v0.8.0)
+
+Typecheck clean; 44 unit test files, 653 tests passing; production build succeeds (1,824.06 kB main
+bundle); production-preview browser tests 19 of 19; full browser suite 145 passed, 13 failed and 10
+skipped of 168. The 13 failures are the same pre-existing legacy tests listed below, and the 10
+skipped tests are the opt-in capture harness. Details: [V080_GRAPHICS_OVERHAUL.md](V080_GRAPHICS_OVERHAUL.md).
 
 ### Post-integration (v0.7.3)
 
