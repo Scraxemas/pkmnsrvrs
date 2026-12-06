@@ -342,7 +342,7 @@ class GameScene extends Phaser.Scene {
   const active=this.activeChoice;if(!active||active.request.id!==id||!active.options.includes(u))return;
   if(!isUpgradeAvailable(this.state,u)||!applyUpgrade(this.state,u)){this.activeChoice=undefined;this.pendingChoices.unshift(active.request);this.showNextChoice();return;}
   if(active.request.kind==='credit')this.state.moveUpgradeCredits=Math.max(0,this.state.moveUpgradeCredits-1);
-  this.pickupRenderer.onUpgrade(u,this.state);if(u.kind==='moveFusion')playGameCue('fusion',this.preferences);else if(u.kind==='moveEvolution')playGameCue('reward',this.preferences);this.itemHud.update(this.state,motionReduced(this.preferences));this.renderMoveHud();if(u.kind==='moveEvolution'||u.kind==='moveFusion')this.showProgressionNotices();this.activeChoice=undefined;this.acc=0;active.request.onDone?.();this.renderHealthBars();
+  if(u.kind==='evolution'){this.showEvolution(u.id);this.showProgressionNotices();}this.pickupRenderer.onUpgrade(u,this.state);if(u.kind==='moveFusion')playGameCue('fusion',this.preferences);else if(u.kind==='moveEvolution')playGameCue('reward',this.preferences);this.itemHud.update(this.state,motionReduced(this.preferences));this.renderMoveHud();if(u.kind==='moveEvolution'||u.kind==='moveFusion')this.showProgressionNotices();this.activeChoice=undefined;this.acc=0;active.request.onDone?.();this.renderHealthBars();
   this.showNextChoice();
  }
  resumeAfterChoices(){
@@ -416,7 +416,7 @@ class GameScene extends Phaser.Scene {
   for(const [id,v] of this.enemyViews)if(!alive.has(id)){v.destroy();this.enemyShadows.get(id)?.destroy();this.enemyViews.delete(id);this.enemyShadows.delete(id);this.enemyAnimations.delete(id);}
   this.pickupRenderer.draw(this.state,this.previousPickups,alpha,motionReduced(this.preferences));
   this.moveVfx.syncProjectiles(this.state.playerProjectiles,alpha,this.state.time+this.acc,motionReduced(this.preferences));
-  const shots=new Set<number>();for(const p of this.state.projectiles){shots.add(p.id);let v=this.projectileViews.get(p.id);const position=interpolatePosition(this.previousProjectiles.get(p.id),p,alpha);const art=enemyShotArt(p.source);if(!v){v=this.add.image(position.x,position.y,enemyShotTexture(this,art)).setScale(art.scale).setName('enemy-projectile');this.worldLayer.add(v);this.projectileViews.set(p.id,v);}v.setPosition(Math.round(position.x),Math.round(position.y)-10).setDepth(position.y+30);if(art.turns)v.setRotation(Math.atan2(p.vy,p.vx));}for(const [id,v] of this.projectileViews)if(!shots.has(id)){v.destroy();this.projectileViews.delete(id);}
+  const shots=new Set<number>();for(const p of this.state.projectiles){shots.add(p.id);let v=this.projectileViews.get(p.id);const position=interpolatePosition(this.previousProjectiles.get(p.id),p,alpha);const art=enemyShotArt(p.source,p.type);if(!v){v=this.add.image(position.x,position.y,enemyShotTexture(this,art)).setScale(art.scale).setName('enemy-projectile');this.worldLayer.add(v);this.projectileViews.set(p.id,v);}v.setPosition(Math.round(position.x),Math.round(position.y)-10).setDepth(position.y+30);if(art.turns)v.setRotation(Math.atan2(p.vy,p.vx));}for(const [id,v] of this.projectileViews)if(!shots.has(id)){v.destroy();this.projectileViews.delete(id);}
  }
  schedule(){
   const phase=encounterPhaseAt(this.state.time,this.duration);this.state.encounterPhase=phase.id;this.state.maxRangedEnemies=phase.maxRanged;this.state.maxEnemyProjectiles=phase.projectileCap;

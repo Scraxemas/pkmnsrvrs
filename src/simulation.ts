@@ -9,7 +9,9 @@ import {CollectedPickup,dropConsumable,dropExperience,stepPickups} from './picku
 import {rankEffect,moveRankStats} from './moveEffects';
 import {moveCapacity} from './moveProgression';
 import {ProgressionNotice,transformStarterMove} from './moveEvolution';
-import {canLearnMove,canEvolveMove,canFuseMove,moveProgressionOptions} from './moveEligibility';
+import {canLearnMove,canEvolveMove,canFuseMove,hasLineageConflict,moveProgressionOptions} from './moveEligibility';
+import {kantoFamilyOf} from './data/kantoFamilies';
+import type {KantoPokemonDef} from './data/kantoRoster';
 import {ordinaryPredecessor} from './data/moveChains';
 import {fusionForResult} from './data/moveFusions';
 import {MOVE_UNLOCKS} from './data/moveUnlocks';
@@ -23,12 +25,12 @@ import {NpcMotion,resolveNpcMovement} from './npcMovement';
 export {RNG} from './random';
 export {rankEffect} from './moveEffects';
 export interface Status { kind:'poison'|'toxic'|'burn'|'slow'|'seeded'|'sleep'|'weaken'|'exposed'|'worried'|'defenseBreak'|'rooted'|'paralysis'|'freeze'|'confusion'; remaining:number; tick:number; sourcePower:number;elapsed?:number; }
-export interface Entity extends NpcMotion { id:number; species:string; name:string; types:PokemonType[]; x:number; y:number; vx:number; vy:number; facing:Facing; hp:number; maxHp:number; speed:number; baseSpeed:number; elite:boolean; boss:boolean; behavior:string; xp:number; statuses:Status[]; aiCooldown:number; attackWindup:number; phase:number; blockedFor:number; avoidSign:1|-1;steeringX?:number;steeringY?:number;steeringUntil?:number;staggerUntil?:number;staggerImmuneUntil?:number;controlImmuneUntil?:number;knockbackImmuneUntil?:number; }
+export interface Entity extends NpcMotion { id:number; species:string; name:string; types:PokemonType[]; x:number; y:number; vx:number; vy:number; facing:Facing; hp:number; maxHp:number; speed:number; baseSpeed:number; elite:boolean; boss:boolean; behavior:string; xp:number; lungeUntil?:number; statuses:Status[]; aiCooldown:number; attackWindup:number; phase:number; blockedFor:number; avoidSign:1|-1;steeringX?:number;steeringY?:number;steeringUntil?:number;staggerUntil?:number;staggerImmuneUntil?:number;controlImmuneUntil?:number;knockbackImmuneUntil?:number; }
 export interface EnemyProjectile { id:number;x:number;y:number;vx:number;vy:number;radius:number;damage:number;ttl:number;type:PokemonType;source:string;sourceEntityId?:number; }
 export interface Pickup { id:number; x:number; y:number; value:number; kind:'xp'|'ball'|'consumable'; tier?:1|2|3;consumableId?:string;attracted?:boolean;attractionSpeed?:number;attractedAt?:number; }
 export interface AttackEvent { id:number; moveId:string; kind:MoveDef['kind']; type:PokemonType; x:number;y:number;tx:number;ty:number;radius:number;hits:number[];damage:number;critical?:boolean;impacts?:{x:number;y:number}[];animationEligible?:boolean;signature?:boolean;phase?:'charge'|'fire'|'pulse'|'impact';projectileCount?:number;projectileIds?:number[];contact?:'enemy'|'terrain'|'range'|'land'; }
 export interface PlayerStatus {kind:'poison'|'slow';remaining:number;tick:number;power:number;}
-export interface GroundHazard {id:number;kind:'spikes'|'powder';x:number;y:number;radius:number;damage:number;slow:number;armedAt:number;expiresAt:number;}
+export interface GroundHazard {id:number;kind:'spikes'|'powder'|'blast';x:number;y:number;radius:number;damage:number;slow:number;armedAt:number;expiresAt:number;}
 export interface MoveSlot { id:string; rank:number;starter?:boolean;evolutionPower?:number;nextAttackAt?:number;cooldownDuration?:number; }
 export interface HeldItem { id:string; rank:number; }
 export type Vitamin='hpUp'|'protein'|'iron'|'calcium'|'zinc'|'carbos';
@@ -160,9 +162,21 @@ function resolveLegacyProjectileImpact(state:SimState,p:PlayerProjectile,target:
 function processStatuses(state:SimState,e:Entity,dt:number,mods:ItemModifiers){stepEnemyMoveStatuses(state,e,dt,mods);}
 export function syncMoveCapacity(state:SimState){const capacity=moveCapacity(state.pokemon,state.level);for(let slot=state.unlockedMoveSlots+1;slot<=capacity;slot++)state.progressionNotices.push({kind:'slot',slot});state.unlockedMoveSlots=Math.max(state.unlockedMoveSlots,capacity);}
 /** Called by level evolution today; item/branch triggers can pass their explicit target to the same transition. */
-export function evolveTo(state:SimState,next:string,events:string[]=[]){if(!POKEMON[next]||state.evolvedAt.includes(next)||next===state.pokemonId)return;const previous=state.pokemonId,oldMax=state.maxHp;state.pokemon=POKEMON[next];state.pokemonId=next;state.evolvedAt.push(next);state.maxHp=state.pokemon.stats.hp*3+state.vitamins.hpUp*5;if(state.hp>0)state.hp=Math.min(state.maxHp,state.hp+(state.maxHp-oldMax));const notices=transformStarterMove(state.moveSlots,previous,next);state.progressionNotices.push(...notices);for(const notice of notices)if(notice.kind==='move'){state.moveUpgradeCredits+=notice.refund;for(const id of [notice.from,notice.to])if(!state.moveHistory.includes(id))state.moveHistory.push(id);}syncMoveCapacity(state);events.push(`evolution:${next}`);}
+export function evolveTo(state:SimState,next:string,events:string[]=[]){if(!POKEMON[next]||state.evolvedAt.includes(next)||next===state.pokemonId)return;const previous=state.pokemonId,oldMax=state.maxHp,oldBase=startingStats(state.pokemon).hp;state.pokemon=POKEMON[next];state.pokemonId=next;state.evolvedAt.push(next);
+ // Evolution adds the difference between the two forms' base HP. Everything earned during the run (HP Up, rewards, any later source) is kept, and max HP never drops.
+ state.maxHp=oldMax+Math.max(0,startingStats(state.pokemon).hp-oldBase);if(state.hp>0)state.hp=Math.min(state.maxHp,state.hp+(state.maxHp-oldMax));const notices=transformStarterMove(state.moveSlots,previous,next);grantEvolutionMove(state,next);state.progressionNotices.push(...notices);for(const notice of notices)if(notice.kind==='move'){state.moveUpgradeCredits+=notice.refund;for(const id of [notice.from,notice.to])if(!state.moveHistory.includes(id))state.moveHistory.push(id);}syncMoveCapacity(state);events.push(`evolution:${next}`);}
+/** A family's evolution move (Metapod's Harden, Butterfree's Gust) is learned on evolving, if a slot is free and nothing conflicts. */
+function grantEvolutionMove(state:SimState,species:string){
+ const move=kantoFamilyOf(species)?.gains?.[species];
+ if(!move||!MOVES[move]||state.moveSlots.some(slot=>slot.id===move)||hasLineageConflict(state,move)||state.moveSlots.length>=moveCapacity(state.pokemon,state.level))return;
+ state.moveSlots.push({id:move,rank:1});if(!state.moveHistory.includes(move))state.moveHistory.push(move);
+}
+/** Stone and branching evolutions the current form may choose now (level reached, not yet used). */
+export function stoneEvolutionOptions(state:SimState){return((state.pokemon as KantoPokemonDef).stoneEvolutions??[]).filter(option=>state.level>=option.level&&POKEMON[option.to]&&!state.evolvedAt.includes(option.to));}
 function evolve(state:SimState,events:string[]){const next=state.pokemon.evolvesTo,threshold=state.pokemon.evolutionLevel;if(next&&threshold&&state.level>=threshold)evolveTo(state,next,events);syncMoveCapacity(state);}
-function fireEnemyProjectile(state:SimState,e:Entity,angle:number,speed=120){const cap=Math.max(state.maxEnemyProjectiles,e.boss?24:0);if(state.projectiles.length>=cap)return false;const debuff=(e.statuses.some(status=>status.kind==='weaken')?.75:1)*(e.statuses.some(status=>status.kind==='worried')?.85:1);state.projectiles.push({id:++state.eventId,x:e.x,y:e.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,radius:e.boss?8:5,damage:(e.boss?12:6)*debuff,ttl:5,type:e.species==='pidgey'||e.species==='pidgeotto'?'Flying':e.species==='beedrill'?'Poison':'Bug',source:e.species,sourceEntityId:e.id});return true;}
+/** The original forest shooters keep their v0.5 shot types; every other species fires its primary type. */
+const LEGACY_SHOT_TYPES:Readonly<Record<string,PokemonType>>={pidgey:'Flying',pidgeotto:'Flying',beedrill:'Poison',butterfree:'Bug',weedle:'Bug',kakuna:'Bug',caterpie:'Bug',metapod:'Bug'};
+function fireEnemyProjectile(state:SimState,e:Entity,angle:number,speed=120){const cap=Math.max(state.maxEnemyProjectiles,e.boss?24:0);if(state.projectiles.length>=cap)return false;const debuff=(e.statuses.some(status=>status.kind==='weaken')?.75:1)*(e.statuses.some(status=>status.kind==='worried')?.85:1);state.projectiles.push({id:++state.eventId,x:e.x,y:e.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,radius:e.boss?8:5,damage:(e.boss?12:6)*debuff,ttl:5,type:LEGACY_SHOT_TYPES[e.species]??e.types[0],source:e.species,sourceEntityId:e.id});return true;}
 function moveEnemy(state:SimState,e:Entity,dirX:number,dirY:number,distance:number,dt:number){
  const resolved=resolveNpcMovement(e,dirX,dirY,dt>0?distance/dt:0,dt,state.time,(x,y)=>collides(state.world,x,y,14));
  state.collisionChecks+=resolved.checks;
@@ -171,8 +185,13 @@ function moveEnemy(state:SimState,e:Entity,dirX:number,dirY:number,distance:numb
  if(distance>0)e.facing=facingFromVector(resolved.headingX,resolved.headingY,e.facing);
 }
 
+/** Tuning for the v0.9.0 wild behaviours (lobbers, ambushers, exploders and supports). */
+export const LOB_RADIUS=44,LOB_DAMAGE_PER_SECOND=30,LOB_WARNING=.85,LOB_ACTIVE=.4,EXPLODE_TRIGGER=52,EXPLODE_RADIUS=74,EXPLODE_DAMAGE=16,EXPLODE_FUSE=.7,AMBUSH_RANGE=170,SUPPORT_RANGE=150,SUPPORT_HEAL=.1;
 export function createGroundHazard(state:SimState,kind:GroundHazard['kind'],x:number,y:number){
- if(state.hazards.length>=24)return;state.hazards.push({id:++state.eventId,kind,x,y,radius:kind==='spikes'?36:42,damage:kind==='spikes'?8:4,slow:kind==='spikes'?.3:0,armedAt:state.time+.75,expiresAt:state.time+6});
+ if(state.hazards.length>=24)return;
+ // A blast is a lobbed shot: a clearly warned circle that lands once, hard, and is gone.
+ if(kind==='blast'){state.hazards.push({id:++state.eventId,kind,x,y,radius:LOB_RADIUS,damage:LOB_DAMAGE_PER_SECOND,slow:0,armedAt:state.time+LOB_WARNING,expiresAt:state.time+LOB_WARNING+LOB_ACTIVE});return;}
+ state.hazards.push({id:++state.eventId,kind,x,y,radius:kind==='spikes'?36:42,damage:kind==='spikes'?8:4,slow:kind==='spikes'?.3:0,armedAt:state.time+.75,expiresAt:state.time+6});
 }
 function enemyAI(state:SimState,e:Entity,dt:number,events:string[],mods:ItemModifiers){
  if(state.world.stream&&!chunkAtWorld(state.world,e.x,e.y)){e.vx=e.vy=0;return;}
@@ -204,8 +223,27 @@ function enemyAI(state:SimState,e:Entity,dt:number,events:string[],mods:ItemModi
   if(previousWindup>0&&e.attackWindup===0){if(fireEnemyProjectile(state,e,Math.atan2(dy,dx),e.species==='pidgey'?125:105)){events.push(`enemy-shot:${e.id}`);if(e.species==='butterfree')createGroundHazard(state,'powder',state.player.x+45,state.player.y);}e.aiCooldown=e.species==='pidgey'?2.6:3.1;}
   else if(e.aiCooldown<=0&&e.attackWindup===0&&hasLineOfSight(state.world,e.x,e.y,state.player.x,state.player.y)){e.attackWindup=e.species==='pidgey'?.42:.58;events.push(`enemy-windup:${e.id}`);}
  }
+ else if(e.behavior==='lob'){
+  if(previousWindup>0&&e.attackWindup===0){createGroundHazard(state,'blast',state.player.x,state.player.y);events.push(`enemy-lob:${e.id}`);e.aiCooldown=3.4;}
+  else if(e.aiCooldown<=0&&e.attackWindup===0&&d<340){e.attackWindup=.6;events.push(`enemy-windup:${e.id}`);}
+ }
+ else if(e.behavior==='explode'){
+  if(previousWindup>0&&e.attackWindup===0){
+   // The fuse always finishes: stepping out of the marked radius is the counterplay.
+   if(d<EXPLODE_RADIUS)hurtPlayer(state,EXPLODE_DAMAGE,'terrain',mods,e);
+   events.push(`enemy-blast:${e.id}`);e.xp=Math.max(1,Math.round(e.xp*.3));e.hp=0;e.vx=e.vy=0;return;
+  }
+  if(e.attackWindup===0&&d<EXPLODE_TRIGGER){e.attackWindup=EXPLODE_FUSE;events.push(`enemy-windup:${e.id}`);}
+ }
+ else if(e.behavior==='support'&&e.aiCooldown<=0){
+  let healed=0;for(const ally of state.enemies)if(ally!==e&&!ally.boss&&ally.hp>0&&ally.hp<ally.maxHp&&Math.hypot(ally.x-e.x,ally.y-e.y)<SUPPORT_RANGE){ally.hp=Math.min(ally.maxHp,ally.hp+ally.maxHp*SUPPORT_HEAL);healed++;}
+  e.aiCooldown=healed?4:1.5;if(healed)events.push(`enemy-support:${e.id}`);
+ }
+ else if(e.behavior==='ambush'&&e.aiCooldown<=0&&d<AMBUSH_RANGE&&state.time>=(e.lungeUntil??0)){e.lungeUntil=state.time+.8;e.aiCooldown=2.6;events.push(`enemy-lunge:${e.id}`);}
  let movement=e.speed,dirX=dx/d,dirY=dy/d;
- if(e.behavior==='ranged'&&d<180){movement=-e.speed*.35;}
+ if(e.behavior==='ambush')movement*=state.time<(e.lungeUntil??0)?2.3:.5;
+ if(e.behavior==='explode'&&e.attackWindup>0)movement=0;
+ if((e.behavior==='ranged'&&d<180)||(e.behavior==='lob'&&d<150)||(e.behavior==='support'&&d<130)){movement=-e.speed*.35;}
  else {
   // Share the flow field and amortize local LOS/steering decisions across the
   // crowd. Retaining the heading also prevents grid-boundary route flicker.
@@ -242,7 +280,7 @@ export function playerMovementFactor(state:SimState,mods=aggregateItems(state.it
 }
 export function processGroundEffects(state:SimState,dt:number,mods=aggregateItems(state.items)){
  state.hazards=state.hazards.filter(hazard=>state.time<hazard.expiresAt);
- for(const hazard of state.hazards)if(state.time>=hazard.armedAt&&Math.hypot(hazard.x-state.player.x,hazard.y-state.player.y)<hazard.radius)hurtPlayer(state,hazard.damage*dt,hazard.kind==='spikes'?'terrain':'powder',mods);
+ for(const hazard of state.hazards)if(state.time>=hazard.armedAt&&Math.hypot(hazard.x-state.player.x,hazard.y-state.player.y)<hazard.radius)hurtPlayer(state,hazard.damage*dt,hazard.kind==='powder'?'powder':'terrain',mods);
  for(const status of state.playerStatuses){status.remaining-=dt;status.tick+=dt;while(status.tick>=.5){status.tick-=.5;if(status.kind==='poison')hurtPlayer(state,status.power*.5,'poison',mods);}}
  state.playerStatuses=state.playerStatuses.filter(status=>status.remaining>0);
 }
@@ -267,7 +305,7 @@ export function tick(state:SimState,dt:number,input:{x:number;y:number},legacyMo
  const slots:MoveSlot[]=legacyMoves?legacyMoves.map(move=>({id:move.id,rank:1})):state.moveSlots;for(const slot of slots){const move=MOVES[slot.id];if(!move)continue;const cooldown=moveCooldown(state,slot,mods),previousTime=state.time-dt;if(slot.nextAttackAt===undefined)slot.nextAttackAt=(Math.floor(previousTime/cooldown)+1)*cooldown;else if(slot.cooldownDuration&&Math.abs(slot.cooldownDuration-cooldown)>1e-9)slot.nextAttackAt=previousTime+Math.max(0,slot.nextAttackAt-previousTime)/slot.cooldownDuration*cooldown;slot.cooldownDuration=cooldown;if(state.time+1e-9<slot.nextAttackAt)continue;slot.nextAttackAt+=Math.max(1,Math.floor((state.time-slot.nextAttackAt)/cooldown)+1)*cooldown;const attack=activate(state,slot,move,mods);if(attack)state.attacks.push(attack);}
  const dead=state.enemies.filter(enemy=>enemy.hp<=0);for(const enemy of dead){state.defeated++;const position=reachablePickupPosition(state,enemy.x,enemy.y);dropExperience(state,position.x,position.y,enemy.xp);if(enemy.boss||enemy.elite)state.pickups.push({id:++state.eventId,...position,value:1,kind:'ball',tier:enemy.boss?3:2});if(!enemy.boss)dropConsumable(state,position.x,position.y,enemy.elite);events.push(`defeated:${enemy.species}`);events.push(enemy.boss?'boss-defeated':enemy.elite?'elite-defeated':'enemy-defeated');}state.enemies=state.enemies.filter(enemy=>enemy.hp>0);
  const regen=mods.regen+(state.masteries.sustain??0)*.2;if(regen)restoreHp(state,regen*dt,'leftovers');while(state.level<100&&state.xp>=state.nextXp){state.xp-=state.nextXp;state.level++;state.nextXp=xpForLevel(state.level);state.maxHp+=Math.max(1,Math.round(state.pokemon.stats.hp*.025));if(state.hp>0)state.hp=Math.min(state.maxHp,state.hp+3);events.push(state.level%20===0?'mastery-up':'level-up');evolve(state,events);}return events;}
-export type Upgrade={kind:'move'|'moveEvolution'|'moveFusion'|'item'|'vitamin'|'mastery'|'heal';id:string;label:string};
+export type Upgrade={kind:'move'|'moveEvolution'|'moveFusion'|'evolution'|'item'|'vitamin'|'mastery'|'heal';id:string;label:string};
 export function upgradeOptions(state:SimState,count=3,mode:'all'|'move'='all'):Upgrade[]{
  const pool:{upgrade:Upgrade;weight:number;improvement:boolean}[]=[],equipped=state.moveSlots.map(slot=>MOVES[slot.id]).filter(Boolean);
  const add=(upgrade:Upgrade,weight:number,improvement=false)=>{if(isUpgradeAvailable(state,upgrade)&&!pool.some(entry=>entry.upgrade.kind===upgrade.kind&&entry.upgrade.id===upgrade.id))pool.push({upgrade,weight,improvement});};
@@ -277,14 +315,19 @@ export function upgradeOptions(state:SimState,count=3,mode:'all'|'move'='all'):U
  for(const id of progression.evolutions)add({kind:'moveEvolution',id,label:`Evolve into ${MOVES[id].name}`},1.4,true);
  for(const id of progression.fusions)add({kind:'moveFusion',id,label:`Fuse into ${MOVES[id].name}`},.65,true);
  if(mode==='all'){
+  // A stone evolution is a choice, never forced: it leads the draft whenever it is available.
+  for(const option of stoneEvolutionOptions(state))add({kind:'evolution',id:option.to,label:`Evolve into ${POKEMON[option.to].name}`},9,true);
   for(const item of Object.values(ITEMS)){const held=state.items.find(slot=>slot.id===item.id);add({kind:'item',id:item.id,label:held?`${item.name} Rank ${held.rank+1}`:`Equip ${item.name}`},itemOfferWeight(item,!!held,state.hp/state.maxHp,equipped),!!held);}
   for(const id of Object.keys(state.vitamins) as Vitamin[])add({kind:'vitamin',id,label:id.replace(/([A-Z])/g,' $1')},.65);
   if(!pool.length)add({kind:'heal',id:'heal',label:'Restore 30% HP'},1);
  }
- const out:Upgrade[]=[];while(pool.length&&out.length<count){const improvements=pool.filter(entry=>entry.improvement),eligible=!out.length&&improvements.length?improvements:pool;let roll=seededRoll(state)*eligible.reduce((sum,entry)=>sum+entry.weight,0),selected=eligible.find(entry=>(roll-=entry.weight)<0)??eligible[eligible.length-1];out.push(selected.upgrade);pool.splice(pool.indexOf(selected),1);}return out;
+ const out:Upgrade[]=[];
+ // Branches are shown side by side (Eevee's three stones), ahead of everything else.
+ for(const entry of pool.filter(entry=>entry.upgrade.kind==='evolution')){if(out.length>=count)break;out.push(entry.upgrade);pool.splice(pool.indexOf(entry),1);}
+ while(pool.length&&out.length<count){const improvements=pool.filter(entry=>entry.improvement&&entry.upgrade.kind!=='evolution'),eligible=!out.some(entry=>entry.kind!=='evolution')&&improvements.length?improvements:pool;let roll=seededRoll(state)*eligible.reduce((sum,entry)=>sum+entry.weight,0),selected=eligible.find(entry=>(roll-=entry.weight)<0)??eligible[eligible.length-1];out.push(selected.upgrade);pool.splice(pool.indexOf(selected),1);}return out;
 }
 export function canSpendMoveCredit(state:SimState){const progression=moveProgressionOptions(state);return state.pokemon.learnset.some(id=>canLearnMove(state,id))||progression.evolutions.length>0||progression.fusions.length>0;}
-export function isUpgradeAvailable(state:SimState,u:Upgrade){if(u.kind==='move')return canLearnMove(state,u.id);if(u.kind==='moveEvolution')return canEvolveMove(state,u.id);if(u.kind==='moveFusion')return canFuseMove(state,u.id);if(u.kind==='item'){const held=state.items.find(i=>i.id===u.id),item=ITEMS[u.id];return!!item&&(held?held.rank<item.maxRank:state.items.length<4)&&itemApplicable(item,state.pokemon,state.moveSlots,MOVES,state.level);}if(u.kind==='vitamin')return u.id in state.vitamins&&state.vitamins[u.id as Vitamin]<10;if(u.kind==='mastery')return['overcharge','multicast','expansion','sustain','efficiency'].includes(u.id)&&(state.masteries[u.id as Mastery]??0)<3;return u.kind==='heal';}
+export function isUpgradeAvailable(state:SimState,u:Upgrade){if(u.kind==='move')return canLearnMove(state,u.id);if(u.kind==='moveEvolution')return canEvolveMove(state,u.id);if(u.kind==='moveFusion')return canFuseMove(state,u.id);if(u.kind==='evolution')return stoneEvolutionOptions(state).some(option=>option.to===u.id);if(u.kind==='item'){const held=state.items.find(i=>i.id===u.id),item=ITEMS[u.id];return!!item&&(held?held.rank<item.maxRank:state.items.length<4)&&itemApplicable(item,state.pokemon,state.moveSlots,MOVES,state.level);}if(u.kind==='vitamin')return u.id in state.vitamins&&state.vitamins[u.id as Vitamin]<10;if(u.kind==='mastery')return['overcharge','multicast','expansion','sustain','efficiency'].includes(u.id)&&(state.masteries[u.id as Mastery]??0)<3;return u.kind==='heal';}
 /** Never trust a generated/stored card: availability is revalidated at acceptance. */
 export function applyUpgrade(state:SimState,u:Upgrade){
  if(!isUpgradeAvailable(state,u))return false;
@@ -304,6 +347,8 @@ export function applyUpgrade(state:SimState,u:Upgrade){
   state.moveSlots.splice(index,0,slot);state.fusionHistory.push(u.id);
   state.moveHistory.push(...[...recipe.ingredients,u.id].filter(id=>!state.moveHistory.includes(id)));
   state.progressionNotices.push({kind:'move',from:recipe.ingredients[0],to:u.id,rank,refund:0,fusion:recipe.ingredients});
+ }else if(u.kind==='evolution'){
+  evolveTo(state,u.id);
  }else if(u.kind==='item'){
   const held=state.items.find(i=>i.id===u.id);if(held)held.rank++;else state.items.push({id:u.id,rank:1});
  }else if(u.kind==='vitamin'){
