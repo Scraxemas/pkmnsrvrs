@@ -1,8 +1,9 @@
 import {test,expect,Page} from '@playwright/test';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {NEAREST_PIXEL_FILTER} from '../src/pixelFiltering';
 
-const folder='docs/qa/v050',workFolder=process.env.V050_QA_WORKDIR??'test-results',frameFolder=join(workFolder,'v050-animation-frames');
+const folder=process.env.V050_QA_WORKDIR??'docs/qa/v050',workFolder=process.env.V050_QA_WORKDIR??'test-results',frameFolder=join(workFolder,'v050-animation-frames');
 const viewports=[{width:1280,height:720},{width:1920,height:1080}];
 const fusions=['petalBlizzard','solarBeam','sludgeWave','ingrain'];
 const signatures=[['charmander','scratch'],['charmeleon','metalClaw'],['charizard','dragonClaw'],['bulbasaur','vineWhip'],['ivysaur','powerWhip'],['venusaur','powerWhip']] as const;
@@ -145,17 +146,17 @@ test('six signature forms play genuine native action frames with move VFX in all
    }
    const metadata=await page.evaluate(async species=>{const path='/src/data/nativeActions.ts',data=await import(path);return data.NATIVE_ACTIONS[species].physical;},species);
    const observed=await page.evaluate(({species,facing})=>(window as any).__V050_NATIVE_FRAMES__.filter((entry:any)=>entry.key===`pokemon-action:${species}:physical:${facing}`).map((entry:any)=>entry.frame),{species,facing});
-   const frames=[before.frame,...observed];expect(new Set(frames).size,`${species}/${facing}: ${frames.join(',')}`).toBeGreaterThan(1);expect(metadata.native).toBe(true);expect(metadata.directions).toBe(8);expect(before.key).toBe(`pokemon-action:${species}:physical`);expect(before.animation).toBe(`pokemon-action:${species}:physical:${facing}`);expect(before.filter).toBe(0);
+   const frames=[before.frame,...observed];expect(new Set(frames).size,`${species}/${facing}: ${frames.join(',')}`).toBeGreaterThan(1);expect(metadata.native).toBe(true);expect(metadata.directions).toBe(8);expect(before.key).toBe(`pokemon-action:${species}:physical`);expect(before.animation).toBe(`pokemon-action:${species}:physical:${facing}`);expect(before.filter).toBe(NEAREST_PIXEL_FILTER);
    for(const frame of frames)expect(Math.floor(frame/metadata.frames)).toBe(facings.indexOf(facing));
    audits.push({species,move,facing,...before,samples,observedNativeFrames:frames,native:true,framesPerDirection:metadata.frames,durationSeconds:metadata.durationSeconds});
   }
  }
- writeFileSync(`${folder}/animation-audit.json`,JSON.stringify(audits,null,2));
+ writeFileSync(join(folder,'animation-audit.json'),JSON.stringify(audits,null,2));
 });
 
 test.describe('recorded native attack playback',()=>{
  test('records all nine starter forms using their genuine action sprites and matching effects',async({browser},testInfo)=>{
-  test.setTimeout(90_000);const context=await browser.newContext({baseURL:String(testInfo.project.use.baseURL),viewport:{width:1280,height:720},recordVideo:{dir:join(workFolder,'v050-video'),size:{width:1280,height:720}}}),page=await context.newPage(),video=page.video(),recordStart=Date.now(),timeline=[];
+  test.setTimeout(150_000);const context=await browser.newContext({baseURL:String(testInfo.project.use.baseURL),viewport:{width:1280,height:720},recordVideo:{dir:join(workFolder,'v050-video'),size:{width:1280,height:720}}}),page=await context.newPage(),video=page.video(),recordStart=Date.now(),timeline=[];
   try{await boot(page);for(const [species,move] of footageForms){await arm(page,species,move,'east');timeline.push({species,move,startSeconds:(Date.now()-recordStart)/1000});await page.waitForTimeout(1300);}}
   finally{await context.close();}
   expect(video).not.toBeNull();await video!.saveAs(`${folder}/signature-attacks.webm`);writeFileSync(`${folder}/footage-timeline.json`,JSON.stringify(timeline,null,2));

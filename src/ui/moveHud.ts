@@ -45,7 +45,7 @@ export class MoveHud {
     color:'#fff1d3',stroke:'#10191f',strokeThickness:3
    }).setOrigin(1);
    const container=scene.add.container(x,y,[frame,image,label,rank]).setName('move-slot-'+(index+1)).setDepth(20000).setScrollFactor(0);
-   const hit=scene.add.zone(0,0,SLOT,SLOT).setOrigin(0).setInteractive();
+   const hit=scene.add.zone(0,0,SLOT,SLOT).setOrigin(0).setScrollFactor(0).setInteractive();
    container.add(hit);
    hit.on('pointerover',(pointer:Phaser.Input.Pointer)=>{if(!pointer.wasTouch)this.showDetail(index);});
    hit.on('pointerout',()=>this.cancelPress());
@@ -68,6 +68,7 @@ export class MoveHud {
   const x=Math.min(slot.container.x,this.scene.scale.width-338);
   this.tooltip.setPosition(Math.max(8,x),170).setText(tip).setVisible(true);
  }
+ get detailVisible(){return this.tooltip.visible;}
  hideDetail(){this.cancelPress();}
  update(state:SimState){
   const capacity=moveCapacity(state.pokemon,state.level);

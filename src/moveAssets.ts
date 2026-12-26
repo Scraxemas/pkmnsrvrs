@@ -14,6 +14,6 @@ export function hasMoveArt(scene:Phaser.Scene,id:string){
   if(!available&&import.meta.env.DEV&&!warned.has(id)){warned.add(id);console.warn(`[move-art] Missing PNG for ${id}: ${moveArtUrl(id)}; using presentation fallback.`);}
   return available;
 }
-export function preloadMoveArt(scene:Phaser.Scene){
-  for(const id of Object.keys(MOVE_ASSETS))if(!scene.textures.exists(moveTexture(id)))scene.load.image(moveTexture(id),moveArtUrl(id));
+export function preloadMoveArt(scene:Phaser.Scene,ids:Iterable<string>=Object.keys(MOVE_ASSETS)){
+  for(const id of ids)if(!scene.textures.exists(moveTexture(id)))scene.load.image(moveTexture(id),moveArtUrl(id));
 }

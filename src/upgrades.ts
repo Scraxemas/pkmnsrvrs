@@ -31,11 +31,12 @@ export function describeUpgrade(state:SimState,u:Upgrade):UpgradeDetails {
       if(b.cooldown!==a.cooldown)changes.push(`Cooldown −${pct(1-b.cooldown/a.cooldown)}.`);
       if(b.range!==a.range)changes.push(`Range +${pct(b.range/a.range-1)}.`);
       if(b.count!==a.count){const legacySpin=move.kind==='spin'&&!MOVE_COMBAT_PROFILES[move.id];changes.push(`${move.kind==='cloud'?'Cloud targets':legacySpin?'Strikes':'Targets'} ${legacySpin?a.count:combatTargetLimit(move,rank)} → ${legacySpin?b.count:combatTargetLimit(move,next)}.`);}
-      if(b.pierce!==a.pierce&&move.kind==='piercing')changes.push(`Piercing targets ${a.pierce} → ${b.pierce}.`);
+      if(b.pierce!==a.pierce&&move.kind==='piercing')changes.push(`Piercing targets ${combatTargetLimit(move,rank)} → ${combatTargetLimit(move,next)}.`);
       if(b.duration!==a.duration&&move.status){const duration=MOVE_COMBAT_PROFILES[move.id]?.duration;changes.push(`${move.status==='poison'?'Poison':'Status'} duration ${Number((duration?duration*a.duration:a.statusSeconds).toFixed(2))}s → ${Number((duration?duration*b.duration:b.statusSeconds).toFixed(2))}s.`);}
       if(b.duration!==a.duration&&!move.status){const profile=MOVE_COMBAT_PROFILES[move.id];if(profile?.duration)changes.push(`Effect duration ${Number((profile.duration*a.duration).toFixed(2))}s → ${Number((profile.duration*b.duration).toFixed(2))}s.`);}
       if(b.area!==a.area)changes.push(`Area +${pct(b.area/a.area-1)}.`);
       if(b.statusChance!==a.statusChance)changes.push(`Status chance ${pct(a.statusChance)} → ${pct(b.statusChance)}.`);
+      if(move.id==='transform'||move.id==='metronome')changes.push(`Called move rank ${rank} → ${next}.`);
       const profile=MOVE_COMBAT_PROFILES[move.id];
       if(profile?.support&&profile.strength)changes.push(`Buff strength ${pct(Math.min(.65,profile.strength+rank*.015))} → ${pct(Math.min(.65,profile.strength+next*.015))}.`);
       if(move.damageClass==='Status'&&profile?.healFlat)changes.push(`Recovery ${Number((profile.healFlat+rank*1.8).toFixed(1))} → ${Number((profile.healFlat+next*1.8).toFixed(1))} HP before recovery cap.`);
@@ -45,8 +46,12 @@ export function describeUpgrade(state:SimState,u:Upgrade):UpgradeDetails {
   if(u.kind==='evolution'){
     const next=POKEMON[u.id],option=((state.pokemon as KantoPokemonDef).stoneEvolutions??[]).find(entry=>entry.to===u.id),hp=Math.max(0,(next.stats.hp-state.pokemon.stats.hp)*3);
     const stone=option?option.item.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' '):'Evolution';
+    const starter=state.moveSlots.find(slot=>slot.starter);
+    const signature=starter?.id===state.pokemon.startingMove&&starter.id!==next.startingMove
+      ?`${MOVES[starter.id].name} → ${MOVES[next.startingMove].name} at Rank ${starter.rank}.`
+      :next.description;
     return{name:next.name.toUpperCase(),action:'EVOLUTION',category:`${next.types.join(' / ')} · ${stone.toUpperCase()}`,description:`${state.pokemon.name} → ${next.name}`,rank:`USE ${stone.toUpperCase()}`,
-      benefit:`Evolves now and cannot be undone.${hp?` Maximum HP +${hp}.`:''} ${next.description}`.trim(),color:TYPE_COLORS[next.types[0]],icon:'evolution',portrait:u.id,type:next.types[0],rarity:'rare'};
+      benefit:`Evolves now and cannot be undone.${hp?` Maximum HP +${hp}.`:''} ${signature}`.trim(),color:TYPE_COLORS[next.types[0]],icon:'evolution',portrait:u.id,type:next.types[0],rarity:'rare'};
   }
   if(u.kind==='item'){
     const item=ITEMS[u.id],rank=state.items.find(i=>i.id===u.id)?.rank??0;

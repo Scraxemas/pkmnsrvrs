@@ -1,6 +1,6 @@
 # Asset coverage
 
-Species sprites and portraits come from the PMD Sprite Collab (see `ASSET_LICENSES.md`); action sheets are the species' own Attack / special / Hurt animations. A dash means the source repository has no such animation for that species, in which case the walk animation is used. Stage floors, walls and props, the seven extra effect sheets and the v0.9.0 move icons are code-authored in this repository (no indoor, cave or city tileset was available).
+Species sprites and portraits come from the PMD Sprite Collab (see `assets/ASSET_MANIFEST.md`); action sheets are the species' own Attack / special / Hurt animations. A dash means the source repository has no such animation for that species, in which case the walk animation is used. Stage floors, walls and props, the seven extra effect sheets and the v0.9.0 move icons are code-authored in this repository (no indoor, cave or city tileset was available).
 
 _Generated from game data by `tools/kantoCatalog.ts`. Do not edit by hand._
 

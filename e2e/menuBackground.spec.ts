@@ -50,7 +50,16 @@ test('actual forest pixels animate locally while the camera, trunks, rocks and p
     b.clock.time=0;b.draw();const before=read();b.clock.time=2.2;b.draw();const after=read();
     const changed=(x:number,y:number,width:number,height:number)=>{let count=0;for(let row=y;row<y+height;row++)for(let col=x;col<x+width;col++){const p=(row*1376+col)*4;if(before[p]!==after[p]||before[p+1]!==after[p+1]||before[p+2]!==after[p+2])count++;}return count;};
     const result={canopy:changed(370,30,300,120),water:changed(990,463,200,28),rays:changed(1020,300,100,100),trunk:changed(1250,300,40,100),path:changed(700,650,90,40),rock:changed(550,510,50,25),rect:b.snapshot().rect,maskPixels:{foliage:b.snapshot().foliage.maskedPixels,water:b.snapshot().water.maskedPixels},reducedDifferences:0};
-    b.setReducedMotion(true);const reduced=read(),source=document.createElement('canvas');source.width=1376;source.height=768;const g=source.getContext('2d')!;g.drawImage(b.image,0,0);const original=g.getImageData(0,0,1376,768).data;for(let p=0;p<original.length;p++)if(original[p]!==reduced[p])result.reducedDifferences++;
+    b.setReducedMotion(true);
+    const reduced=read();
+    // Repeated readbacks can move a canvas to software rendering. Draw the bare
+    // JPEG into the same opaque context so both samples use the same decoder.
+    const g=b.canvas.getContext('2d');
+    g.resetTransform();g.globalAlpha=1;g.globalCompositeOperation='source-over';
+    g.clearRect(0,0,1376,768);
+    g.drawImage(b.image,0,0,1376,768);
+    const original=read();
+    for(let p=0;p<original.length;p++)if(original[p]!==reduced[p])result.reducedDifferences++;
     return result;
   });
   expect(pixels.rect).toMatchObject({x:0,y:0,width:1376,height:768});expect(pixels.canopy).toBeGreaterThan(500);expect(pixels.water).toBeGreaterThan(100);expect(pixels.rays).toBeGreaterThan(100);expect(pixels.trunk).toBe(0);expect(pixels.path).toBe(0);expect(pixels.rock).toBe(0);expect(pixels.reducedDifferences).toBe(0);
@@ -75,7 +84,7 @@ test('repeated frontend navigation releases backgrounds, inputs, and run overlay
 });
 
 test('menu motion recording captures localized wind, ripples and rays with a fixed camera',async({browser,baseURL})=>{
-  test.setTimeout(70_000);
+  test.setTimeout(150_000); // Include capture and encoding time.
   const context=await browser.newContext({viewport:{width:1280,height:720},baseURL,recordVideo:{dir:'test-results/menu-motion',size:{width:1280,height:720}},reducedMotion:'no-preference'}),created=Date.now(),page=await context.newPage(),video=page.video()!;
   try{
     await page.goto('/?seed=1337');await readyMenu(page);const frames=[];writeFileSync('test-results/menu-motion/capture-timing.json',JSON.stringify({readySeconds:(Date.now()-created)/1000}));

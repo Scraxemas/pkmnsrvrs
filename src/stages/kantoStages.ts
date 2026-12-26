@@ -113,7 +113,7 @@ export const KANTO_STAGES:readonly StageDef[]=[
   [[boss('lapras','LORELEI · LAPRAS','caster')],[boss('machamp','BRUNO · MACHAMP','bruiser')],[boss('gengar','AGATHA · GENGAR','trickster','haunter')],[boss('dragonite','LANCE · DRAGONITE','legend')],[boss('champion','CHAMPION · RIVAL','legend')]],
   'Indigo Plateau · Four rooms and a Champion.','The Elite Four takes the field!',{feature:'pillars',paths:true}),
  stage('ceruleanCave','Cerulean Cave','cave','survival',12,'cavern',[['crystal',40],['stalagmite',32],['boulder',22],['rubble',22]],
-  ['golbat magneton parasect ditto','kadabra hypno electrode rhydon arbok raichu','alakazam wigglytuff chansey dodrio venomoth rhydon'],'alakazam rhydon electrode',
+  ['ditto zubat magneton parasect','golbat kadabra hypno electrode rhydon arbok raichu','alakazam wigglytuff chansey dodrio venomoth rhydon'],'alakazam rhydon electrode',
   [[boss('mewtwo','MEWTWO · THE EXPERIMENT','legend')]],
   'Cerulean Cave · Something vast is thinking in the dark.','The water goes still... Mewtwo.',{pools:5,zones:[['slow',4,80]],landmarks:{'deep-pool':'Deepest Pool'}}),
 
@@ -153,7 +153,7 @@ export const KANTO_STAGES:readonly StageDef[]=[
  stage('nuggetBridge','Nugget Bridge','bridge','challenge',3,'bridge',[['fence',16],['bush',10],['lamp',8]],
   ['rattata pidgey spearow ekans charmander','mankey oddish bellsprout nidoranM nidoranF','raticate pidgeotto primeape fearow pidgeot'],'pidgeotto primeape',
   [[boss('pidgeotto','BRIDGE TRAINER · PIDGEOTTO','shooter')],[boss('primeape','BRIDGE TRAINER · PRIMEAPE','bruiser')],[boss('arbok','ROCKET RECRUITER · ARBOK','bruiser')],[boss('charizard','BRIDGE CHAMPION · CHARIZARD','legend')]],
-  'Nugget Bridge · Five trainers and a prize at the far end.','The last trainer steps forward!',{size:[100,44]}),
+  'Nugget Bridge · Four opponents and a prize at the far end.','The last trainer steps forward!',{size:[100,44]}),
  stage('vermilionHarbor','Vermilion Harbor','harbor','challenge',4,'deck',[['crate',26],['barrel',16],['bollard',16],['anchor',8],['lifebuoy',10]],
   ['krabby tentacool shellder squirtle','kingler tentacool wartortle horsea squirtle','tentacruel kingler wartortle seadra'],'kingler wartortle',
   [[boss('wartortle','SQUIRTLE SQUAD · LEFT','shooter'),boss('wartortle','SQUIRTLE SQUAD · RIGHT','shooter')],[boss('blastoise','SQUIRTLE SQUAD · BOSS','artillery','squirtle')]],

@@ -35,7 +35,7 @@ describe('v0.9.0 stage catalogue',()=>{
   const titles=KANTO_STAGES.flatMap(d=>d.bosses.flat().map(b=>b.title));expect(new Set(titles).size).toBe(titles.length);
  });
  it('puts all 151 species somewhere in the campaign as a wild resident, elite or boss',()=>{
-  const seen=new Set<string>([...FOREST_SPECIES,'pikachu',...KANTO_STAGES.flatMap(stageSpecies)]);
+  const seen=new Set<string>([...FOREST_SPECIES,...KANTO_STAGES.flatMap(stageSpecies)]);
   expect(Object.keys(ENEMIES).filter(id=>!seen.has(id))).toEqual([]);
  });
  it('scales difficulty upward along the main route',()=>{

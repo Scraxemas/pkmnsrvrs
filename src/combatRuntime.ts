@@ -4,7 +4,7 @@ import type {SimState} from './simulation';
 export type BuffKind='growth'|'swordsDance'|'helpingHand'|'sunlight'|'protect'|'trailblaze'|'leafRecovery'|'ingrain'|'rain'|'calmMind';
 export interface TimedBuff {kind:BuffKind;remaining:number;strength:number;source:string;}
 export interface MoveTerrain {id:number;moveId:string;kind:'poison'|'grass'|'roots'|'petals'|'hazard'|'storm';x:number;y:number;radius:number;remaining:number;tick:number;strength:number;rank:number;followPlayer:boolean;}
-export interface ChargedMove {moveId:string;rank:number;fireAt:number;tx:number;ty:number;signature:boolean;}
+export interface ChargedMove {moveId:string;rank:number;fireAt:number;tx:number;ty:number;signature:boolean;copiedBy?:string;}
 export interface CombatRuntime {buffs:TimedBuff[];terrains:MoveTerrain[];charges:ChargedMove[];healingTokens:number;healingAt:number;}
 export const freshCombatRuntime=(maxHp:number):CombatRuntime=>({buffs:[],terrains:[],charges:[],healingTokens:maxHp*.2,healingAt:0});
 export function buffStrength(state:SimState,kind:BuffKind){return state.combatRuntime?.buffs.find(buff=>buff.kind===kind&&buff.remaining>0)?.strength??0;}

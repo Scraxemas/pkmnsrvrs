@@ -1,7 +1,7 @@
 import {test,expect,Page,CDPSession} from '@playwright/test';
 
 async function start(page:Page){
-  await page.goto('http://127.0.0.1:5197/?seed=1337');
+  await page.goto('/?seed=1337');
   await page.waitForFunction(()=>(window as any).__POKEMON_SURVIVORS__);
   await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',seed:1337}));
   await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return s.pointerMovement&&s.player?.active&&s.state.time>0;});
@@ -92,8 +92,21 @@ test('keyboard, arrows, analog controller and D-pad share capped movement with t
 
 test('HUD controls and paused upgrade selections never begin movement',async({page})=>{
   await page.setViewportSize({width:1280,height:720});await start(page);
-  for(const [x,y] of [[70,140],[45,670]]){
-    await page.mouse.move(x,y);await page.mouse.down();expect((await sample(page)).id).toBeNull();await page.mouse.up();
+  // The HUD used to be at the bottom. Test the actual screen-space zones while
+  // the world camera is scrolled, including the child zones inside containers.
+  const slots=await page.evaluate(()=>{
+    const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+    const box=s.game.canvas.getBoundingClientRect();
+    return ['move-slot-1','move-slot-5','held-item-slot-2','held-item-slot-4'].map(name=>{
+      const hit=s.children.getByName(name).list.find((child:any)=>child.type==='Zone');
+      const bounds=hit.getBounds();
+      return {name,x:box.left+bounds.centerX*box.width/1280,y:box.top+bounds.centerY*box.height/720};
+    });
+  });
+  for(const {name,x,y} of slots){
+    await page.mouse.move(x,y);await page.mouse.down();
+    expect((await sample(page)).id,name).toBeNull();
+    await page.mouse.up();
   }
   const origin=await point(page);await page.mouse.move(origin.x,origin.y);await page.mouse.down();await page.mouse.move(origin.x+65,origin.y);
   await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.showChoices('TOUCH INPUT PAUSE',[{kind:'vitamin',id:'protein',label:'Protein'}]);});

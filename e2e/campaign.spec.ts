@@ -96,10 +96,15 @@ test('the same view renders another region definition without Kanto-specific nod
 
 test('production assets and atlas work from a GitHub Pages repository subpath',async({page})=>{
   test.setTimeout(60_000);const root=resolve('dist'),prefix='/pkmnsrvrs/',mime:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.ttf':'font/ttf'};
+  expect(existsSync(resolve(root,'index.html')),'Run pnpm build before testing the production subpath').toBe(true);
   const server=createServer((request,response)=>{const pathname=decodeURIComponent(new URL(request.url!,'http://localhost').pathname);if(!pathname.startsWith(prefix)){response.writeHead(404).end();return;}const file=resolve(root,pathname.slice(prefix.length)||'index.html');if(!file.startsWith(root+sep)||!existsSync(file)){response.writeHead(404).end();return;}response.setHeader('Content-Type',mime[extname(file)]??'application/octet-stream');response.end(readFileSync(file));});await new Promise<void>(done=>server.listen(0,'127.0.0.1',done));
   const address=server.address() as {port:number},base=`http://127.0.0.1:${address.port}${prefix}`,failed:string[]=[];page.on('response',r=>{if(r.status()>=400&&r.url().includes('/assets/'))failed.push(r.url());});
   try{await page.goto(base);await readyMenu(page);await singlePlayer(page);await choosePartner(page);await expect(page.locator('.campaign-workbench')).toBeVisible();await expect(node(page,'viridian').getByRole('img')).toHaveJSProperty('complete',true);expect(await node(page,'viridian').getByRole('img').evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     for(const art of stageArt){const response=await page.request.get(base+art.runtimePath);expect(response.ok(),art.runtimePath).toBe(true);expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(art.sha256);}
     const paths=await page.evaluate(()=>({forest:(document.querySelector('.campaign-node[data-stage-id=viridian] img') as HTMLImageElement).currentSrc,tree:document.querySelector('.campaign-scenery image')!.getAttribute('href')}));expect(paths.forest).toContain(prefix+'assets/menu/viridian-forest-card.png');expect(new URL(paths.tree!,base).pathname).toContain(prefix+'assets/environment/');await page.keyboard.press('ArrowRight');await expect(page.locator('.campaign-detail')).toContainText('Brock');await page.getByRole('button',{name:'Center on current stage',exact:true}).click();await page.getByRole('button',{name:'Enter Forest',exact:true}).click();await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__;return s?.scene.getScene('game').player?.active;});expect(failed).toEqual([]);await page.screenshot({path:`${folder}/github-pages-run.png`});
-  }finally{await page.goto('about:blank');server.closeAllConnections();await new Promise<void>(done=>server.close(()=>done()));}
+  }finally{
+    // A failed navigation can also interrupt about:blank, hiding the original
+    // failure and leaking the local server. Playwright owns page teardown.
+    await new Promise<void>(done=>{server.close(()=>done());server.closeAllConnections();});
+  }
 });

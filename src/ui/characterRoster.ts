@@ -21,7 +21,16 @@ const enemyDex:Record<string,number>={caterpie:10,metapod:11,butterfree:12,weedl
 
 /** Catalogue records, not playable character definitions. Art never grants access. */
 export const CHARACTER_RECORDS:RosterRecord[]=[
-  ...Object.values(POKEMON).map(p=>{const startingPartner=!!KANTO_UNLOCKS[p.id],from=Object.values(POKEMON).find(parent=>parent.evolvesTo===p.id);return{dex:p.dex,id:p.id,name:p.name,types:p.types,portrait:assetFor(p.id,'portrait'),combat:p,startingPartner,restriction:p.id==='weedle'?'Defeat Beedrill in Viridian Forest to unlock Weedle.':startingPartner?undefined:from?`Evolution form. Evolve ${from.name} at level ${from.evolutionLevel} during a run. This form is not a starting partner.`:'A playable partner unlock is not available yet.'};}),
+  ...Object.values(POKEMON).map(p=>{
+    const startingPartner=!!KANTO_UNLOCKS[p.id];
+    const from=Object.values(POKEMON).find(parent=>parent.evolvesTo===p.id||parent.stoneEvolutions?.some(entry=>entry.to===p.id));
+    const stone=from?.stoneEvolutions?.find(entry=>entry.to===p.id);
+    const item=stone?.item.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+    const restriction=p.id==='weedle'?'Defeat Beedrill in Viridian Forest to unlock Weedle.':
+      !from?undefined:stone?`Evolve ${from.name} with a ${item} from level ${stone.level} during a run.`:
+      `Evolve ${from.name} at level ${from.evolutionLevel} during a run.`;
+    return {dex:p.dex,id:p.id,name:p.name,types:p.types,portrait:assetFor(p.id,'portrait'),combat:p,startingPartner,restriction};
+  }),
   ...Object.values(ENEMIES).filter(p=>!POKEMON[p.id]).map(p=>({dex:enemyDex[p.id],id:p.id,name:p.name,types:p.types,portrait:assetFor(p.id,'portrait'),startingPartner:false,restriction:'Encountered in the wild. A playable partner unlock is not available yet.'})),
   ...([{dex:25,id:'pikachu',name:'Pikachu',types:['Electric']},{dex:43,id:'oddish',name:'Oddish',types:['Grass','Poison']},{dex:69,id:'bellsprout',name:'Bellsprout',types:['Grass','Poison']}] as const).filter(p=>!ENEMIES[p.id]&&!POKEMON[p.id]).map(p=>({...p,types:[...p.types] as PokemonType[],portrait:assetFor(p.id,'portrait'),startingPartner:false,restriction:'A playable partner unlock is not available yet.'})),
 ].sort((a,b)=>a.dex-b.dex);
@@ -50,6 +59,20 @@ export function evolutionFamily(dex:number,regions:readonly RosterRegion[]=ROSTE
   const queue=[root],family:number[]=[];visited.clear();
   for(let index=0;index<queue.length;index++){const current=queue[index];if(visited.has(current))continue;visited.add(current);if(regionAvailable(current,regions))family.push(current);for(const [child,parent] of EVOLUTION_PARENTS)if(parent===current)queue.push(child);}
   return family;
+}
+/** One root-to-leaf path per branch. A sibling never appears as the parent of another sibling. */
+export function evolutionPaths(dex:number){
+  const family=evolutionFamily(dex);
+  const paths:number[][]=[];
+  function visit(current:number,path:number[]){
+    if(path.includes(current))return;
+    const children=family.filter(member=>parentByDex.get(member)===current);
+    const next=[...path,current];
+    if(!children.length)paths.push(next);
+    else for(const child of children)visit(child,next);
+  }
+  if(family.length)visit(family[0],[]);
+  return paths;
 }
 export function rosterState(record:RosterRecord,save:SaveData):RosterState{
   const discovered=record.id&&(save.pokedex.includes(record.id)||save.unlockedPokemon.includes(record.id)||(STARTERS as readonly string[]).includes(record.id));
