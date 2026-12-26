@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import {POKEMON} from './content';
-import {exportSave,importSave,isFastMode,loadSave,previousBackup,readBackup,SAVE_WARNING_EVENT,saveWarning,updateSettings} from './save';
+import {exportSave,importSave,isFastMode,loadSave,previousBackup,readBackup,retrySave,saveProblem,freshSave,SAVE_WARNING_EVENT,saveWarning,updateSettings} from './save';
 import {campaignNode} from './campaign/data';
 import {TM_RESEARCH_REWARDS,tmLabel} from './data/moveUnlocks';
 import {playGameCue} from './gameAudio';
@@ -199,18 +199,40 @@ export class SettingsScene extends FrontendScene {
         report('Backup ready. Check your browser downloads.');
       }catch(reason){error(reason);}
     });
-    actions.append(download,actionButton('Import save',()=>picker.click()),picker);
+    const retry=actionButton('Retry saving this session',()=>{
+      if(retrySave())report('Session saved. Your progress is stored in this browser.');
+      else report(saveWarning());
+    });
+    const reload=actionButton('Reload saved profile',()=>{
+      if(window.confirm('Reload the saved profile? Unsaved changes in this tab will be lost. Export this session first to keep it.'))window.location.reload();
+    });
+    const startFresh=actionButton('Start fresh',()=>{
+      try{restore(JSON.stringify(freshSave()));}catch(reason){error(reason);}
+    });
+    const upload=actionButton('Import save',()=>picker.click());
+    actions.append(download,retry,reload,upload,picker);
     const previous=actionButton('Restore previous',()=>{
       const text=previousBackup();
       if(!text){report('No valid previous save is available.');return;}
       try{restore(text);}catch(reason){error(reason);}
     });
-    previous.disabled=!previousBackup();
+    function refreshBackup(){
+      const problem=saveProblem(),conflict=problem==='conflict';
+      retry.hidden=problem!=='unavailable';
+      reload.hidden=!conflict;
+      startFresh.hidden=problem!=='recovery';
+      upload.disabled=conflict;
+      previous.disabled=conflict||!previousBackup();
+    }
+    refreshBackup();
     window.addEventListener('storage',refreshBackup);
-    function refreshBackup(){previous.disabled=!previousBackup();}
+    window.addEventListener(SAVE_WARNING_EVENT,refreshBackup);
     list.addEventListener('click',refreshBackup);list.addEventListener('change',refreshBackup);
-    this.events.once('shutdown',()=>window.removeEventListener('storage',refreshBackup));
-    actions.append(previous);saves.append(copy,actions);list.append(saves);
+    this.events.once('shutdown',()=>{
+      window.removeEventListener('storage',refreshBackup);
+      window.removeEventListener(SAVE_WARNING_EVENT,refreshBackup);
+    });
+    actions.append(previous,startFresh);saves.append(copy,actions);list.append(saves);
     if(this.scene.settings.data&&'restored' in this.scene.settings.data)status.textContent='Save restored.';
     this.content.append(list,status);this.controls(()=>this.scene.start('menu'));
   }

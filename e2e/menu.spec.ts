@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
 import {readyMenu as ready,singlePlayer,choosePartner} from './helpers/menu';
+import {installController,press as pressButton} from './helpers/controller';
 
 test('supplied artwork and responsive main menu render at standard and ultrawide resolutions',async({page,request})=>{
   for(const [width,height] of [[1280,720],[1920,1080],[2560,1440],[3440,1440]]){
@@ -86,9 +87,9 @@ test('settings persist, preserve progression, and control real gameplay presenta
 });
 
 test('controller D-pad, confirm, and back navigate without held-button scene bouncing',async({page})=>{
-  await page.addInitScript(()=>{const pad={axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false}))};(window as any).__MENU_TEST_PAD__=pad;Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]});});
+  await installController(page);
   await page.goto('/?seed=1337');await ready(page);
-  const press=async(index:number)=>{await page.evaluate(i=>{(window as any).__MENU_TEST_PAD__.buttons[i].pressed=true;},index);await page.waitForTimeout(120);await page.evaluate(i=>{(window as any).__MENU_TEST_PAD__.buttons[i].pressed=false;},index);await page.waitForTimeout(80);};
+  const press=(index:number)=>pressButton(page,index);
   await expect(page.getByRole('button',{name:'Play',exact:true})).toBeFocused();await press(13);await expect(page.getByRole('button',{name:'Pokédex',exact:true})).toBeFocused();await press(0);await expect(page.getByRole('heading',{name:'Pokédex',exact:true})).toBeVisible();await press(1);await ready(page);
   await press(0);await expect(page.getByRole('button',{name:'Single Player',exact:true})).toBeFocused();await press(0);await expect(page.getByRole('heading',{name:'Select Pokémon'})).toBeVisible();await press(15);await expect(page.getByRole('option',{name:/^Charmander ·/})).toBeFocused();await press(0);await expect(page.getByRole('button',{name:'Select Charmander',exact:true})).toBeFocused();await press(0);await expect(page.getByRole('heading',{name:'Choose your destination'})).toBeVisible();await press(1);await expect(page.getByRole('heading',{name:'Select Pokémon'})).toBeVisible();
 });

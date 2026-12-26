@@ -66,13 +66,33 @@ test('finding a sealed entrance in play reveals the hidden destination on the ma
 
 test('zones and stage hazards are drawn, and a pulse zone visibly warns before it hurts',async({page})=>{
  await boot(page);await scene(page,'game',{pokemon:'squirtle',stage:'vermilionGym',seed:90});await running(page);
- const zone=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.cancelChoices();s.nextSpawn=Infinity;s.miniIndex=99;s.state.enemies=[];const z=s.state.world.zones.find((z:any)=>z.kind==='pulse');s.state.player.x=z.x-z.radius-70;s.state.player.y=z.y;return{kind:z.kind,period:z.period,active:z.active,count:s.state.world.zones.length,drawn:!!s.zoneGraphics};});
- expect(zone.drawn).toBe(true);expect(zone.count).toBeGreaterThan(0);expect(zone.kind).toBe('pulse');
- // Standing outside costs nothing; standing inside costs health only while the plate is live.
- const hp=()=>page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.hp);
- const outside=await hp();await page.waitForTimeout(900);expect(await hp()).toBe(outside);
- await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');const z=s.state.world.zones.find((z:any)=>z.kind==='pulse');s.state.player.x=z.x;s.state.player.y=z.y;});
- await page.waitForTimeout(zone.period*1000+400);expect(await hp()).toBeLessThan(outside);await page.screenshot({path:`${folder}/zones-vermilion-gym.png`});
+ const zone=await page.evaluate(()=>{
+  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+  s.cancelChoices();s.nextSpawn=Infinity;s.miniIndex=99;s.state.enemies=[];
+  const z=s.state.world.zones.find((z:any)=>z.kind==='pulse');
+  s.state.player.x=z.x-z.radius-70;s.state.player.y=z.y;
+  s.state.time=z.period-z.active; // Start outside at the beginning of a live pulse.
+  return {hp:s.state.hp,period:z.period,active:z.active,kind:z.kind,count:s.state.world.zones.length};
+ });
+ expect(zone.count).toBeGreaterThan(0);expect(zone.kind).toBe('pulse');
+ // The game caps simulation time per frame, so a wall-clock delay can end before a pulse.
+ const sampleAt=async(time:number)=>{
+  const sample=await page.waitForFunction(target=>{
+   const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+   if(s.state.time>=target)return {hp:s.state.hp,drawn:s.zoneGraphics?.visible&&s.zoneGraphics.commandBuffer.length>0};
+  },time);
+  return (await sample.jsonValue())!; // waitForFunction resolves only once a sample exists.
+ };
+ expect((await sampleAt(zone.period)).hp).toBe(zone.hp);
+ await page.evaluate(()=>{
+  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+  const z=s.state.world.zones.find((z:any)=>z.kind==='pulse');
+  s.state.player.x=z.x;s.state.player.y=z.y;
+ });
+ const liveAt=2*zone.period-zone.active;
+ expect(await sampleAt(liveAt-.5)).toEqual({hp:zone.hp,drawn:true});
+ expect((await sampleAt(liveAt+zone.active/2)).hp).toBeLessThan(zone.hp);
+ await page.screenshot({path:`${folder}/zones-vermilion-gym.png`});
 });
 
 test('character selection lists all 79 families with their real unlock requirements',async({page})=>{

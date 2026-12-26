@@ -89,7 +89,7 @@ export class UpgradeScene extends Phaser.Scene {
     this.events.once('shutdown',()=>{compact.remove();this.compact=undefined;});
     watchPad(this,i=>{
       if(this.locked)return;
-      if(i===0||i===9){this.choose(this.focus);return;}
+      if(i===0){this.choose(this.focus);return;}
       if(i>=12)this.moveFocus(i===12||i===14?-1:1);
     });
     this.drawCards(true);

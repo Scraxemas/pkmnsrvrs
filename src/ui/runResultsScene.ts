@@ -39,7 +39,7 @@ export class RunResultsScene extends Phaser.Scene {
    if(event.key==='Enter'||event.key==='Escape')this.returnToMenu();
    else if(event.key==='ArrowRight'||event.key==='ArrowLeft')show(event.key==='ArrowRight'?1:-1);
   });
-  watchPad(this,i=>{if(i===0||i===1||i===9)this.returnToMenu();else if(i===14||i===15)show(i===14?-1:1);});
+  watchPad(this,i=>{if(i===0||i===1)this.returnToMenu();else if(i===14||i===15)show(i===14?-1:1);});
   const compact=document.createElement('div'),panel=document.createElement('section');
   compact.className='compact-choices';
   const h=document.createElement('h2'),summary=document.createElement('p'),done=document.createElement('button');

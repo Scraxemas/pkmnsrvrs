@@ -54,6 +54,7 @@
 .save-settings,.save-actions { display:flex;flex-wrap:wrap; }
 .save-settings .setting-copy { min-width:min(100%,240px); }
 .save-actions { gap:8px; }
+.save-actions button[hidden] { display:none; }
 .save-actions .ui-button { padding:8px 14px; }
 .save-warning { position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;
   background:#482719;color:#ffecbe;border:1px solid #e6b765;padding:7px 12px;

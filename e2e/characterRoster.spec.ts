@@ -63,7 +63,7 @@ test('sorting, real filters and persistent favorites retain selection and saved 
   await page.getByLabel('Filter',{exact:true}).selectOption('unlocked');await expect(page.locator('.roster-tile')).toHaveCount(4);await expect(page.locator('.selected-pokemon-name')).toHaveText('Squirtle');
   await page.getByRole('button',{name:'Favorite Squirtle',exact:true}).click();await expect(page.getByRole('button',{name:'Favorite Squirtle',exact:true})).toHaveAttribute('aria-pressed','true');await page.getByLabel('Filter',{exact:true}).selectOption('favorites');await expect(page.locator('.roster-tile')).toHaveCount(1);await expect(tile(page,7)).toHaveAttribute('aria-selected','true');
   await page.reload();await readyMenu(page);await singlePlayer(page);await readyRoster(page);await page.getByLabel('Filter',{exact:true}).selectOption('favorites');await expect(tile(page,7)).toBeVisible();
-  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('pokemon-survivors-save')!));expect(after).toEqual({...save,favoritePokemon:[7]});
+  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('pokemon-survivors-save')!));expect(after).toEqual({...save,favoritePokemon:[7],_revision:expect.any(String)});
   await page.getByRole('button',{name:'Favorite Squirtle',exact:true}).click();await expect(page.locator('.roster-empty')).toContainText('No favorites');await expect(page.locator('.partner-confirm')).toBeDisabled();await page.getByRole('button',{name:'Back',exact:true}).focus();await page.keyboard.press('ArrowUp');await expect(page.getByLabel('Filter',{exact:true})).toBeFocused();await page.getByLabel('Filter',{exact:true}).selectOption('discovered');await expect(page.locator('.roster-tile')).toHaveCount(4);
 });
 

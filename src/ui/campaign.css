@@ -18,3 +18,34 @@
 @media(max-width:1050px){.campaign-workbench{grid-template-columns:minmax(0,1fr) 280px;gap:12px}.frontend--stage .frontend-shell{width:calc(100% - 32px)}.campaign-legend{gap:7px}.campaign-east{font-size:7px}.campaign-center{font-size:8px!important}.campaign-center .ui-icon{display:none}}
 @media(max-width:900px){.frontend--stage .frontend-shell{padding-top:15px;padding-bottom:12px;gap:12px}.frontend--stage .page-header h1{font-size:22px}.campaign-workbench{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(185px,1fr) 220px;gap:10px}.campaign-detail{display:grid;grid-template-columns:155px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.campaign-detail__art{grid-row:1/3;flex-basis:auto;border-bottom:0;border-right:2px solid #77805b}.campaign-detail__body{padding:10px}.campaign-detail h2{font-size:15px;margin:4px 0 6px}.campaign-facts{gap:4px;margin-bottom:6px}.campaign-detail__action{padding:7px 10px}.campaign-detail__action>small{display:none}.campaign-detail__description{font-size:12px}.campaign-completion{margin-top:6px!important}.campaign-availability{margin-top:7px;padding:7px}.campaign-map-title h2{font-size:10px}.campaign-journey-count{display:none}.campaign-map-footer{padding:6px 8px}.campaign-legend{font-size:9px}.frontend--stage .frontend-footer{gap:8px}.frontend--stage .input-hints{font-size:8px}}
 .campaign-node__gym-lock{position:absolute;bottom:-5px;right:-5px;width:12px;height:12px;background:#182e24;display:grid;place-items:center;color:#c3bf98;border:1px solid #71816a}.campaign-node__gym-lock .ui-icon{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* A short landscape viewport cannot fit the map and preview in stacked rows.
+   Keep the launch action outside the scrolling description. */
+@media (max-height: 650px) {
+  .frontend--stage { overflow-y: auto; }
+  .frontend--stage .frontend-shell { padding: 8px 0; gap: 8px; min-height: 320px; }
+  .frontend--stage .page-header :is(.eyebrow, .page-subtitle),
+  .frontend--stage .input-hints, .campaign-map-kicker, .campaign-journey-count { display: none; }
+  .frontend--stage .page-header h1 { margin: 0; font-size: 18px; }
+  .campaign-toolbar { padding: 6px 9px; }
+  .campaign-map-title { min-width: 0; }
+  .campaign-detail__action { padding: 8px; }
+  .campaign-detail__action > small { display: none; }
+  .campaign-detail .stage-enter, .frontend--stage .frontend-footer .ui-button { min-height: 44px; }
+}
+@media (max-height: 650px) and (min-width: 500px) {
+  .campaign-workbench { grid-template-columns: minmax(0, 1fr) clamp(215px, 35vw, 280px); grid-template-rows: minmax(0, 1fr); }
+  .campaign-detail { display: flex; }
+  .campaign-detail__art { display: none; }
+}
+@media (max-height: 650px) and (max-width: 499px) {
+  .frontend--stage .frontend-shell { min-height: 530px; }
+  .campaign-workbench { grid-template-rows: minmax(0, 1fr) 175px; }
+}
+@media (max-height: 430px) {
+  .campaign-map-footer { display: none; }
+}
+@media (max-width: 499px) {
+  .campaign-detail { grid-template-columns: minmax(0, 1fr); }
+  .campaign-detail__art { display: none; }
+}
