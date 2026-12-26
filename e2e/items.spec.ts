@@ -110,6 +110,7 @@ test('local normal and outlined assets, type badges and content-pipeline referen
 });
 
 test('records baseline, Rank 1 and Rank 5 attraction and real walking',async({browser})=>{
+  test.setTimeout(150_000); // Include video encoding and flush on slower runners.
   const context=await browser.newContext({viewport:{width:1280,height:720},recordVideo:{dir:`${folder}/video`,size:{width:1280,height:720}}}),page=await context.newPage();
   await boot(page);await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.level=50;s.state.nextXp=762;s.state.xp=0;(s as any).qaLabel=s.add.text(640,95,'',{fontFamily:'Trebuchet MS',fontSize:'18px',color:'#ffe7a4',backgroundColor:'#102019ee',padding:{x:12,y:8}}).setOrigin(.5).setScrollFactor(0).setDepth(20030);});
   for(const rank of [0,1,5]){

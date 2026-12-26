@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import {PRIMARY_FONT_FAMILY} from './ui/fonts';
 import type {SimState,Upgrade} from './simulation';
+import {EXPLODE_FUSE,EXPLODE_RADIUS,LOB_WARNING} from './simulation';
 import {candyTier,safeItemTexture} from './itemAssets';
 import {CONSUMABLES} from './consumables';
 import {interpolatePosition,Position} from './interpolation';
@@ -56,12 +57,23 @@ export class PickupRenderer {
     for(const [id,view] of this.views)if(!alive.has(id)){view.destroy();this.views.delete(id);}
     // These are the exact authoritative hazard footprints, including a visible warning.
     for(const hazard of state.hazards){
+      if(hazard.kind==='blast'){
+        // Lobbed shot: a filling warning ring, then a brief solid flash while it actually hurts.
+        const live=state.time>=hazard.armedAt,progress=Math.min(1,Math.max(0,1-(hazard.armedAt-state.time)/LOB_WARNING));
+        g.lineStyle(2,0xff8a5c,live?.95:.7).strokeCircle(hazard.x,hazard.y,hazard.radius);
+        g.fillStyle(live?0xffd9a0:0xff8a5c,live?.5:.16).fillCircle(hazard.x,hazard.y,live?hazard.radius:hazard.radius*progress);continue;
+      }
       const armed=state.time>=hazard.armedAt,color=hazard.kind==='spikes'?0xffbb6b:0xdba1ed;
       g.lineStyle(1,color,armed?.75:.5).strokeCircle(hazard.x,hazard.y,hazard.radius);
       for(let i=0;i<7;i++){const angle=i*2.4,x=hazard.x+Math.cos(angle)*hazard.radius*.65,y=hazard.y+Math.sin(angle)*hazard.radius*.65;
         if(hazard.kind==='spikes')g.fillStyle(color,armed?.85:.3).fillTriangle(x-4,y+3,x,y-7,x+4,y+3);
         else g.fillStyle(color,armed?.45:.2).fillRect(x-3,y-3,6,6);
       }
+    }
+    // An exploder's fuse marks the exact radius it will hit.
+    for(const enemy of state.enemies)if(enemy.behavior==='explode'&&enemy.attackWindup>0){
+      const progress=1-enemy.attackWindup/EXPLODE_FUSE;
+      g.lineStyle(2,0xff6a5c,.85).strokeCircle(enemy.x,enemy.y,EXPLODE_RADIUS);g.fillStyle(0xff6a5c,.12+progress*.2).fillCircle(enemy.x,enemy.y,EXPLODE_RADIUS*progress);
     }
     if(!reduced)for(const spark of this.sparks){
       const age=state.time-spark.born;if(age<0||age>.55)continue;const progress=age/.55,colors:Record<Spark['kind'],number>={collect:0xd4f8ff,heal:0x8ff5a1,reflect:0xffb28a,protect:0xffe7a0,stagger:0xffdc75,recoil:0xef7e9a,magnet:0xb4ebff},color=colors[spark.kind];

@@ -1,4 +1,5 @@
 import {SPRITE_FRAMES} from './content';
+import {KANTO_RENDER_ROWS} from './data/kantoGrounding';
 
 export interface PokemonRenderProfile {
   groundAnchorY:number;
@@ -23,8 +24,14 @@ export const POKEMON_RENDER_PROFILES:Record<string,PokemonRenderProfile>={
   pikachu:profile([.625,.675,.650,.650,.650,.650,.650,.675],2.1,30,10),oddish:profile([.650,.675,.650,.625,.625,.625,.650,.675],2.0,27,10),bellsprout:profile([.625,.656,.688,.688,.656,.688,.688,.656],2.0,26,10),
 };
 
+const measuredProfiles=new Map<string,PokemonRenderProfile>();
+/** Hand-tuned profile when one exists, otherwise the profile measured from the walk sheet (tools/measure_grounding.py). */
 export function renderProfile(species:string):PokemonRenderProfile {
+  const tuned=POKEMON_RENDER_PROFILES[species];if(tuned)return tuned;
+  const cached=measuredProfiles.get(species);if(cached)return cached;
+  const row=KANTO_RENDER_ROWS[species];
+  if(row){const made=profile(row[0] as unknown as Anchors,row[1],row[2],row[3],row[4]);measuredProfiles.set(species,made);return made;}
   const frames=SPRITE_FRAMES[species];
-  const fallback=frames?.height?Math.min(.95,(frames.height-4)/frames.height):.8;
-  return POKEMON_RENDER_PROFILES[species]??profile([fallback,fallback,fallback,fallback,fallback,fallback,fallback,fallback],2.1,32);
+  const fallback=frames?.height?Math.min(.9,(frames.height-4)/frames.height):.8;
+  return profile([fallback,fallback,fallback,fallback,fallback,fallback,fallback,fallback],2.1,32);
 }

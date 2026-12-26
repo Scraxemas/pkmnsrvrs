@@ -1,10 +1,11 @@
 import {createTerrainGrid,setTerrain,TERRAIN,TerrainGrid,terrainAtWorld} from './terrain';
 import {buildForest,generateForestChunk,regionalMotif,type ForestChunkData} from './forestWorld';
 import {emptyForestFeatures,ForestFeatures} from './forestPlan';
+import type {StageZone} from './stages/layout';
 import {FOREST_TILE_SIZE,FOREST_CHUNK_CELLS,FOREST_CHUNK_SIZE,chunkKey} from './worldConstants';
 export {FOREST_TILE_SIZE,FOREST_CHUNK_CELLS,FOREST_CHUNK_SIZE,chunkKey} from './worldConstants';
 
-export type Biome='forest'|'cave'|'ship';
+export type Biome='forest'|'cave'|'ship'|'stage';
 export type ForestMotif='woodland'|'flower-meadow'|'mossy'|'bug-habitat'|'old-woodland'|'open-meadow';
 export interface Rect { x:number;y:number;width:number;height:number; }
 export interface Decoration { id:string;x:number;y:number;depth:number;solid:boolean;radius:number;collisionRadius:number;persistentId?:string; }
@@ -20,6 +21,8 @@ export interface StageMap {
   terrain:TerrainGrid;decorations:Decoration[];landmarks:Landmark[];baseLandmarks?:Landmark[];spawnZones:Rect[];
   chunkSize:number;chunks:Record<string,WorldChunk>;decorationBuckets:Record<string,Decoration[]>;features:ForestFeatures;
   stream?:ForestStream;collisionBuckets?:Record<string,Decoration[]>;
+  /** v0.9.0 bounded stages (src/stages): the destination, its theme and its environmental zones. */
+  stageId?:string;theme?:string;zones?:StageZone[];
 }
 
 class MapRng {constructor(public value:number){}next(){this.value=(this.value*1664525+1013904223)>>>0;return this.value/4294967296;}int(n:number){return Math.floor(this.next()*n);}}

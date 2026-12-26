@@ -1,4 +1,4 @@
-# Implementation status (v0.8.0)
+# Implementation status (v0.9.0)
 
 This page describes the current repository, checked against the code and the test suite. The
 per-version reports in this folder hold the detail and the history; this page says what is true now.
@@ -6,9 +6,33 @@ Anything not listed under "Implemented" should be treated as not done.
 
 ## Implemented
 
+### The Kanto expansion (v0.9.0)
+
+The full account, including what is and is not verified, is in
+[V090_KANTO_EXPANSION.md](V090_KANTO_EXPANSION.md); the generated catalogues are in [v090/](v090/).
+Where a bullet further down this page describes the pre-v0.9.0 state, this section supersedes it.
+
+- **Species.** All 151 Kanto species are combat definitions with stats, a wild role, native walk,
+  attack, special and hurt frames and a portrait. Every one appears in at least one stage.
+- **Playable families.** 79 families (every Kanto evolution line) can be chosen as a starting partner
+  once unlocked. Bulbasaur, Charmander and Squirtle are available from the start; the other 76 have a
+  requirement the save can meet (a stage clear or a wild defeat count). The legendary birds, Mewtwo and
+  Mew are tied to the late optional stages.
+- **Moves.** 290 moves, each with gameplay, an effect, an icon and a description. Family pools, upgrade
+  chains and fusions are data in `src/data/kantoFamilies.ts`.
+- **Evolution.** Level, stone, branching (Eevee, Oddish/Gloom, Poliwhirl, Slowpoke) and trade-equivalent
+  evolutions. Evolving now keeps the max HP a run has earned.
+- **Stages.** 32 destinations are playable: Viridian Forest plus 31 bounded stages (19 further main
+  stops, 7 optional areas, 3 starter trails, 2 hidden areas), each with its own layout, theme, props,
+  residents, hazard zones, elites and boss team.
+- **Campaign.** The main route opens stop by stop. Clears award partners, Technical Machines and the
+  eight badges. The two hidden areas appear on the map only after their entrance is found in play.
+- **Saves.** Version 2 saves load unchanged; new progress is additive.
+
+
 ### Playable Pokémon
 
-- **Starters.** A fresh save can play Bulbasaur, Charmander and Squirtle.
+- **Starters.** A fresh save can play Bulbasaur, Charmander and Squirtle. (v0.9.0 adds 76 more families; see above.)
 - **Evolution.** Each starter evolves at level 16 and again at level 36, giving 9 forms:
   - Bulbasaur → Ivysaur → Venusaur
   - Charmander → Charmeleon → Charizard
@@ -24,7 +48,7 @@ Anything not listed under "Implemented" should be treated as not done.
 
 ### Moves and progression
 
-- **Registry.** There are 52 moves. The Bulbasaur family has the approved 43-move catalogue. Charmander
+- **Registry.** Before v0.9.0 there were 52 moves (290 now). The Bulbasaur family has the approved 43-move catalogue. Charmander
   and Squirtle keep their earlier, smaller catalogues.
 - **Signature moves** transform on evolution and keep their slot, rank and cooldown progress:
   - Vine Whip → Power Whip
@@ -86,7 +110,7 @@ See [V073_PLAYER_PROJECTILES.md](V073_PLAYER_PROJECTILES.md).
 
 ### Stages and world
 
-- **Viridian Forest is the only playable stage.** It streams 64 × 64-tile chunks, built from the run's
+- **Viridian Forest** (the only playable stage before v0.9.0) streams 64 × 64-tile chunks, built from the run's
   seed. Each run gets a fresh seed; `?seed=` replays one.
   - The forest is endless and open (v0.7.0): sparse seeded trees, rocks and logs on grass, with no
     water, cliffs or maze walls, and regional motifs. Old maze saves migrate without restoring walls.
@@ -105,8 +129,8 @@ See [V073_PLAYER_PROJECTILES.md](V073_PLAYER_PROJECTILES.md).
   in openings. Landmarks have ground dressing, pickups have contact shadows, enemy shots are pixel
   sprites, and hit, defeat, pickup, level-up and evolution feedback is pooled and capped. Entity
   shadows remain off. See [V080_GRAPHICS_OVERHAUL.md](V080_GRAPHICS_OVERHAUL.md).
-- **Campaign map.** A Kanto map shows 27 locations, each with artwork. Every location except Viridian
-  Forest is a labelled preview.
+- **Campaign map.** A Kanto map shows 30 locations (32 once both hidden areas are found). Since v0.9.0
+  every one can be entered when its requirement is met.
 
 ### Menus, input and accessibility
 
@@ -215,21 +239,18 @@ test was skipped, no assertion weakened and no timeout raised.
 - The production bundle is a single chunk over 500 kB.
 - Thirteen older browser specs (written for the v0.3–v0.5 world and settings) fail on `main` as well as
   here; see [Validation](#validation). `main`'s CI runs only the newer browser subsets.
-- Evolution resets max HP to the new form's base value (`evolveTo` in `src/simulation.ts`), discarding
-  the max HP gained from earlier level-ups. Current HP shifts by the max-HP difference, which is positive
-  for every evolution in the current roster under normal progression.
 - Older melee, beam and charge pushes keep fixed distances and do not use the shared knockback
   resistance and immunity rules.
 
 ## Not implemented
 
-- Any playable stage other than Viridian Forest (Mt. Moon, S.S. Anne and the later Kanto stops are
-  previews only).
-- The full Charmander and Squirtle movesets (the equivalent of the Bulbasaur family's 43 moves).
-- Caterpie or any other new playable family.
+- Trainer, Gym Leader and Team Rocket character sprites: leaders appear as their Pokémon teams.
+- New held items or item rewards from stages (rewards are partners, Technical Machines and badges).
+- Game Corner minigames and fossil revival: both stops are combat challenges.
+- Human balance testing of the 31 new stages (a scripted bot has played them; see the v0.9.0 report).
 - Music. (Gameplay sound effects are synthesized Web Audio cues since v0.6.0.)
 - Multiplayer.
 - Resuming a run mid-way.
 - The full achievement reward UI.
 - Pokédex search and filtering.
-- National catalogue or official move-data import.
+- Species beyond the first 151.

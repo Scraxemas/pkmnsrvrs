@@ -1,8 +1,8 @@
 name: Quality checks
 on:
   pull_request:
-  push:
-    branches: [main]
+  # Main and manual runs call this workflow from pages.yml exactly once.
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -72,6 +72,11 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run build
       - run: pnpm exec playwright test --config playwright.production.config.ts --project=chromium
+      # Publish only the dist directory just served by the production tests.
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        with:
+          path: dist
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -95,4 +100,23 @@ jobs:
         with:
           name: endless-forest-seed-gallery
           path: test-results/endless-forest/
+          if-no-files-found: ignore
+
+  kanto-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright test e2e/v090Campaign.spec.ts e2e/v090Maps.spec.ts e2e/v091*.spec.ts --project=chromium --workers=2
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: kanto-regression-traces
+          path: test-results/
           if-no-files-found: ignore

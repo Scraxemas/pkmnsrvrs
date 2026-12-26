@@ -1,3 +1,4 @@
+import {KANTO_PROJECTILE_PROFILES} from './data/kantoMoves';
 import {MOVES,type MoveDef} from './content';
 import type {AttackEvent,Entity,MoveSlot,SimState} from './simulation';
 import {blocksProjectile,type ProjectileTerrain} from './worldgen';
@@ -23,6 +24,7 @@ export interface ProjectileProfile {
  detonates?:boolean;volleySpacing?:number;terrain?:ProjectileTerrain;knockback?:number;interceptable?:boolean;
 }
 export const PLAYER_PROJECTILE_PROFILES:Readonly<Record<string,ProjectileProfile>>={
+ ...KANTO_PROJECTILE_PROFILES,
  ember:{speed:600,radius:6},dragonRage:{speed:560,radius:9,knockback:12},bubble:{speed:260,radius:8,volleySpacing:.05},
  razorLeaf:{speed:600,radius:5},magicalLeaf:{speed:440,radius:6,guidance:'homing',turnRate:7},
  bulletSeed:{speed:700,radius:4,volleySpacing:.035},

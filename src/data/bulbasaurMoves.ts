@@ -16,7 +16,7 @@ const support:RankEffect[]=[{duration:1},{duration:1.15},{cooldown:.9},{range:1.
 const define=(id:string,name:string,type:MoveDef['type'],damageClass:MoveDef['damageClass'],kind:MoveDef['kind'],power:number,cooldown:number,range:number,description:string,ranks=damageClass==='Status'?support:direct,status?:MoveDef['status']):MoveDef=>({id,name,type,damageClass,kind,power,cooldown,range,description,ranks:ranks.map(rank=>({...rank})),...(status?{status}:{})});
 /** Existing v0.4.3 definitions retain their values; only missing moves live here. */
 export const BULBASAUR_ADDITIONAL_MOVES:Record<string,MoveDef>={
-  powerWhip:define('powerWhip','Power Whip','Grass','Physical','sweep',38,1.25,195,'A heavy sweeping vine snaps across a broad line of foes.',area),
+  powerWhip:define('powerWhip','Power Whip','Grass','Physical','sweep',38,1.25,195,'Sweep a broad line of foes. Restore 1 HP per successful sweep.',area),
   magicalLeaf:define('magicalLeaf','Magical Leaf','Grass','Special','projectile',26,.95,300,'Glowing leaves home into nearby targets.'),
   leafStorm:define('leafStorm','Leaf Storm','Grass','Special','spin',48,4.5,260,'A powerful leaf cyclone followed by a brief offensive recovery.',area),
   bulletSeed:define('bulletSeed','Bullet Seed','Grass','Physical','spread',9,.7,290,'A rapid burst of small physical seeds.',[{count:3},{count:4},{damage:1.15},{cooldown:.85},{count:6,range:1.15}]),
