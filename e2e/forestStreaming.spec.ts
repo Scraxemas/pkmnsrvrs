@@ -16,7 +16,17 @@ test('continuous travel beyond both old edges keeps terrain, camera, layers and 
   samples.push(await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{active:Object.keys(s.state.world.chunks).length,cache:s.state.world.stream.cache.size,pages:s.chunkViews.size,terrain:s.groundLayer.length,world:s.worldLayer.length,cameraBounds:s.cameras.main.useBounds,playerLayer:s.player.displayList===s.worldLayer,groundDepth:s.groundLayer.depth,worldDepth:s.worldLayer.depth,effectsDepth:s.effectsLayer.depth,hudDepth:s.hud.depth,playerX:s.state.player.x,playerY:s.state.player.y,hud:s.objectiveHud.text};}));
   await page.screenshot({path:`test-results/screenshots/forest-stream-${x}-${y}.png`});
  }
- for(const sample of samples){expect(sample.active).toBe(9);expect(sample.cache).toBeLessThanOrEqual(18);expect(sample.pages).toBeGreaterThan(0);expect(sample.pages).toBeLessThanOrEqual(25);expect(sample.terrain).toBeLessThan(16000);expect(sample.cameraBounds).toBe(false);expect(sample.playerLayer).toBe(true);expect(sample.worldDepth).toBeGreaterThan(sample.groundDepth);expect(sample.effectsDepth).toBeGreaterThan(sample.worldDepth);expect(sample.hudDepth).toBeGreaterThan(sample.effectsDepth);expect(sample.hud).toContain('Beedrill Nest');}
+ for(const sample of samples){expect(sample.active).toBe(9);expect(sample.cache).toBeLessThanOrEqual(18);expect(sample.pages).toBeGreaterThan(0);expect(sample.pages).toBeLessThanOrEqual(25);expect(sample.terrain).toBeLessThan(16000);expect(sample.cameraBounds).toBe(false);expect(sample.playerLayer).toBe(true);expect(sample.worldDepth).toBeGreaterThan(sample.groundDepth);expect(sample.effectsDepth).toBeGreaterThan(sample.worldDepth);expect(sample.hudDepth).toBeGreaterThan(sample.effectsDepth);expect(sample.hud).toBe('');}
+ // The endless forest now hints at nearby sites and leaves the HUD clear in the wilderness.
+ await page.evaluate(()=>{
+  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+  const {x,y}=s.state.world.landmarks.find((l:any)=>l.id==='beedrill-nest');
+  Object.assign(s.state.player,{x,y});s.previousPlayer={x,y};
+ });
+ await expect.poll(()=>page.evaluate(()=>{
+  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+  return {hint:s.objectiveHud.text,visible:s.objectiveHud.visible,notice:s.children.getByName('forest-event-notice')?.text};
+ })).toEqual({hint:'DISCOVERY NEARBY',visible:true,notice:'DISCOVERED · BEEDRILL NEST'});
  expect(errors).toEqual([]);
 });
 
@@ -36,6 +46,11 @@ test('Pikachu discovery persists, and the timed Beedrill finale awards Weedle an
  test.setTimeout(60_000);await start(page);
  await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),l=s.state.world.landmarks.find((l:any)=>l.id==='pikachu-hollow');s.state.enemies=[];s.state.moveSlots=[];s.nextSpawn=Infinity;s.miniIndex=99;Object.assign(s.state.player,{x:l.x+110,y:l.y});s.previousPlayer={x:l.x+110,y:l.y};});
  await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return s.state.enemies.some((e:any)=>e.species==='pikachu');});
+ await expect.poll(()=>page.evaluate(()=>{
+  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+  const pikachu=s.state.enemies.find((e:any)=>e.species==='pikachu');
+  return s.enemyViews.get(pikachu?.id)?.texture.key;
+ })).toBe('pikachu-sprite');
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('pokemon-survivors-save')!).discoveredLocations)).toContain('viridian:pikachu-hollow');
  await page.screenshot({path:'test-results/screenshots/forest-pikachu-hollow.png'});
  await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.hp=s.state.maxHp=100000;s.state.powerBonus=1000;s.state.moveSlots=[{id:'vineWhip',rank:5,starter:true}];s.state.time=s.duration;s.state.bossSpawned=false;s.nextSpawn=Infinity;s.schedule();});

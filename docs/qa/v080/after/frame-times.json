@@ -1,0 +1,27 @@
+{
+  "note": "Headless Chromium on the validating machine; compare before/after, not absolute.",
+  "dense": {
+    "frames": 297,
+    "frameMeanMs": 20.23,
+    "frameP95Ms": 24.2,
+    "updateMeanMs": 2.18,
+    "updateP95Ms": 3.9,
+    "peakObjects": 742,
+    "ground": 35,
+    "world": 662,
+    "textures": 375,
+    "enemies": 220
+  },
+  "traverse": {
+    "frames": 469,
+    "frameMeanMs": 17.08,
+    "frameP95Ms": 18.8,
+    "updateMeanMs": 0.81,
+    "updateP95Ms": 1.8,
+    "peakObjects": 489,
+    "ground": 85,
+    "world": 359,
+    "textures": 383,
+    "enemies": 0
+  }
+}

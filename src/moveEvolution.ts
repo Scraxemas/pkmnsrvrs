@@ -1,4 +1,5 @@
 import {moveAncestors,moveDescendsFrom} from './moveEligibility';
+import {KANTO_MOVE_EVOLUTIONS} from './data/kantoFamilies';
 
 export interface EvolvingMoveSlot {id:string;rank:number;starter?:boolean;evolutionPower?:number;}
 export interface MoveEvolutionRule {fromSpecies:string;toSpecies:string;fromMove:string;toMove:string;damageBonus?:number;}
@@ -8,6 +9,7 @@ export const MOVE_EVOLUTIONS:readonly MoveEvolutionRule[]=[
   {fromSpecies:'bulbasaur',toSpecies:'ivysaur',fromMove:'vineWhip',toMove:'powerWhip'},
   {fromSpecies:'squirtle',toSpecies:'wartortle',fromMove:'tackle',toMove:'waterGun'},
   {fromSpecies:'wartortle',toSpecies:'blastoise',fromMove:'waterGun',toMove:'hydroPump'},
+  ...KANTO_MOVE_EVOLUTIONS,
 ];
 export type ProgressionNotice={kind:'slot';slot:number}|{kind:'move';from:string;to:string;rank:number;refund:number;fusion?:readonly [string,string]};
 /** Keeps the starter's object/slot (including cooldown state). Duplicate ranks become chosen move rewards. */

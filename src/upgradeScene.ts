@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import {watchPad} from './ui/runControls';
 import {PRIMARY_FONT_FAMILY} from './ui/fonts';
 import {SimState,Upgrade} from './simulation';
 import {describeUpgrade,UpgradeDetails,progressionNoticeText} from './upgrades';
@@ -53,6 +54,7 @@ function illustration(g:Phaser.GameObjects.Graphics,details:UpgradeDetails){
 
 export const UPGRADE_LAYOUT={width:280,height:394,centerY:402,gap:26,veil:.55};
 export class UpgradeScene extends Phaser.Scene {
+  private compact?:HTMLElement;
   config!:ChoiceConfig;focus=0;page=0;locked=false;cards:Phaser.GameObjects.Container[]=[];pager?:Phaser.GameObjects.Text;
   constructor(){super('upgrade');}
   init(config:ChoiceConfig){this.config=config;this.focus=0;this.page=0;this.locked=false;this.cards=[];}
@@ -66,10 +68,36 @@ export class UpgradeScene extends Phaser.Scene {
     this.input.keyboard!.on('keydown',(event:KeyboardEvent)=>{
       if(this.locked||event.repeat)return;
       if(['1','2','3'].includes(event.key))this.choose(this.page*3+Number(event.key)-1);
-      else if(event.key==='ArrowRight'||event.key==='ArrowLeft'){this.focus=(this.focus+(event.key==='ArrowRight'?1:-1)+this.config.options.length)%this.config.options.length;const page=Math.floor(this.focus/3);if(page!==this.page){this.page=page;this.drawCards(false);}else this.refreshFocus();}
+      else if(event.key==='ArrowRight'||event.key==='ArrowLeft')this.moveFocus(event.key==='ArrowRight'?1:-1);
       else if(event.key==='Enter')this.choose(this.focus);
     });
+    // Native-size controls when fitting the entire canvas would make text illegible.
+    const compact=document.createElement('div'),panel=document.createElement('section');
+    compact.className='compact-choices';this.compact=compact;
+    const heading=document.createElement('h2');heading.textContent=this.config.title;panel.append(heading);
+    if(notices){const note=document.createElement('div');note.textContent=notices;panel.append(note);}
+    this.config.options.forEach((option,index)=>{
+      const details=describeUpgrade(this.config.state,option),button=document.createElement('button');
+      const title=document.createElement('b'),text=document.createElement('span'),effect=document.createElement('small');
+      title.textContent=[details.name,details.rank].filter(Boolean).join(' · ');
+      text.textContent=details.description;effect.textContent=details.benefit;
+      button.append(title,text,effect);button.onclick=()=>this.choose(index);
+      button.onfocus=()=>{if(!this.locked&&this.focus!==index)this.moveFocus(index-this.focus);};
+      panel.append(button);
+    });
+    compact.append(panel);document.body.append(compact);
+    this.events.once('shutdown',()=>{compact.remove();this.compact=undefined;});
+    watchPad(this,i=>{
+      if(this.locked)return;
+      if(i===0||i===9){this.choose(this.focus);return;}
+      if(i>=12)this.moveFocus(i===12||i===14?-1:1);
+    });
     this.drawCards(true);
+  }
+  moveFocus(offset:number){
+    this.focus=(this.focus+offset+this.config.options.length)%this.config.options.length;
+    const page=Math.floor(this.focus/3);
+    if(page!==this.page){this.page=page;this.drawCards(false);}else this.refreshFocus();
   }
   drawCards(entrance:boolean){
     entrance=entrance&&!motionReduced(loadSave().settings);
@@ -88,6 +116,9 @@ export class UpgradeScene extends Phaser.Scene {
         card.add(this.add.text(13,-112,'→',{fontFamily:PRIMARY_FONT_FAMILY,fontSize:'21px',color:'#ffe3a1'}).setOrigin(.5));
         card.add(pixelArt(this,76,-110,moveTexture(d.transition.to),64,'move-art').setData('assetId',d.transition.to));
         card.setData('transition',d.transition.kind).setData('ingredients',d.transition.from);
+      }else if(d.portrait&&this.textures.exists(`${d.portrait}-portrait`)){
+        const backing=this.add.graphics().setPosition(0,-110);backing.fillStyle(0x102c32,1).fillRoundedRect(-60,-40,120,80,6).lineStyle(1,d.color,.5).strokeRoundedRect(-60,-40,120,80,6);card.add(backing);
+        card.add(pixelArt(this,0,-110,`${d.portrait}-portrait`,72,'evolution-portrait').setData('assetId',d.portrait));
       }else if(d.artKey||moveReady){
         const backing=this.add.graphics().setPosition(0,-110);backing.fillStyle(0x102c32,1).fillRoundedRect(-60,-40,120,80,6).lineStyle(1,d.color,.3).strokeRoundedRect(-60,-40,120,80,6);card.add(backing);
         const picture=pixelArt(this,0,-110,d.artKey?itemTexture(d.artKey,true):moveTexture(d.moveId!),UPGRADE_ART_DISPLAY_SIZE,d.artKey?'item-art':'move-art');picture.setData('assetId',d.artKey??d.moveId);card.add(picture);
@@ -108,6 +139,10 @@ export class UpgradeScene extends Phaser.Scene {
     this.refreshFocus();
   }
   refreshFocus(lift=false){
+    this.compact?.querySelectorAll('button').forEach((button,index)=>{
+      button.classList.toggle('is-selected',index===this.focus);
+      if(index===this.focus&&button.offsetWidth){button.focus({preventScroll:true});button.scrollIntoView({block:'nearest'});}
+    });
     const {width:w,height:h,centerY:y}=UPGRADE_LAYOUT;
     for(const card of this.cards){const g=card.getByName('frame') as Phaser.GameObjects.Graphics,focused=card.getData('index')===this.focus,c=card.getData('accent');g.clear().fillStyle(0x050c15,1).fillRect(-w/2-4,-h/2-4,w+8,h+8).fillStyle(0x142d38,1).fillRect(-w/2,-h/2,w,h).lineStyle(focused?3:1,focused?0xffedb1:c,1).strokeRect(-w/2+2,-h/2+2,w-4,h-4).fillStyle(c,1).fillRect(-w/2+7,-h/2+7,w-14,4).fillStyle(c,.12).fillRect(-w/2+8,44,w-16,h/2-52);if(lift&&card.alpha===1&&!motionReduced(loadSave().settings))this.tweens.add({targets:card,y:focused?y-3:y,duration:100,ease:'Sine.easeOut'});}
   }

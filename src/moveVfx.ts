@@ -1,3 +1,4 @@
+import {KANTO_VFX_PROFILES} from './data/kantoMoves';
 import type Phaser from 'phaser';
 import {NEAREST_PIXEL_FILTER} from './pixelFiltering';
 import {VFX_ASSETS} from './data/vfxAssets';
@@ -21,6 +22,7 @@ export interface MoveVfxProfile {asset:string;motion:VfxMotion;size:number;durat
 const fx=(asset:string,motion:VfxMotion,size:number,duration=.5,count=1,extra:Partial<MoveVfxProfile>={}):MoveVfxProfile=>({asset,motion,size,duration,count,...extra});
 /** Explicit compositions distinguish material, silhouettes, direction and pacing. */
 export const MOVE_VFX_PROFILES:Readonly<Record<string,MoveVfxProfile>>={
+ ...KANTO_VFX_PROFILES,
  tackle:fx('impact','burst',72,.28),scratch:fx('slash','slash',66,.32,3),vineWhip:fx('vine','sweep',130,.44),
  poisonPowder:fx('poison','cloud',80,1.2,5),leechSeed:fx('seed','travel',36,.48,2,{impact:'drain'}),
  ember:fx('fire','travel',44,.4,2,{impact:'impact'}),dragonRage:fx('dragonEnergy','travel',78,.6,1,{impact:'aura',spin:2}),

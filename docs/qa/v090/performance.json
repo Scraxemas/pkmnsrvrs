@@ -1,0 +1,77 @@
+{
+ "viewport": "1280x720",
+ "note": "startMs is scene start to first playable frame on a warm dev server; stepMs is the mean cost of one 30 Hz step over 90 simulated seconds; frame times are from 120 animation frames after that.",
+ "everySpeciesAssetBytes": 6831225,
+ "rows": [
+  {
+   "stage": "viridian (forest)",
+   "startMs": 2068,
+   "textures": 694,
+   "speciesSheets": 17,
+   "assetRequests": 85,
+   "assetBytes": 680345,
+   "enemies": 23,
+   "simulatedSeconds": 93,
+   "steps": 2700,
+   "stepMs": 0.07,
+   "frameMsMedian": 16.7,
+   "frameMsP95": 33.4
+  },
+  {
+   "stage": "pewterGym",
+   "startMs": 1746,
+   "textures": 679,
+   "speciesSheets": 16,
+   "assetRequests": 80,
+   "assetBytes": 664348,
+   "enemies": 62,
+   "simulatedSeconds": 92,
+   "steps": 2700,
+   "stepMs": 0.087,
+   "frameMsMedian": 16.7,
+   "frameMsP95": 33.4
+  },
+  {
+   "stage": "mtMoon",
+   "startMs": 1786,
+   "textures": 690,
+   "speciesSheets": 19,
+   "assetRequests": 95,
+   "assetBytes": 742948,
+   "enemies": 22,
+   "simulatedSeconds": 92,
+   "steps": 2700,
+   "stepMs": 0.058,
+   "frameMsMedian": 16.7,
+   "frameMsP95": 33.3
+  },
+  {
+   "stage": "silphCo",
+   "startMs": 1830,
+   "textures": 715,
+   "speciesSheets": 24,
+   "assetRequests": 120,
+   "assetBytes": 1010732,
+   "enemies": 46,
+   "simulatedSeconds": 91,
+   "steps": 2700,
+   "stepMs": 0.07,
+   "frameMsMedian": 16.7,
+   "frameMsP95": 33.3
+  },
+  {
+   "stage": "ceruleanCave",
+   "startMs": 1863,
+   "textures": 720,
+   "speciesSheets": 25,
+   "assetRequests": 125,
+   "assetBytes": 1035401,
+   "enemies": 59,
+   "simulatedSeconds": 93,
+   "steps": 2700,
+   "stepMs": 0.088,
+   "frameMsMedian": 16.7,
+   "frameMsP95": 33.4
+  }
+ ]
+}

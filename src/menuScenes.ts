@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import {POKEMON} from './content';
-import {loadSave,updateSettings} from './save';
+import {exportSave,importSave,isFastMode,loadSave,previousBackup,readBackup,SAVE_WARNING_EVENT,saveWarning,updateSettings} from './save';
+import {campaignNode} from './campaign/data';
 import {TM_RESEARCH_REWARDS,tmLabel} from './data/moveUnlocks';
 import {playGameCue} from './gameAudio';
 import {motionReduced,PlayerSettings} from './preferences';
@@ -16,6 +17,8 @@ import './menu.css';
 import './ui/titleMenu.css';
 import './ui/characterRoster.css';
 
+const buildLabel=()=>isFastMode()?FRONTEND_VERSION+' · TEST MODE · Separate save':FRONTEND_VERSION;
+
 export function stopFrontendScenes(scene:Phaser.Scene){for(const key of ['menu','pokemon','stage','dex','research','settings'])if(key!==scene.scene.key&&scene.scene.isActive(key))scene.scene.stop(key);}
 
 abstract class FrontendScene extends Phaser.Scene {
@@ -24,11 +27,17 @@ abstract class FrontendScene extends Phaser.Scene {
   mount(page:string,title?:string,subtitle?:string){
     stopFrontendScenes(this);
     this.cameras.main.setBackgroundColor('#0a1b17');
-    this.root=element('main',`frontend frontend--${page}`);this.root.dataset.page=page;this.root.dataset.reducedMotion=String(motionReduced(loadSave().settings));
+    this.root=element('main',`frontend frontend--${page}`);this.root.dataset.page=page;this.root.dataset.fastMode=String(isFastMode());this.root.dataset.reducedMotion=String(motionReduced(loadSave().settings));
     const image=element('img','frontend-background');image.src=menuAsset(MENU_ART.background);image.alt='';image.draggable=false;image.dataset.testid='menu-background';
     this.root.append(image,element('div','frontend-shade'));this.shell=element('div','frontend-shell');this.root.append(this.shell);
-    if(title){const header=element('header','page-header'),heading=element('div');heading.append(element('div','eyebrow','POKÉMON SURVIVORS / KANTO'),element('h1','',title));if(subtitle)heading.append(element('p','page-subtitle',subtitle));header.append(heading,element('span','build-label',FRONTEND_VERSION));this.shell.append(header);}
+    if(title){const header=element('header','page-header'),heading=element('div');heading.append(element('div','eyebrow','POKÉMON SURVIVORS / KANTO'),element('h1','',title));if(subtitle)heading.append(element('p','page-subtitle',subtitle));header.append(heading,element('span','build-label',buildLabel()));this.shell.append(header);}
     this.content=element('section','page-content');this.shell.append(this.content);this.footer=element('footer','frontend-footer');this.shell.append(this.footer);
+    const warning=element('div','save-warning');
+    warning.setAttribute('role','alert');
+    const refreshWarning=()=>{warning.textContent=saveWarning();warning.hidden=!warning.textContent;};
+    this.root.append(warning);refreshWarning();
+    window.addEventListener(SAVE_WARNING_EVENT,refreshWarning);
+    this.events.once('shutdown',()=>window.removeEventListener(SAVE_WARNING_EVENT,refreshWarning));
     document.body.append(this.root);this.game.canvas.setAttribute('aria-hidden','true');
     this.events.once('shutdown',()=>{this.navigation?.destroy();this.root.remove();this.game.canvas.removeAttribute('aria-hidden');this.game.canvas.tabIndex=0;this.game.canvas.focus({preventScroll:true});});
   }
@@ -63,7 +72,7 @@ export class MenuScene extends FrontendScene {
     this.modes=element('section','mode-panel');this.modes.id='play-modes';this.modes.setAttribute('aria-label','Choose play mode');
     this.single=arcadeButton('Single Player',()=>this.scene.start('pokemon'),'single');
     const multi=arcadeButton('Multiplayer',()=>{},'multi');multi.disabled=!PLAY_MODES.multiplayer.available;multi.dataset.targetPlayers=String(PLAY_MODES.multiplayer.targetMaxPlayers);multi.setAttribute('aria-label','Multiplayer — Coming soon');multi.querySelector('.arcade-button__label')!.append(element('span','coming-soon','COMING SOON'));
-    this.modes.append(this.single,multi,arcadeButton('Back',()=>this.setMode(false),'back'));area.append(this.links,this.modes);nav.append(area);stack.append(title,nav);stage.append(stack);this.content.append(stage);this.footer.append(element('span','title-build',FRONTEND_VERSION));
+    this.modes.append(this.single,multi,arcadeButton('Back',()=>this.setMode(false),'back'));area.append(this.links,this.modes);nav.append(area);stack.append(title,nav);stage.append(stack);this.content.append(stage);this.footer.append(element('span','title-build',buildLabel()));
     this.animateBackground();
     this.navigation=new MenuInput(this.root,()=>{if(this.modeOpen)this.setMode(false);});this.setMode(initialMode);
   }
@@ -91,9 +100,9 @@ export class StageScene extends FrontendScene {
   constructor(){super('stage');}
   init(data?:{pokemon?:string}){this.pokemon=data?.pokemon&&POKEMON[data.pokemon]?data.pokemon:'bulbasaur';}
   create(){
-    this.mount('stage','Choose your destination',`Kanto campaign · Travelling with ${POKEMON[this.pokemon].name} · Viridian Forest demo`);
+    this.mount('stage','Choose your destination',`Kanto campaign · Travelling with ${POKEMON[this.pokemon].name} · The Indigo Trail`);
     const back=()=>this.scene.start('pokemon',{pokemon:this.pokemon});
-    this.campaign=new CampaignView(this.root,this.content,loadSave(),id=>{if(id==='viridian')this.scene.start('game',{pokemon:this.pokemon,fast:new URLSearchParams(location.search).has('fast')});});
+    this.campaign=new CampaignView(this.root,this.content,loadSave(),id=>this.scene.start('game',{pokemon:this.pokemon,stage:id==='viridian'?undefined:id,fast:isFastMode()}));
     this.footer.append(actionButton('Back',back,'ui-button ui-button--back','back'));
     const hints=element('span','input-hints');hints.append(element('span','keyboard-hint','← → Story   ↑ ↓ Side trails   Enter Select / Enter   Esc Back   ·   Drag / Wheel to explore'),element('span','controller-hint','D-pad / Stick Travel   A Inspect / Enter   B Back'));this.footer.append(hints);
     this.navigation=new MenuInput(this.root,back,{focusOnHover:false,initialFocus:()=>this.campaign?.selectedButton(),move:direction=>this.campaign?.move(direction)??false});this.events.once('shutdown',()=>this.campaign?.destroy());
@@ -118,16 +127,16 @@ export class ResearchScene extends FrontendScene {
     this.mount('research','Research board','Small discoveries. Lasting progress.');const save=loadSave(),r=save.research;
     const tabs=element('div','research-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Research views');
     const challenges=element('section','research-panel'),statistics=element('section','research-panel');challenges.id='research-challenges';statistics.id='research-statistics';
-    for(const [panel,name] of [[challenges,'Challenges'],[statistics,'Statistics']] as const){panel.setAttribute('role','tabpanel');panel.setAttribute('aria-label',name);}
+    for(const [panel,name] of [[challenges,'Challenges'],[statistics,'Statistics']] as const){panel.tabIndex=0;panel.dataset.nav='';panel.dataset.scrollPanel='';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-label',name);}
     const select=(name:string)=>{challenges.hidden=name!=='Challenges';statistics.hidden=name!=='Statistics';for(const tab of tabs.querySelectorAll('button'))tab.setAttribute('aria-selected',String(tab.textContent===name));};
     for(const name of ['Challenges','Statistics']){const tab=actionButton(name,()=>select(name));tab.setAttribute('role','tab');tab.setAttribute('aria-controls',name==='Challenges'?challenges.id:statistics.id);tabs.append(tab);}
-    const tasks:[string,number,number][]=[['Defeat 100 Pokémon',r.enemiesDefeated,100],['Defeat 100 Caterpie',r.caterpie,100],['Defeat 100 Weedle',r.weedle,100],['Defeat Beedrill',r.beedrill,1],['Evolve a starter',r.evolutions,1],['Complete Viridian Forest',r.viridianWins,1]];
+    const tasks:[string,number,number][]=[['Defeat 100 Pokémon',r.enemiesDefeated,100],['Defeat 100 Caterpie',r.caterpie,100],['Defeat 100 Weedle',r.weedle,100],['Defeat Beedrill',r.beedrill,1],['Evolve a partner',r.evolutions,1],['Complete Viridian Forest',r.viridianWins,1]];
     for(const reward of TM_RESEARCH_REWARDS)tasks.push([`${reward.label} — ${tmLabel(reward.tm)}`,r[reward.research]??0,reward.count]);
     const grid=element('div','research-grid');tasks.forEach(([label,value,max],i)=>{const count=Math.min(value??0,max),card=element('article',`research-entry${count>=max?' is-complete':''}`),header=element('div','research-entry__heading');header.append(element('span','eyebrow',`FIELD NOTES ${String(i+1).padStart(2,'0')}`),icon(count>=max?'check':'flask'));const progress=element('progress');progress.max=max;progress.value=count;progress.setAttribute('aria-label',label);card.append(header,element('h2','',label),progress,element('span','research-count',`${count} / ${max}${count>=max?' · Complete':''}`));grid.append(card);});challenges.append(grid);
     const stats=researchStatistics(save),totals=element('div','statistics-grid');
     for(const [name,value] of stats.totals){const stat=element('article','statistic');stat.append(element('span','eyebrow',name),element('strong','',String(value)));totals.append(stat);}statistics.append(totals);
     const best=element('article','saved-run');best.append(element('div','eyebrow','VIRIDIAN FOREST'),element('h2','','Personal best'),element('p','',stats.best?`Level ${stats.best.level} · ${stats.best.defeated} KO · ${stats.best.time} survived`:'No recorded run yet.'));statistics.append(best);
-    if(stats.lastRun){const last=element('article','saved-run'),run=stats.lastRun;last.append(element('h2','','Last run'),element('p','',`${run.pokemon} · ${run.result==='victory'?'Victory':'Defeat'} · Level ${run.level} · ${run.defeated} KO · ${run.timeLabel}`));statistics.append(last);}
+    if(stats.lastRun){const last=element('article','saved-run'),run=stats.lastRun;last.append(element('h2','','Last run'),element('p','',`${campaignNode(run.stage)?.name??run.stage} · ${run.pokemon} · ${run.result==='victory'?'Victory':'Defeat'} · Level ${run.level} · ${run.defeated} KO · ${run.timeLabel}`));statistics.append(last);}
     this.content.append(tabs,challenges,statistics);select('Challenges');this.controls(()=>this.scene.start('menu'));
   }
 }
@@ -135,7 +144,7 @@ export class ResearchScene extends FrontendScene {
 export class SettingsScene extends FrontendScene {
   constructor(){super('settings');}
   create(){
-    this.mount('settings','Settings','Presentation preferences are saved automatically.');const settings=loadSave().settings,list=element('div','settings-list');
+    this.mount('settings','Settings','Presentation, sound and local saves.');const settings=loadSave().settings,list=element('div','settings-list');
     const options:[Exclude<keyof PlayerSettings,'sfxVolume'|'canopyIntensity'>,string,string][]=[['reducedMotion','Reduced motion','Reduce menu and card animation. Disable camera shake. Also respects your system preference.'],['damageNumbers','Damage numbers','Show the damage dealt by automatic attacks.'],['screenShake','Screen shake','A subtle camera response when your Pokémon takes damage. Disabled by reduced motion.'],['soundEffects','Sound effects','Original effects for experience, evolution, TMs, powerful moves and boss encounters.']];
     for(const [key,title,description] of options){
       const row=actionButton('',()=>{settings[key]=!settings[key];updateSettings({[key]:settings[key]});row.setAttribute('aria-checked',String(settings[key]));row.querySelector('.switch-state')!.textContent=settings[key]?'ON':'OFF';this.root.dataset.reducedMotion=String(motionReduced(settings));},'setting-row');row.replaceChildren();row.setAttribute('role','switch');row.setAttribute('aria-label',title);row.setAttribute('aria-checked',String(settings[key]));
@@ -158,9 +167,51 @@ export class SettingsScene extends FrontendScene {
     const changed=()=>{fsState.textContent=document.fullscreenElement?'EXIT FULLSCREEN':'ENTER FULLSCREEN';};document.addEventListener('fullscreenchange',changed);this.events.once('shutdown',()=>document.removeEventListener('fullscreenchange',changed));
     const audio=element('div','setting-row'),audioText=element('span','setting-copy');
     audioText.append(element('strong','','SFX volume'),element('span','','Adjust gameplay sound effects. Music is not yet available.'));
-    const volume=document.createElement('input');volume.type='range';volume.min='0';volume.max='100';volume.step='5';volume.value=String(Math.round(settings.sfxVolume*100));volume.setAttribute('aria-label','Sound effects volume');volume.className='sfx-volume';
+    const volume=document.createElement('input');volume.type='range';volume.min='0';volume.max='100';volume.step='5';volume.value=String(Math.round(settings.sfxVolume*100));volume.setAttribute('aria-label','Sound effects volume');volume.className='sfx-volume';volume.dataset.nav='';
     volume.addEventListener('input',()=>{settings.sfxVolume=Number(volume.value)/100;updateSettings({sfxVolume:settings.sfxVolume});});
     volume.addEventListener('change',()=>playGameCue('reward',settings));audio.append(audioText,volume);list.append(audio);
-    const status=element('p','settings-status');status.setAttribute('role','status');this.content.append(list,status);this.controls(()=>this.scene.start('menu'));
+    const status=element('p','settings-status');status.setAttribute('role','status');const saves=element('div','setting-row save-settings'),copy=element('span','setting-copy');
+    copy.append(element('strong','',isFastMode()?'Test save':'Local save'),element('span','','Export progress before changing browser, device or port.'));
+    const actions=element('span','save-actions'),picker=element('input');
+    picker.type='file';picker.accept='.json,application/json';picker.hidden=true;
+    const report=(message:string)=>{status.textContent=message;status.scrollIntoView({block:'nearest'});};
+    const restore=(text:string)=>{
+      const save=readBackup(text);
+      const summary=`${save.completedStages?.length??0} stages cleared · ${save.unlockedPokemon.length} partners`;
+      if(!window.confirm(`Replace this profile's progress and settings?\n\n${summary}\n\nExport your current progress first if you want to keep it.`))return;
+      importSave(text);
+      this.scene.restart({restored:true});
+    };
+    const error=(reason:unknown)=>report(reason instanceof Error?reason.message:'Could not read the save file.');
+    picker.addEventListener('change',async()=>{
+      const file=picker.files?.[0];picker.value='';
+      if(!file)return;
+      if(file.size>16*1024*1024){report('Select a JSON backup smaller than 16 MB.');return;}
+      try{const text=await file.text();if(saves.isConnected)restore(text);}catch(reason){error(reason);}
+    });
+    const download=actionButton('Export save',()=>{
+      try{
+        const file=new Blob([exportSave()],{type:'application/json'});
+        const link=element('a');link.href=URL.createObjectURL(file);
+        link.download=`pokemon-survivors${isFastMode()?'-test':''}-${new Date().toISOString().slice(0,10)}.json`;
+        link.click();
+        window.setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+        report('Backup ready. Check your browser downloads.');
+      }catch(reason){error(reason);}
+    });
+    actions.append(download,actionButton('Import save',()=>picker.click()),picker);
+    const previous=actionButton('Restore previous',()=>{
+      const text=previousBackup();
+      if(!text){report('No valid previous save is available.');return;}
+      try{restore(text);}catch(reason){error(reason);}
+    });
+    previous.disabled=!previousBackup();
+    window.addEventListener('storage',refreshBackup);
+    function refreshBackup(){previous.disabled=!previousBackup();}
+    list.addEventListener('click',refreshBackup);list.addEventListener('change',refreshBackup);
+    this.events.once('shutdown',()=>window.removeEventListener('storage',refreshBackup));
+    actions.append(previous);saves.append(copy,actions);list.append(saves);
+    if(this.scene.settings.data&&'restored' in this.scene.settings.data)status.textContent='Save restored.';
+    this.content.append(list,status);this.controls(()=>this.scene.start('menu'));
   }
 }
