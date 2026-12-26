@@ -19,7 +19,15 @@ export class MenuInput {
     // Layout changes under a stationary pointer must not steal restored focus.
     root.addEventListener('pointermove',event=>{if(this.options.focusOnHover===false||event.clientX===this.pointerX&&event.clientY===this.pointerY)return;this.pointerX=event.clientX;this.pointerY=event.clientY;const button=(event.target as HTMLElement).closest<HTMLElement>('[data-nav]');if(button)button.focus({preventScroll:true});},{signal:this.controller.signal});
     window.addEventListener('keydown',event=>{
+      // Phaser may still cancel native key defaults after a run. DOM menu actions
+      // such as Escape must continue to work on the next visit.
+      if(event.altKey||event.ctrlKey||event.metaKey)return;
       if(event.target instanceof HTMLSelectElement&&event.key!=='Escape')return;
+      // Native keyboard adjustment (including ArrowUp/Down, Home, End) and Tab traversal.
+      if(event.target instanceof HTMLInputElement&&event.target.type==='range'&&event.key.startsWith('Arrow')){
+        if(event.defaultPrevented)this.move(event.key==='ArrowLeft'||event.key==='ArrowDown'?'left':'right');
+        return;
+      }
       if((event.key==='Enter'||event.key===' ')&&event.repeat){event.preventDefault();return;}
       const directions:Record<string,Direction>={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
       if(directions[event.key]){event.preventDefault();this.move(directions[event.key]);}
@@ -27,8 +35,20 @@ export class MenuInput {
     },{signal:this.controller.signal});
     queueMicrotask(()=>{if(this.active)(this.options.initialFocus?.()??this.buttons()[0])?.focus({preventScroll:true});});this.frame=requestAnimationFrame(this.poll);
   }
-  buttons(){return [...this.root.querySelectorAll<HTMLButtonElement|HTMLSelectElement>('[data-nav]')].filter(node=>!node.disabled&&node.getClientRects().length>0);}
-  move(direction:Direction){if(this.options.move?.(direction))return;const buttons=this.buttons(),current=Math.max(0,buttons.indexOf(document.activeElement as HTMLButtonElement)),next=spatialFocus(buttons.map(button=>button.getBoundingClientRect()),current,direction);buttons[next]?.focus({preventScroll:true});buttons[next]?.scrollIntoView({block:'nearest',inline:'nearest'});}
+  buttons(){return [...this.root.querySelectorAll<HTMLButtonElement|HTMLSelectElement|HTMLInputElement>('[data-nav]')].filter(node=>!node.disabled&&node.getClientRects().length>0);}
+  move(direction:Direction){
+    if(this.options.move?.(direction))return;
+    const active=document.activeElement;
+    if(active instanceof HTMLInputElement&&active.type==='range'&&(direction==='left'||direction==='right')){
+      if(direction==='left')active.stepDown();else active.stepUp();
+      active.dispatchEvent(new Event('input'));active.dispatchEvent(new Event('change'));return;
+    }
+    if(active instanceof HTMLElement&&active.hasAttribute('data-scroll-panel')&&(direction==='up'||direction==='down')){
+      const before=active.scrollTop;
+      active.scrollTop+=(direction==='up'?-1:1)*Math.max(60,active.clientHeight*.75);
+      if(active.scrollTop!==before)return;
+    }
+    const buttons=this.buttons(),current=Math.max(0,buttons.indexOf(document.activeElement as HTMLButtonElement)),next=spatialFocus(buttons.map(button=>button.getBoundingClientRect()),current,direction);buttons[next]?.focus({preventScroll:true});buttons[next]?.scrollIntoView({block:'nearest',inline:'nearest'});}
   private poll=(time:number)=>{
     if(!this.active)return;const pad=gamepad();
     if(pad){

@@ -28,7 +28,7 @@ export function buildKantoPokemon(existing:Readonly<Record<string,PokemonDef>>):
   const stages=family?(family.branches?2:family.stages.length):1;
   const generated:KantoPokemonDef={
    id:species.id,dex:species.dex,name:species.name,types:species.types as PokemonType[],stats:stats(species),speed:playerSpeed(species.stats[5]),
-   startingMove:family?(branch?family.signature[0]:family.signature[stage]):'tackle',learnset,
+   startingMove:family?(family.branchMoves?.[species.id]?.[0]??family.signature[stage]):'tackle',learnset,
    ...(levelChild?{evolvesTo:levelChild.id,evolutionLevel:levelFor(levelChild)}:{}),
    ...(family?{moveProgression:{stage:(branch?2:stage+1) as 1|2|3,stages:stages as 1|2|3}}:{}),
    description:family?.archetype??'',color:species.color,genus:species.genus,legendary:species.legendary,mythical:species.mythical,

@@ -22,7 +22,7 @@ export const bossHealth=(tier:number)=>1300+tier*330;
 /** One boss's share when a stage has several steps and a step has several bosses. */
 export const bossShare=(steps:number,group:number)=>1/(Math.pow(steps,.45)*Math.pow(group,.6));
 /** Enemy toughness and damage by stage tier (tier 1 is Viridian Forest and is left exactly as it was). */
-export const stageScale=(tier:number)=>({hp:1+.2*(tier-1),damage:1+.07*(tier-1)});
+export const stageScale=(tier:number)=>({hp:1+.15*(tier-1),damage:1+.05*(tier-1)});
 /** Every run starts at level 1, so a stage opens gently whatever its tier and reaches its full tier strength by this share of the run. */
 export const STAGE_RAMP_END=.45,STAGE_OPENING_HP=.5;
 /** Wild strength at a point in the run: half health and plain damage at the start, the full tier scale from STAGE_RAMP_END on. */

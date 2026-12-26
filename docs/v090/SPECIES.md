@@ -20,7 +20,7 @@ _Generated from game data by `tools/kantoCatalog.ts`. Do not edit by hand._
 | 12 | Butterfree | Bug / Flying | Butterfly Pokémon | 180 | 45 | 90 | 184 | ranged | 90 | Evolution during a run | Viridian Forest; Cerulean Garden |
 | 13 | Weedle | Bug / Poison | Hairy Bug Pokémon | 120 | 35 | 20 | 165 | fast | 30 | Starting partner | Viridian Forest; Cerulean Garden |
 | 14 | Kakuna | Bug / Poison | Cocoon Pokémon | 135 | 25 | 25 | 148 | defend | 65 | Evolution during a run | Viridian Forest |
-| 15 | Beedrill | Bug / Poison | Poison Bee Pokémon | 195 | 90 | 45 | 195 | charge | 1400 | Evolution during a run | Viridian Forest; Cerulean Garden |
+| 15 | Beedrill | Bug / Poison | Poison Bee Pokémon | 195 | 90 | 45 | 195 | charge | 115 | Evolution during a run | Viridian Forest; Cerulean Garden |
 | 16 | Pidgey | Normal / Flying | Tiny Bird Pokémon | 120 | 45 | 35 | 176 | ranged | 40 | Starting partner | Viridian Forest; S.S. Anne; Nugget Bridge |
 | 17 | Pidgeotto | Normal / Flying | Bird Pokémon | 189 | 60 | 50 | 185 | charge | 155 | Evolution during a run | Viridian Forest; S.S. Anne; Nugget Bridge; Nugget Bridge (boss) |
 | 18 | Pidgeot | Normal / Flying | Bird Pokémon | 249 | 80 | 70 | 203 | charge | 160 | Evolution during a run | Nugget Bridge |
@@ -30,7 +30,7 @@ _Generated from game data by `tools/kantoCatalog.ts`. Do not edit by hand._
 | 22 | Fearow | Normal / Flying | Beak Pokémon | 195 | 90 | 61 | 202 | charge | 139 | Evolution during a run | Nugget Bridge |
 | 23 | Ekans | Poison | Snake Pokémon | 105 | 60 | 40 | 175 | pursue | 62 | Starting partner | Rocket Hideout; Fuchsia Gym; Nugget Bridge |
 | 24 | Arbok | Poison | Cobra Pokémon | 180 | 95 | 65 | 190 | ranged | 111 | Evolution during a run | Rocket Hideout; Rocket Hideout (boss); Fuchsia Gym; Silph Co.; Indigo Plateau; Cerulean Cave; Nugget Bridge (boss) |
-| 25 | Pikachu | Electric | Mouse Pokémon | 105 | 55 | 50 | 196 | pursue | 90 | Starting partner | Viridian Forest (landmark elite); Vermilion Gym; Vermilion Gym (boss); Power Plant |
+| 25 | Pikachu | Electric | Mouse Pokémon | 105 | 55 | 50 | 196 | pursue | 90 | Starting partner | Viridian Forest; Viridian Forest (landmark elite); Vermilion Gym; Vermilion Gym (boss); Power Plant |
 | 26 | Raichu | Electric | Mouse Pokémon | 180 | 90 | 90 | 208 | ranged | 128 | Evolution during a run | Vermilion Gym; Vermilion Gym (boss); Cerulean Cave; Power Plant |
 | 27 | Sandshrew | Ground | Mouse Pokémon | 150 | 75 | 20 | 166 | defend | 111 | Starting partner | Pewter Gym; Mt. Moon; Viridian Gym; Diglett's Cave |
 | 28 | Sandslash | Ground | Mouse Pokémon | 225 | 100 | 45 | 181 | charge | 143 | Evolution during a run | Pewter Gym; Viridian Gym |
@@ -46,7 +46,7 @@ _Generated from game data by `tools/kantoCatalog.ts`. Do not edit by hand._
 | 38 | Ninetales | Fire | Fox Pokémon | 219 | 76 | 81 | 202 | ranged | 137 | Evolution during a run | Pokémon Mansion; Cinnabar Gym; Cinnabar Gym (boss); Mt. Ember |
 | 39 | Jigglypuff | Normal / Fairy | Balloon Pokémon | 345 | 45 | 45 | 154 | support | 79 | Starting partner | Mt. Moon |
 | 40 | Wigglytuff | Normal / Fairy | Balloon Pokémon | 420 | 70 | 85 | 169 | defend | 200 | Evolution during a run | Cerulean Cave |
-| 41 | Zubat | Poison / Flying | Bat Pokémon | 120 | 45 | 30 | 175 | fast | 40 | Starting partner | Mt. Moon; Rock Tunnel; Rocket Hideout; Pokémon Tower; Victory Road; Diglett's Cave; Seafoam Islands; Mt. Moon Fossil Chamber |
+| 41 | Zubat | Poison / Flying | Bat Pokémon | 120 | 45 | 30 | 175 | fast | 40 | Starting partner | Mt. Moon; Rock Tunnel; Rocket Hideout; Pokémon Tower; Victory Road; Cerulean Cave; Diglett's Cave; Seafoam Islands; Mt. Moon Fossil Chamber |
 | 42 | Golbat | Poison / Flying | Bat Pokémon | 225 | 80 | 65 | 196 | charge | 146 | Evolution during a run | Mt. Moon; Rock Tunnel; Rocket Hideout; Pokémon Tower; Fuchsia Gym; Victory Road; Indigo Plateau; Cerulean Cave; Mt. Moon Fossil Chamber |
 | 43 | Oddish | Grass / Poison | Weed Pokémon | 135 | 50 | 75 | 160 | pursue | 72 | Starting partner | Celadon Gym; Cerulean Garden; Nugget Bridge |
 | 44 | Gloom | Grass / Poison | Weed Pokémon | 180 | 65 | 85 | 166 | lob | 110 | Evolution during a run | Celadon Gym; Cerulean Garden |

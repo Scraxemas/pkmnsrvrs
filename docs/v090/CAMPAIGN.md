@@ -27,14 +27,14 @@ _Generated from game data by `tools/kantoCatalog.ts`. Do not edit by hand._
 | 19 | Indigo Plateau | main | League Challenge | clearing Victory Road | Elite Four / Champion | SV TM159 Leaf Storm, Dratini partner |
 | 20 | Cerulean Cave | main | Survival | clearing Indigo Plateau | Mewtwo | SV TM155 Frenzy Plant, Mewtwo partner |
 | — | Diglett’s Cave | optional | Story Expedition | clearing Vermilion Gym | Diglett | SV TM194 Grassy Glide, Diglett partner |
-| — | Celadon Game Corner | optional | Minigames | clearing Rocket Hideout | Porygon | Generation I TM15 Hyper Beam, Eevee partner |
+| — | Celadon Game Corner | optional | Challenge | clearing Rocket Hideout | Porygon | Generation I TM15 Hyper Beam, Eevee partner |
 | — | Power Plant | optional | Survival | clearing Fuchsia Gym | Zapdos | Generation I TM33 Reflect, Zapdos partner |
-| — | Fighting Dojo | optional | Trainer Challenge | clearing Silph Co. | Karate Master | Generation I TM18 Counter, Hitmonlee partner, Hitmonchan partner |
+| — | Fighting Dojo | optional | Challenge | clearing Silph Co. | Karate Master | Generation I TM18 Counter, Hitmonlee partner, Hitmonchan partner |
 | — | Seafoam Islands | optional | Survival | clearing Saffron Gym | Articuno | Articuno partner |
 | — | Cinnabar Fossil Lab | optional | Research | clearing Pokémon Mansion | Aerodactyl | Generation I TM35 Metronome, Aerodactyl partner |
 | — | Mt. Ember | optional | Survival | clearing Cinnabar Gym | Moltres | Moltres partner |
-| — | Cerulean Garden | optional | Trainer Challenge | clearing Cerulean Gym | Venusaur | SV TM146 Grass Pledge, Oddish partner |
-| — | Nugget Bridge | optional | Trainer Challenge | clearing Cerulean Gym | Bridge trainers | Spearow partner |
-| — | Vermilion Harbor | optional | Trainer Challenge | clearing Vermilion Gym | Squirtle Squad | Krabby partner |
-| — | Mt. Moon Fossil Chamber | hidden | Trainer Challenge | discovering its entrance in Mt. Moon | Omastar / Kabutops | Omanyte partner, Kabuto partner |
-| — | Mansion Secret Laboratory | hidden | Trainer Challenge | discovering its entrance in Pokémon Mansion and clearing Cerulean Cave | Mew | Mew partner |
+| — | Cerulean Garden | optional | Challenge | clearing Cerulean Gym | Venusaur | SV TM146 Grass Pledge, Oddish partner |
+| — | Nugget Bridge | optional | Challenge | clearing Cerulean Gym | Bridge trainers | Spearow partner |
+| — | Vermilion Harbor | optional | Challenge | clearing Vermilion Gym | Squirtle Squad | Krabby partner |
+| — | Mt. Moon Fossil Chamber | hidden | Challenge | discovering its entrance in Mt. Moon | Omastar / Kabutops | Omanyte partner, Kabuto partner |
+| — | Mansion Secret Laboratory | hidden | Challenge | discovering its entrance in Pokémon Mansion and clearing Cerulean Cave | Mew | Mew partner |

@@ -255,7 +255,7 @@ const ROWS:Row[]=[
  ['megahorn','Megahorn','Bug','Physical',64,2.6,140,'A brutal horn charge.',{pattern:'charge',targets:5,radius:32,advance:54}],
  ['quiverDance','Quiver Dance','Bug','Status',0,10,100,'A mystic dance raises Special damage.',{pattern:'support',support:'calmMind',strength:.22,duration:4}],
  ['pollenPuff','Pollen Puff','Bug','Special',52,2.2,320,'Fusion: a pollen ball bursts on foes and restores a little HP.',{pattern:'explosion',radius:62,targets:12,healFlat:6},{proj:{speed:420,radius:10,detonates:true,knockback:12},vfx:{asset:'bloom',tint:0xfff0a0}}],
- ['stickyWeb','Sticky Web','Bug','Status',0,8,170,'A web on the ground poisons and hampers foes that cross it.',{pattern:'support',terrain:'poison',duration:8}],
+ ['stickyWeb','Sticky Web','Bug','Status',0,8,170,'A web on the ground poisons and hampers foes that cross it.',{pattern:'support',terrain:'poison',effect:'slow',duration:8}],
  // ---- Rock ---------------------------------------------------------------------------------------
  ['rockThrow','Rock Throw','Rock','Physical',26,1.1,290,'A thrown rock that lands with a thud.',{pattern:'explosion',radius:36,targets:5},{proj:{speed:400,radius:8,trajectory:'lobbed',arcHeight:54,detonates:true,knockback:14}}],
  ['rockBlast','Rock Blast','Rock','Physical',14,1,300,'Several rocks fired in a row.',{pattern:'multishot',targets:3,strikes:3},{proj:{speed:560,radius:6,volleySpacing:.07}}],

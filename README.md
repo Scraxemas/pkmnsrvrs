@@ -1,23 +1,45 @@
-# Pokémon Survivors
+# Pokémon Survivors · v0.9.1
 
-Clean-slate browser vertical slice built with TypeScript, Phaser 3, Vite, pnpm, and Vitest.
+Choose a partner, survive the waves and defeat the last boss to unlock the next stop. New profiles start with Bulbasaur, Charmander and Squirtle in Viridian Forest. The campaign has 32 destinations, 79 playable families, eight badges and 32 Technical Machines. The game runs locally in a browser with Phaser 3 and a seeded 30 Hz simulation.
 
-## Run
+[Stabilization and balance notes](docs/V091_STABILIZATION.md) · [Campaign](docs/v090/CAMPAIGN.md) · [Partner unlocks](docs/v090/ACQUISITION.md) · [TM sources](docs/v090/TMS.md) · [Asset coverage](docs/v090/ASSETS.md)
 
-```bash
-pnpm install
-pnpm dev
-pnpm test
-pnpm build
+## Start locally
+
+Install Node.js and the pnpm version in `package.json`. From the project directory run `pnpm install --frozen-lockfile` once. On Windows, double-click `Launch Pokemon Survivors.bat`. For a terminal launch use the same origin as the shortcut.
+
+```sh
+pnpm dev --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Current slice: Bulbasaur, Charmander, and Squirtle content records; deterministic 30 Hz simulation; automatic moves; seeded spawning; XP/level progression; elite and boss encounters; eight-direction PMD animation; asset-rendered Viridian Forest terrain; shared flow-field navigation; and a playable WASD/arrow-key arena. Add `?debug=1` for collision, velocity, facing, and simulation diagnostics.
+Open http://127.0.0.1:5173/ in your usual browser. If that port is busy, check for an existing session. A different host, port or browser has its own saves. Use **Settings → Export save** in the original profile and **Import save** in the destination to transfer progress. A failed write is reported on screen. Export before closing the tab if you see this warning.
 
-Double-click `Launch Pokemon Survivors.bat` on Windows to select an available
-local port and open the browser. New runs receive fresh seeds. Add `?seed=12345`
-to replay a specific forest, or combine it with `?debug=1&seed=12345`. Upgrade cards
-support clicking, 1/2/3, arrow focus, and Enter. The top blue bar displays EXP;
-damaged Pokémon show a small overhead HP bar that hides after full healing.
+## Play
+
+- Move with WASD, arrow keys, a controller or a pointer drag. Attacks fire automatically. Collect EXP, choose upgrades, and survive until the boss arrives. The map timer excludes boss combat and pauses.
+- Inspect moves with 1–5 and held items with 6–9. Controller shoulder buttons cycle details. Escape or B closes a description.
+- Select upgrades by clicking or tapping, pressing 1–3 on the current page, or using arrows and Enter. On a controller use the D-pad or stick and A. Extra choices have more pages. Narrow screens use a scrollable list.
+- Pause with the Pause button, P, Escape or Start. Leaving ends the run after confirmation. Research and discoveries persist. Active battles cannot be restored after a reload.
+- A victory records the stage, rewards and best run. Use the arrows or the reward pager for longer lists.
+
+## Development and verification
+
+Use `?seed=1337` to repeat a layout and `?debug=1` for diagnostics. Only the development server accepts `?fast=1` for a 90-second test timer. Test mode uses its own save. Production ignores the flag.
+
+```sh
+pnpm run typecheck
+pnpm test
+pnpm run build
+pnpm exec playwright install chromium
+pnpm exec playwright test --project=chromium
+pnpm exec playwright test --config playwright.production.config.ts --project=chromium
+```
+
+Build before the browser suite because it tests the production subpath too. Several older capture tests write galleries under `docs/qa`. Review those changes separately from source changes. The balance experiments are documented in the [v0.9.1 notes](docs/V091_STABILIZATION.md).
+
+## Earlier releases
+
+The following notes describe their respective versions. The current controls and setup are above.
 
 See [the v0.3.6 world and UI report](docs/V036_WORLD_AND_UI.md) for the ten-seed
 gallery, asset classification, campsite/cliff features, and browser validation.

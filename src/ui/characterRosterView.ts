@@ -4,7 +4,7 @@ import {startingStats} from '../playerStats';
 import {loadSave,SaveData,toggleFavorite} from '../save';
 import {TYPE_COLORS} from '../upgrades';
 import {actionButton,element,icon} from './dom';
-import {buildRoster,CHARACTER_RECORDS,CharacterSelection,evolutionFamily,filterRoster,ROSTER_REGIONS,RosterFilter,RosterMode,RosterRecord,RosterSort,rosterName,rosterRequirement,rosterState,STAT_CAPS} from './characterRoster';
+import {buildRoster,CHARACTER_RECORDS,CharacterSelection,evolutionPaths,filterRoster,ROSTER_REGIONS,RosterFilter,RosterMode,RosterRecord,RosterSort,rosterName,rosterRequirement,rosterState,STAT_CAPS} from './characterRoster';
 import type {Direction} from './menuInput';
 
 const number=(dex:number)=>String(dex).padStart(3,'0');
@@ -74,7 +74,7 @@ export class CharacterRosterView {
     const state=rosterState(record,this.save),known=state!=='undiscovered',name=rosterName(record,this.save),body=element('div','partner-detail__body');this.detail.dataset.dex=String(record.dex);this.detail.dataset.state=state;
     const header=element('div','partner-detail__header');header.append(element('span','eyebrow',this.mode==='pokedex'?`NATIONAL No. ${number(record.dex)}`:'Partner summary'));
     this.favoriteButton=actionButton('★',()=>{this.save=toggleFavorite(record.dex);this.renderRoster();if(this.favoriteButton&&!this.favoriteButton.disabled)this.favoriteButton.focus({preventScroll:true});else this.filterControl.focus();},'roster-favorite');this.favoriteButton.setAttribute('aria-label',`Favorite ${known?name:'Pokémon'}`);this.favoriteButton.setAttribute('aria-pressed',String((this.save.favoritePokemon??[]).includes(record.dex)));this.favoriteButton.disabled=!known;header.append(this.favoriteButton);this.detail.append(header);
-    const hero=element('div','partner-hero'),identity=element('div','partner-identity');identity.append(element('span',`partner-state partner-state--${state}`,state==='unlocked'?'UNLOCKED':state==='unavailable'?'NOT PLAYABLE':state==='locked'?'LOCKED':record.id?'UNDISCOVERED':'FUTURE SLOT'),element('h2','selected-pokemon-name',name));if(known)identity.append(types(record));hero.append(portrait(known?record:{...record,portrait:undefined},name,true),identity);body.append(hero);
+    const hero=element('div','partner-hero'),identity=element('div','partner-identity');identity.append(element('span',`partner-state partner-state--${state}`,state==='unlocked'?'UNLOCKED':state==='unavailable'?(record.combat?'EVOLUTION':'NOT PLAYABLE'):state==='locked'?'LOCKED':record.id?'UNDISCOVERED':'FUTURE SLOT'),element('h2','selected-pokemon-name',name));if(known)identity.append(types(record));hero.append(portrait(known?record:{...record,portrait:undefined},name,true),identity);body.append(hero);
     if(this.mode==='pokedex')this.renderSpeciesInfo(record,known,body);
     else if(known&&record.combat){
       const p=record.combat,stats=startingStats(p),list=element('dl','partner-stat-bars');
@@ -87,8 +87,15 @@ export class CharacterRosterView {
   private renderSpeciesInfo(record:RosterRecord,known:boolean,body:HTMLElement){
     if(!known){body.append(element('p','partner-unknown-info',record.id?'This species has not been discovered in your save.':'No field record is available for this species yet.'));return;}
     const notes=element('section','dex-species-notes');notes.append(element('h3','eyebrow','Species record'),element('p','',record.id?dexEntry(record.id):'Field notes are not available yet.'));
-    const family=element('section','dex-evolution-family');family.append(element('h3','eyebrow','Evolution family'));const chain=element('p');
-    chain.textContent=evolutionFamily(record.dex).map(dex=>{const relative=CHARACTER_RECORDS.find(record=>record.dex===dex);return `${number(dex)} ${relative&&rosterState(relative,this.save)!=='undiscovered'?relative.name:'???'}`;}).join(' → ');family.append(chain);body.append(notes,family);
+    const family=element('section','dex-evolution-family');family.append(element('h3','eyebrow','Evolution family'));
+    for(const path of evolutionPaths(record.dex)){
+      const chain=path.map(dex=>{
+        const relative=CHARACTER_RECORDS.find(entry=>entry.dex===dex);
+        return `${number(dex)} ${relative&&rosterState(relative,this.save)!=='undiscovered'?relative.name:'???'}`;
+      });
+      family.append(element('p','',chain.join(' → ')));
+    }
+    body.append(notes,family);
     if(record.combat){const stats=element('dl','dex-base-stats');stats.setAttribute('aria-label','Species base stats');for(const [key,label] of [['hp','HP'],['attack','ATK'],['defense','DEF'],['specialAttack','SP. ATK'],['specialDefense','SP. DEF'],['speed','SPD']] as const){const row=element('div');row.append(element('dt','',label),element('dd','',String(record.combat.stats[key])));stats.append(row);}body.append(stats);}
   }
   move(direction:Direction){

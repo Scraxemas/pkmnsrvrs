@@ -1,4 +1,5 @@
 import {test,expect,Page} from '@playwright/test';
+import {startCavern,approachBoundary} from './helpers/terrain';
 
 async function start(page:Page,seed?:number){
   const previous=await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game')?.state?.world?.seed);
@@ -36,7 +37,8 @@ test('ten-seed environment gallery and required feature demonstrations',async({p
   const destinations=await page.evaluate(()=>{
     const map=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.world;
     const find=(id:string)=>map.decorations.find((d:any)=>d.id===id);
-    return{campsite:map.features.camps[0],pond:map.features.ponds[0],cliff:map.features.cliffs[0],landRock:find('landRock'),waterRock:find('waterRock'),flowers:find('flowerPink'),grove:find('tree')};
+    return{campsite:map.features.camps[0],landRock:find('landRock'),flowers:find('flowerPink'),grove:find('tree'),reeds:find('reeds'),
+      hollow:map.landmarks.find((l:any)=>l.id==='pikachu-hollow'),nest:map.landmarks.find((l:any)=>l.id==='beedrill-nest')};
   });
   for(const [name,point] of Object.entries(destinations)){
     expect(point,`${name} exists`).toBeTruthy();await freezeCamera(page,point as {x:number;y:number});await page.screenshot({path:`test-results/screenshots/v036-feature-${name}.png`});
@@ -44,19 +46,28 @@ test('ten-seed environment gallery and required feature demonstrations',async({p
   const rockPixels=await page.evaluate(()=>{
     const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),source=s.textures.get('viridian-frlg/land_boulder').getSourceImage(),canvas=document.createElement('canvas');canvas.width=source.width;canvas.height=source.height;const c=canvas.getContext('2d')!;c.drawImage(source,0,0);const p=c.getImageData(0,0,canvas.width,canvas.height).data;let blue=0;for(let i=0;i<p.length;i+=4)if(p[i+3]&&p[i+2]>p[i]+20)blue++;return blue;
   });expect(rockPixels).toBe(0);
+  await startCavern(page);
+  for(const kind of ['cliff','water'] as const){
+    const edge=await approachBoundary(page,kind);
+    await freezeCamera(page,edge);
+    await page.screenshot({path:`test-results/screenshots/v036-feature-mtMoon-${kind}.png`});
+  }
 });
 
-test('cliff terrain blocks actual player movement',async({page})=>{
-  await page.goto('/?seed=1337');await expect(page.locator('#app canvas')).toBeVisible();await start(page,1337);
-  const edge=await page.evaluate(()=>{
-    const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),grid=s.state.world.terrain;
-    const i=grid.cells.findIndex((v:number,index:number)=>v===4&&index%grid.cols>1&&grid.cells[index-1]===0&&s.state.world.decorations.every((d:any)=>!d.solid||Math.hypot(d.x-(grid.originCol+(index%grid.cols)-.5)*32,d.y-(grid.originRow+Math.floor(index/grid.cols)+.5)*32)>80));
-    if(i<0)throw new Error('No clear cliff approach');const x=(grid.originCol+(i%grid.cols)-.5)*32,y=(grid.originRow+Math.floor(i/grid.cols)+.5)*32;
-    Object.assign(s.state.player,{x,y,vx:0,vy:0});s.previousPlayer={x,y};s.state.enemies=[];s.nextSpawn=Infinity;s.cameras.main.stopFollow();s.cameras.main.centerOn(x,y);s.syncWorldChunks(true);return{x,y};
-  });
-  await page.keyboard.down('d');await page.waitForTimeout(350);await page.keyboard.up('d');
-  const player=await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.player);
-  expect(player.x-edge.x).toBeLessThan(5);expect(player.x).toBeGreaterThanOrEqual(edge.x);
+test('cliff and water boundaries block actual player movement in Mt. Moon',async({page})=>{
+  await page.goto('/?seed=1337');await expect(page.locator('#app canvas')).toBeVisible();await startCavern(page);
+  for(const kind of ['cliff','water'] as const){
+    const edge=await approachBoundary(page,kind);
+    const started=await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.time);
+    await page.keyboard.down('d');
+    await page.waitForFunction(time=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.time>=time+.6,started);
+    await page.keyboard.up('d');
+    const player=await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.player);
+    // The player must actually approach the edge and stop within one tick of it.
+    expect(player.x,kind).toBeGreaterThan(edge.x+24);
+    expect(player.x+14,kind).toBeLessThanOrEqual(edge.boundary);
+    expect(player.y,kind).toBe(edge.y);
+  }
 });
 
 test('accelerated fixed-step run reaches a real Beedrill victory and persists it',async({page})=>{
@@ -75,6 +86,12 @@ test('accelerated fixed-step run reaches a real Beedrill victory and persists it
     if(status.choice){await page.keyboard.press('1');await page.waitForTimeout(190);}else await page.waitForTimeout(15);
   }
   expect(ended).toBe(true);
-  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('pokemon-survivors-save')!));expect(saved.lastRun.result).toBe('victory');expect(saved.unlockedStages).toContain('mtMoon');
+  const saves=await page.evaluate(()=>({
+    fast:JSON.parse(localStorage.getItem('pokemon-survivors-save-fast')!),
+    normal:localStorage.getItem('pokemon-survivors-save'),
+  }));
+  expect(saves.fast.lastRun).toMatchObject({result:'victory',stage:'viridian'});
+  expect(saves.fast.unlockedStages).toEqual(expect.arrayContaining(['pewterGym','mtMoon']));
+  expect(saves.normal).toBeNull();
   await page.screenshot({path:'test-results/screenshots/v036-complete-run-victory.png'});
 });

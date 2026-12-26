@@ -20,7 +20,7 @@ describe('v0.9.0 acquisition matrix',()=>{
   expect(Object.entries(KANTO_UNLOCKS).filter(([,r])=>r.kind==='start').map(([id])=>id)).toEqual(['bulbasaur','charmander','squirtle']);
  });
  it('every rule can actually be met in play',()=>{
-  const wild=new Set<string>([...FOREST_SPECIES,'pikachu',...KANTO_STAGES.flatMap(d=>[...d.waves.flat(),...d.elites])]);
+  const wild=new Set<string>([...FOREST_SPECIES,...KANTO_STAGES.flatMap(d=>[...d.waves.flat(),...d.elites])]);
   for(const [id,rule] of Object.entries(KANTO_UNLOCKS)){
    if(rule.kind==='clear')expect(rule.stage==='viridian'||!!stageDef(rule.stage),id).toBe(true);
    if(rule.kind==='defeat'){expect(ENEMIES[rule.species],id).toBeDefined();expect(wild.has(rule.species),`${id}: ${rule.species} never appears in the wild`).toBe(true);expect(rule.count).toBeGreaterThan(0);expect(rule.count).toBeLessThanOrEqual(100);}

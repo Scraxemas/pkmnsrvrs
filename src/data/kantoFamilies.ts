@@ -14,10 +14,15 @@ export interface KantoFamily {
  gains?:Readonly<Record<string,string>>;chains?:readonly (readonly string[])[];fusions?:readonly (readonly [string,string,string])[];
  /** Branching families list every possible final form after the base. */
  branches?:readonly string[];
+ /** The first move replaces the starter. The rest are specific to that branch's draft pool. */
+ branchMoves?:Readonly<Record<string,readonly [string,...string[]]>>;
 }
 const w=(text:string)=>text.split(/\s+/).filter(Boolean);
-type Options=Pick<KantoFamily,'gains'|'chains'|'fusions'|'branches'>&{final?:string};
-const family=(stages:string,archetype:string,signature:string,pool:string,options:Options={}):KantoFamily=>{const ids=w(stages);return{base:ids[0],stages:ids,archetype,signature:w(signature),pool:w(pool),...options,final:options.final?w(options.final):undefined};};
+type Options=Pick<KantoFamily,'gains'|'chains'|'fusions'|'branchMoves'>&{final?:string};
+const family=(stages:string,archetype:string,signature:string,pool:string,options:Options={}):KantoFamily=>{
+ const ids=w(stages),branches=options.branchMoves?Object.keys(options.branchMoves):undefined;
+ return{base:ids[0],stages:ids,archetype,signature:w(signature),pool:w(pool),...options,branches,final:options.final?w(options.final):undefined};
+};
 
 export const KANTO_FAMILIES:readonly KantoFamily[]=[
  // The three original starters keep their v0.5.0 definitions in content.ts; these rows only widen Charmander and Squirtle.
@@ -29,14 +34,14 @@ export const KANTO_FAMILIES:readonly KantoFamily[]=[
   {final:'skullBash flashCannon iceBeam',chains:[['waterGun','waterPulse','surf'],['bubble','bubbleBeam'],['rapidSpin','gyroBall'],['rapidSpin','iceSpinner'],['hydroPump','hydroCannon']],
    fusions:[['waterPulse','whirlpool','hydroPump'],['surf','rainDance','waterSpout'],['surf','mudShot','muddyWater'],['aquaRing','rainDance','lifeDew']]}),
  family('caterpie metapod butterfree','A fragile opening that turns into powders, sleep and strong special damage.','stringShot stringShot stringShot',
-  'tackle bugBite protect',{final:'confusion psybeam psychic sleepPowder stunSpore poisonPowder bugBuzz quiverDance silverWind airSlash signalBeam whirlwind',
+  'tackle bugBite protect stickyWeb',{final:'confusion psybeam psychic sleepPowder stunSpore poisonPowder bugBuzz quiverDance silverWind airSlash signalBeam whirlwind',
    gains:{metapod:'harden',butterfree:'gust'},chains:[['stringShot','infestation'],['confusion','psybeam']],fusions:[['sleepPowder','psychic','dreamEater'],['bugBuzz','quiverDance','pollenPuff']]}),
  family('weedle kakuna beedrill','Stacking poison, rapid jabs and piercing offense.','tackle tackle tackle',
   'poisonSting poisonPowder stringShot bugBite harden',{final:'twineedle furyAttack pinMissile poisonJab xScissor agility pursuit swordsDance toxicSpikes aerialAce drillPeck',
    gains:{kakuna:'harden'},chains:[['furyAttack','drillPeck'],['bugBite','xScissor']],fusions:[['pinMissile','toxicSpikes','crossPoison']]}),
  family('pidgey pidgeotto pidgeot','Mobility, wind and control of where the crowd stands.','gust gust airSlash',
   'tackle quickAttack sandAttack wingAttack whirlwind featherDance tailwind roost aerialAce airCutter',
-  {final:'hurricane braveBird skyAttack fly',chains:[['wingAttack','aerialAce']],fusions:[['whirlwind','tailwind','hurricane']]}),
+  {final:'hurricane braveBird skyAttack fly steelWing',chains:[['wingAttack','aerialAce']],fusions:[['whirlwind','tailwind','hurricane']]}),
  family('rattata raticate','Fast, cheap bites that add up.','quickAttack hyperFang','tackle tailWhip bite pursuit focusEnergy furySwipes doubleEdge swordsDance screech',
   {chains:[['bite','crunch'],['pursuit','suckerPunch']],fusions:[['furySwipes','crunch','superFang']]}),
  family('spearow fearow','A relentless diving pecker.','peck drillPeck','furyAttack leer pursuit aerialAce agility quickAttack wingAttack roost fly braveBird focusEnergy',
@@ -52,7 +57,7 @@ export const KANTO_FAMILIES:readonly KantoFamily[]=[
   {final:'earthPower sludgeBomb superFang bulldoze stomp',chains:[['poisonSting','poisonFang'],['bite','crunch'],['bulldoze','earthquake']],fusions:[['toxicSpikes','earthPower','sludgeWave']]}),
  family('nidoranM nidorino nidoking','A faster, sharper poison attacker built around its horn.','peck hornAttack megahorn','leer doubleKick poisonSting furyAttack focusEnergy poisonJab toxicSpikes',
   {final:'earthPower sludgeBomb megaKick bulldoze strength',chains:[['doubleKick','megaKick'],['poisonSting','poisonJab'],['bulldoze','earthquake']],fusions:[['poisonJab','earthPower','sludgeWave']]}),
- family('clefairy clefable','Unpredictable: Metronome, moonlight and odd special attacks.','pound pound','sing metronome defenseCurl minimize disarmingVoice moonlight charm sweetKiss cometPunch lightScreen calmMind bodySlam',
+ family('clefairy clefable','Unpredictable: Metronome, moonlight and odd special attacks.','pound pound','sing metronome defenseCurl minimize disarmingVoice moonlight charm sweetKiss cometPunch lightScreen calmMind bodySlam fairyWind',
   {final:'moonblast',chains:[['disarmingVoice','dazzlingGleam'],['cometPunch','megaPunch']],fusions:[['moonlight','dazzlingGleam','moonblast']]}),
  family('vulpix ninetales','Burns and curses many foes at once.','ember flamethrower','tailWhip quickAttack willOWisp confuseRay fireSpin hex heatWave fireBlast calmMind hypnosis darkPulse',
   {chains:[['flamethrower','fireBlast'],['confuseRay','hex']],fusions:[['willOWisp','hex','curse']]}),
@@ -92,7 +97,7 @@ export const KANTO_FAMILIES:readonly KantoFamily[]=[
   {chains:[['ember','flamethrower'],['flameWheel','flareBlitz']]}),
  family('slowpoke slowbro','Slow, very tough, and psychic.','tackle waterGun','confusion headbutt waterPulse psychic amnesia rest surf psybeam withdraw iceBeam',
   {chains:[['confusion','psybeam'],['waterPulse','surf']],fusions:[['amnesia','psychic','futureSight']]}),
- family('magnemite magneton','Steel bolts and locking fields.','thunderShock thunderbolt','supersonic sonicBoom thunderWave spark mirrorShot magnetBomb flashCannon discharge zapCannon screech lightScreen',
+ family('magnemite magneton','Steel bolts and locking fields.','thunderShock thunderbolt','supersonic sonicBoom thunderWave spark mirrorShot magnetBomb flashCannon discharge zapCannon screech lightScreen ironDefense',
   {chains:[['mirrorShot','flashCannon'],['spark','discharge']],fusions:[['thunderWave','discharge','zapCannon']]}),
  family('farfetchd','A duelist with a leek: precise slashes and swords dances.','peck','sandAttack leer furyAttack aerialAce swordsDance slashMove airCutter nightSlash airSlash braveBird agility leafBlade',
   {chains:[['furyAttack','slashMove','nightSlash'],['airCutter','airSlash']]}),
@@ -104,8 +109,8 @@ export const KANTO_FAMILIES:readonly KantoFamily[]=[
   {chains:[['smog','poisonGas'],['sludge','sludgeBomb','gunkShot']],fusions:[['toxic','sludgeBomb','sludgeWave']]}),
  family('shellder cloyster','A shell that fires spikes and ice.','tackle spikeCannon','withdraw supersonic iceShard clamp auroraBeam iceBeam protect toxicSpikes hydroPump rapidSpin icyWind',
   {chains:[['iceShard','iceBeam'],['rapidSpin','iceSpinner']]}),
- family('gastly haunter gengar','Odd movement, curses and spectral attacks.','lick lick shadowPunch','hypnosis confuseRay nightShade curse smog hex',
-  {final:'shadowBall darkPulse sludgeBomb phantomForce willOWisp shadowSneak',chains:[['nightShade','shadowBall'],['smog','poisonGas']],fusions:[['hypnosis','hex','dreamEater']]}),
+ family('gastly haunter gengar','Odd movement, curses and spectral attacks.','lick lick shadowPunch','hypnosis confuseRay nightShade curse smog hex ominousWind',
+  {final:'shadowBall darkPulse sludgeBomb phantomForce willOWisp shadowSneak shadowClaw',chains:[['nightShade','shadowBall'],['smog','poisonGas']],fusions:[['hypnosis','hex','dreamEater']]}),
  family('onix','A huge, slow body that charges and drops rocks.','rockThrow','tackle harden wrap screech rockTomb slam dig rockSlide ironTail sandstorm stoneEdge stealthRock dragonBreath',
   {chains:[['rockTomb','rockSlide','stoneEdge']]}),
  family('drowzee hypno','Sleep first, then feed.','pound headbutt','hypnosis confusion meditate poisonGas psybeam psychic futureSight calmMind barrier',
@@ -138,7 +143,7 @@ export const KANTO_FAMILIES:readonly KantoFamily[]=[
   {chains:[['bubble','bubbleBeam'],['twister','dragonPulse']]}),
  family('goldeen seaking','A horn that drills.','peck hornAttack','tailWhip supersonic waterPulse furyAttack waterfall aquaTail megahorn agility drillPeck',
   {chains:[['furyAttack','drillPeck'],['waterPulse','surf']]}),
- family('staryu starmie','Spinning gems, light and water.','tackle swift','harden waterGun rapidSpin recover psywave bubbleBeam powerGem lightScreen psychic hydroPump thunderbolt minimize',
+ family('staryu starmie','Spinning gems, light and water.','tackle swift','harden waterGun rapidSpin recover psywave bubbleBeam powerGem lightScreen psychic hydroPump thunderbolt minimize waterShuriken',
   {chains:[['rapidSpin','gyroBall'],['waterGun','waterPulse','surf']]}),
  family('mrMime','Walls and screens first, then psychic pressure from behind them.','confusion','barrier reflect lightScreen psychic meditate dazzlingGleam calmMind teleport magicalLeaf charm doubleKick',
   {chains:[['confusion','psybeam']],fusions:[['psychic','calmMind','futureSight']]}),
@@ -160,7 +165,11 @@ export const KANTO_FAMILIES:readonly KantoFamily[]=[
   {chains:[['waterPulse','surf'],['iceShard','iceBeam']],fusions:[['iceBeam','mist','sheerCold']]}),
  family('ditto','Transformation: it fights with whatever it meets, so its build is ranks, items and positioning.','transform','pound recover protect helpingHand',{}),
  family('eevee','Flexible, with three evolutions to specialise into.','tackle','tailWhip sandAttack quickAttack bite swift helpingHand takeDown charm doubleEdge',
-  {branches:['vaporeon','jolteon','flareon'],chains:[['bite','crunch']]}),
+  {branchMoves:{
+   vaporeon:['waterGun','scald','aquaRing','surf'],
+   jolteon:['thunderShock','thunderWave','discharge','thunderbolt'],
+   flareon:['fireFang','flameWheel','firePunch','flareBlitz'],
+  },chains:[['bite','crunch']]}),
  family('porygon','A program that sharpens itself.','tackle','conversion sharpen psybeam agility recover magnetBomb signalBeam triAttack thunderWave discharge hyperBeam',
   {chains:[['psybeam','signalBeam']],fusions:[['thunderWave','discharge','zapCannon']]}),
  family('omanyte omastar','An ancient shell with spikes and brine.','waterGun spikeCannon','withdraw bite mudShot rollout brine protect ancientPower rockBlast hydroPump iceBeam',
@@ -193,17 +202,25 @@ export const KANTO_MOVE_CHAINS=KANTO_FAMILIES.flatMap(entry=>{
  const members=familyMembers(entry),signature=distinct(entry.signature),own=['bulbasaur','charmander','squirtle'].includes(entry.base);
  return[
   ...(signature.length>1&&!own?[{id:`${entry.base}-signature`,kind:'signature' as const,family:members,stages:signature,requiredRank:0,independentAncestors:false}]:[]),
+  ...Object.entries(entry.branchMoves??{}).map(([branch,[move]])=>({
+   id:`${branch}-signature`,kind:'signature' as const,family:[branch],stages:[...signature,move],requiredRank:0,independentAncestors:false,
+  })),
   ...(entry.chains??[]).map(stages=>({id:`${entry.base}:${stages.join('>')}`,kind:'upgrade' as const,family:members,stages,requiredRank:5,independentAncestors:false})),
  ];
 });
 export const KANTO_MOVE_FUSIONS=KANTO_FAMILIES.flatMap(entry=>(entry.fusions??[]).map(([a,b,result])=>({id:`${entry.base}:${result}`,ingredients:[a,b] as const,result,requiredRank:5,family:familyMembers(entry),rarity:'rare' as const})));
 /** Starter-slot transformations when a family member evolves and its signature move changes. */
-export const KANTO_MOVE_EVOLUTIONS=KANTO_FAMILIES.filter(entry=>!['bulbasaur','charmander','squirtle'].includes(entry.base)).flatMap(entry=>entry.stages.slice(1).flatMap((to,index)=>entry.signature[index]!==entry.signature[index+1]?[{fromSpecies:entry.stages[index],toSpecies:to,fromMove:entry.signature[index],toMove:entry.signature[index+1]}]:[]));
+export const KANTO_MOVE_EVOLUTIONS=KANTO_FAMILIES.filter(entry=>!['bulbasaur','charmander','squirtle'].includes(entry.base)).flatMap(entry=>[
+ ...entry.stages.slice(1).flatMap((to,index)=>entry.signature[index]!==entry.signature[index+1]?[{fromSpecies:entry.stages[index],toSpecies:to,fromMove:entry.signature[index],toMove:entry.signature[index+1]}]:[]),
+ ...Object.entries(entry.branchMoves??{}).map(([toSpecies,[toMove]])=>({
+  fromSpecies:entry.stages[entry.stages.length-1],toSpecies,fromMove:entry.signature[entry.signature.length-1],toMove,
+ })),
+]);
 /** The moves a member can ever hold: its signature so far, the pool, final-stage extras, gains, chain stages and fusion results. */
 export function familyLearnset(entry:KantoFamily,species:string):string[]{
  const stage=entry.stages.indexOf(species),last=stage===entry.stages.length-1||!!entry.branches?.includes(species),reached=stage<0?entry.stages.length-1:stage;
  const gains=Object.entries(entry.gains??{}).filter(([member])=>entry.stages.indexOf(member)<=reached).map(([,move])=>move);
- const ids=[...entry.signature.slice(0,reached+1),...entry.pool,...(last?entry.final??[]:[]),...gains];
+ const ids=[...entry.signature.slice(0,reached+1),...entry.pool,...(last?entry.final??[]:[]),...gains,...(entry.branchMoves?.[species]??[])];
  for(let pass=0;pass<3;pass++){
   for(const chain of entry.chains??[])if(ids.includes(chain[0]))ids.push(...chain);
   for(const [a,b,result] of entry.fusions??[])if(ids.includes(a)&&ids.includes(b))ids.push(result);

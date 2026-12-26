@@ -36,7 +36,7 @@ export class ItemHud {
    }).setOrigin(1);
    const container=scene.add.container(layout.items.x+index*(SLOT+GAP),layout.items.y,[frame,image,rank])
     .setDepth(20010).setScrollFactor(0).setName('held-item-slot-'+(index+1)).setSize(SLOT,SLOT);
-   const hit=scene.add.zone(0,0,SLOT,SLOT).setOrigin(0).setInteractive();
+   const hit=scene.add.zone(0,0,SLOT,SLOT).setOrigin(0).setScrollFactor(0).setInteractive();
    container.add(hit);
    hit.on('pointerover',(pointer:Phaser.Input.Pointer)=>{if(!pointer.wasTouch)this.showDetail(index);});
    hit.on('pointerout',()=>this.hideDetail());
@@ -56,6 +56,7 @@ export class ItemHud {
   const description=id?ITEMS[id].name+'\n'+ITEMS[id].description:'Empty held-item slot · Acquire items from level-ups or Poké Balls';
   this.tooltip.setPosition(Math.min(slot.container.x,this.scene.scale.width-338),170).setText(description).setVisible(true);
  }
+ get detailVisible(){return this.tooltip.visible;}
  hideDetail(){this.cancelPress();this.tooltip.setVisible(false);}
  update(state:SimState,reduced:boolean){
   this.slots.forEach((slot,index)=>{

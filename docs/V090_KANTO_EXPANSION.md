@@ -43,9 +43,8 @@ fails if a catalogue no longer matches the data.
   explode) chosen for the species, not assigned in bulk.
 - Each family has its own signature move per stage, draft pool, final-stage moves, upgrade chains and
   fusions (`src/data/kantoFamilies.ts`).
-- Evolution: level, stone (offered as a level-up choice), branching (Eevee; Gloom; Poliwhirl; Slowpoke)
-  and trade evolutions replaced by a level. Evolving now keeps the max HP the run has earned; the old
-  reset is gone.
+- Level and stone evolutions preserve earned max HP. Eevee is the only family with multiple stone
+  targets in this data set. Trade evolutions use a level requirement.
 - A partner whose starting move does no damage also starts with one damaging move: Caterpie (String
   Shot + Tackle), Abra (Teleport + Confusion, borrowed from Kadabra), Ditto (Transform + Pound). Without
   this they could not defeat anything; the balance runs found it.
@@ -65,7 +64,7 @@ fails if a catalogue no longer matches the data.
 ### Campaign and rewards
 
 - The main route opens one stop at a time; side stops open from their parent. Clears award partners,
-  one Technical Machine per stage and the eight badges.
+  25 Technical Machines and the eight badges. Six more machines come from research and one from the forest cache.
 - The Mt. Moon Fossil Chamber and the Mansion Secret Laboratory are absent from the map until their
   entrance is found during a run of the parent stage.
 - Legendary birds: clear Seafoam Islands, Power Plant, Mt. Ember. Mewtwo: clear Cerulean Cave (tier 12).

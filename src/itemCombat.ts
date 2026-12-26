@@ -5,7 +5,7 @@ import {seededRoll} from './random';
 import type {Entity,SimState} from './simulation';
 import {moveGuardFactor,moveOffenseFactor} from './combatRuntime';
 
-export interface ItemRuntime {sashUsed:boolean;bandReadyAt:number;graceUntil:number;bellReadyAt:number;helmetReadyAt:number;orbReadyAt:number;healFeedbackAt:number;}
+export interface ItemRuntime {contactAt?:number;contactCount?:number;projectileHitAt?:number;sashUsed:boolean;bandReadyAt:number;graceUntil:number;bellReadyAt:number;helmetReadyAt:number;orbReadyAt:number;healFeedbackAt:number;}
 export const freshItemRuntime=():ItemRuntime=>({sashUsed:false,bandReadyAt:0,graceUntil:0,bellReadyAt:0,helmetReadyAt:0,orbReadyAt:0,healFeedbackAt:-1});
 export type FeedbackKind='heal'|'reflect'|'protect'|'stagger'|'recoil'|'magnet';
 export interface ItemFeedback {kind:FeedbackKind;x:number;y:number;value:number;source?:string;}
@@ -17,6 +17,22 @@ export function restoreHp(state:SimState,amount:number,source:string){
 /** Shared damage entry for contacts, projectiles, poison and visible ground hazards. */
 export function hurtPlayer(state:SimState,amount:number,source:DamageSource,mods:ItemModifiers,attacker?:Entity){
   if(state.hp<=0||state.time<state.itemRuntime.graceUntil)return 0;
+  // Bounded maps can stack bodies and volleys in a narrow passage. Keep two
+  // concurrent contacts and a 250 ms projectile window. Boss attacks, burn
+  // zones and the original streaming forest keep their independent rules.
+  if(state.stage&&!state.bossSpawned){
+    const r=state.itemRuntime;
+    if(source==='contact'){
+      if(r.contactAt!==state.time){r.contactAt=state.time;r.contactCount=0;}
+      if((r.contactCount??0)>=2)return 0;
+      r.contactCount=(r.contactCount??0)+1;
+      // A level-one partner needs time to draft coverage against resistant residents.
+      amount*=.4+.6*Math.min(1,state.time/120);
+    }else if(source==='ranged'||source==='powderProjectile'){
+      if(state.time-(r.projectileHitAt??-Infinity)<.25)return 0;
+      r.projectileHitAt=state.time;
+    }
+  }
   let damage=amount*moveGuardFactor(state);
   if(attacker?.statuses.some(status=>status.kind==='weaken'&&status.remaining>0))damage*=.75;
   if(attacker?.statuses.some(status=>status.kind==='worried'&&status.remaining>0))damage*=.85;

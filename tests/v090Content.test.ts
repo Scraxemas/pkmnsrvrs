@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {existsSync} from 'node:fs';
-import {ENEMIES,MOVES,POKEMON,SPRITE_FRAMES,TYPES} from '../src/content';
+import {ENEMIES,MOVES,POKEMON,SPRITE_FRAMES,TYPES,VIRIDIAN_BOSS} from '../src/content';
 import {KANTO_SPECIES} from '../src/data/kantoSpecies';
 import {KANTO_FAMILIES,familyMembers,kantoFamilyOf} from '../src/data/kantoFamilies';
 import {KANTO_MOVES,KANTO_COMBAT_PROFILES,KANTO_VFX_PROFILES,METRONOME_POOL} from '../src/data/kantoMoves';
@@ -40,7 +40,8 @@ describe('v0.9.0 Kanto species registry',()=>{
   expect(POKEMON.bulbasaur).toMatchObject({speed:170,startingMove:'vineWhip',evolvesTo:'ivysaur',evolutionLevel:16});
   expect(POKEMON.charizard).toMatchObject({speed:205,startingMove:'dragonClaw'});expect(POKEMON.squirtle).toMatchObject({speed:155,startingMove:'tackle'});
   expect(POKEMON.weedle).toMatchObject({startingMove:'tackle',evolutionLevel:7});
-  expect(ENEMIES.caterpie).toMatchObject({hp:34,speed:42,behavior:'pursue',xp:5});expect(ENEMIES.beedrill).toMatchObject({hp:1400,behavior:'charge'});
+  // v0.9.1 keeps the guardian separate from ordinary wild Beedrill.
+  expect(ENEMIES.caterpie).toMatchObject({hp:34,speed:42,behavior:'pursue',xp:5});expect(VIRIDIAN_BOSS).toMatchObject({id:'beedrill',hp:1400,behavior:'charge'});
  });
  it('makes species differ: wild durability, speed and roles are spread, not copied',()=>{
   const wild=KANTO_SPECIES.map(s=>ENEMIES[s.id]);
@@ -85,7 +86,7 @@ describe('v0.9.0 shared move registry',()=>{
  });
  it('resolves every family reference: signatures, pools, gains, chains and fusions',()=>{
   for(const family of KANTO_FAMILIES){
-   const ids=[...family.signature,...family.pool,...(family.final??[]),...Object.values(family.gains??{}),...(family.chains??[]).flat(),...(family.fusions??[]).flat()];
+   const ids=[...family.signature,...family.pool,...(family.final??[]),...Object.values(family.gains??{}),...Object.values(family.branchMoves??{}).flat(),...(family.chains??[]).flat(),...(family.fusions??[]).flat()];
    for(const id of ids)expect(MOVES[id],`${family.base}: ${id}`).toBeTruthy();
    for(const member of familyMembers(family))for(const [a,b,result] of family.fusions??[])if(POKEMON[member].learnset.includes(result)){expect(POKEMON[member].learnset,`${member} ${result}`).toContain(a);expect(POKEMON[member].learnset).toContain(b);}
    expect(new Set(ids).size,`${family.base} needs build variety`).toBeGreaterThanOrEqual(family.base==='ditto'?4:9);

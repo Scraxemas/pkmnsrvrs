@@ -6,7 +6,7 @@ import {moveDamage,restoreHp,staggerEnemy,successfulMove} from './itemCombat';
 import {moveRankStats} from './moveEffects';
 import {seededRoll} from './random';
 import {collides} from './worldgen';
-import {bodyExtent} from './hitboxes';
+import {bodyExtent,bodyRadius} from './hitboxes';
 import {BuffKind,buffStrength,grantMoveBuff,spendHealingBudget} from './combatRuntime';
 import {isPlayerProjectileMove,launchPlayerProjectiles,type PlayerProjectile} from './playerProjectiles';
 
@@ -17,7 +17,7 @@ export interface MoveCombatProfile {pattern:CombatPattern;effect?:EnemyDebuffKin
 /** Composable mechanics, independent of species/learnsets and of the visual registry. */
 export const MOVE_COMBAT_PROFILES:Readonly<Record<string,MoveCombatProfile>>={
  ...KANTO_COMBAT_PROFILES,
- vineWhip:{pattern:'line',radius:24},powerWhip:{pattern:'line',targets:3,radius:34},
+ vineWhip:{pattern:'line',radius:24},powerWhip:{pattern:'line',targets:3,radius:34,healFlat:1},
  magicalLeaf:{pattern:'homing',targets:3},leafStorm:{pattern:'cyclone',targets:20,recoverySeconds:2},
  bulletSeed:{pattern:'multishot',targets:3,strikes:3},seedBomb:{pattern:'explosion',radius:56,targets:12},
  acidSpray:{pattern:'line',effect:'defenseBreak',duration:4,targets:3,radius:22},
@@ -54,7 +54,8 @@ const distance=(a:{x:number;y:number},b:{x:number;y:number})=>Math.hypot(a.x-b.x
 /** Profiles set a base target budget; count upgrades still add real targets. */
 export function combatTargetLimit(move:MoveDef,rank:number,multicast=0){
  const profile=MOVE_COMBAT_PROFILES[move.id],fx=moveRankStats(move,rank),firstCount=move.ranks[0]?.count??1;
- let count=profile?.targets===undefined?(move.kind==='piercing'?fx.pierce:fx.count):profile.targets+Math.max(0,fx.count-firstCount);
+ // Piercing attacks spend the rank's pierce budget, including instant beams.
+ let count=move.kind==='piercing'?fx.pierce:profile?.targets===undefined?fx.count:profile.targets+Math.max(0,fx.count-firstCount);
  if(move.kind==='cloud')count=Math.max(count,fx.targetCount);
  if(profile?.pattern==='multishot')count=Math.max(profile.strikes??1,fx.count);
  return Math.min(24,Math.max(1,Math.round(count+multicast*.5)));
@@ -168,25 +169,65 @@ export function resolveProfileProjectileImpact(state:SimState,projectile:PlayerP
  Object.assign(event,{x,y,tx:x,ty:y,critical:result.critical,animationEligible:false,projectileIds:[projectile.id],contact:end??'enemy'});return event;
 }
 
+// Both equipped and copied moves use the same activation and projectile paths.
+function applyStatus(e:Entity,kind:Status['kind'],power:number,duration:number){const old=e.statuses.find(s=>s.kind===kind);if(old){old.remaining=Math.max(old.remaining,duration);old.sourcePower=Math.max(old.sourcePower,power);}else e.statuses.push({kind,remaining:duration,tick:0,sourcePower:power});}
+export function activate(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers):AttackEvent|undefined {
+ if(state.hp<=0)return;
+ if(MOVE_COMBAT_PROFILES[move.id])return activateProfileMove(state,slot,move,mods);
+ const fx=moveRankStats(move,slot.rank),range=fx.rangeUnits*state.rangeBonus*(1+(state.masteries.expansion??0)*.12),candidates=state.enemies.filter(e=>e.hp>0&&Math.hypot(e.x-state.player.x,e.y-state.player.y)<=range).sort((a,b)=>Math.hypot(a.x-state.player.x,a.y-state.player.y)-Math.hypot(b.x-state.player.x,b.y-state.player.y));if(!candidates.length)return;
+ const limit=move.kind==='cloud'?fx.targetCount:8;let count=Math.max(1,Math.round((move.kind==='piercing'?fx.pierce:fx.count)+(state.masteries.multicast??0)*.5));if(move.kind==='spin'||move.kind==='cloud')count=candidates.length;
+ const primary=candidates[0],dx=primary.x-state.player.x,dy=primary.y-state.player.y,length=Math.hypot(dx,dy)||1;
+ const aiming=move.kind==='piercing'?candidates.filter(e=>((e.x-state.player.x)*dx+(e.y-state.player.y)*dy)/length>=0&&Math.abs((e.x-state.player.x)*dy-(e.y-state.player.y)*dx)/length<=mods.impact+bodyRadius(e)):candidates;
+ const targets=aiming.slice(0,Math.min(count,limit));
+ if(mods.impact>8&&['projectile','piercing','spread','fixed'].includes(move.kind)){
+  const primary=targets[0],dx=primary.x-state.player.x,dy=primary.y-state.player.y,length=Math.hypot(dx,dy)||1;
+  for(const candidate of candidates){if(targets.length>=8)break;if(targets.includes(candidate))continue;const along=((candidate.x-state.player.x)*dx+(candidate.y-state.player.y)*dy)/length,cross=Math.abs((candidate.x-state.player.x)*dy-(candidate.y-state.player.y)*dx)/length;
+   if(targets.some(target=>Math.hypot(candidate.x-target.x,candidate.y-target.y)<=mods.impact+bodyRadius(candidate))||(move.kind==='piercing'&&along>=0&&cross<=mods.impact+bodyRadius(candidate)))targets.push(candidate);
+  }
+ }
+ if(isPlayerProjectileMove(move.id))return launchPlayerProjectiles(state,slot,move,targets,range,{count:Math.min(count,limit)});
+ let dealt=0,critical=false,applied=false;
+ for(const target of targets){
+  if(move.damageClass!=='Status'||move.kind==='drain'){const hit=moveDamage(state,move,target,slot.rank,mods),amount=hit.amount*(move.kind==='spin'?fx.count:1);target.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,target,mods);if(move.kind==='drain')restoreHp(state,move.power*(1+mods.drain),'bigRoot');}
+  if(move.status&&seededRoll(state)<fx.statusChance){applied=true;applyStatus(target,move.status,moveDamage(state,{...move,damageClass:'Special'},target,slot.rank,mods,true).amount,fx.statusSeconds*(1+mods.duration));}
+  if(move.kind==='charge'||move.kind==='piercing'||move.kind==='spin'){const dx=target.x-state.player.x,dy=target.y-state.player.y,d=Math.hypot(dx,dy)||1,push=move.kind==='spin'?18:10,nx=target.x+dx/d*push,ny=target.y+dy/d*push;if(!collides(state.world,nx,ny,14)){target.x=nx;target.y=ny;}}
+ }
+ successfulMove(state,mods,dealt>0,applied);const target=targets[0];return{id:++state.eventId,moveId:move.id,kind:move.kind,type:move.type,x:state.player.x,y:state.player.y,tx:target.x,ty:target.y,radius:range,hits:targets.map(e=>e.id),impacts:targets.map(e=>({x:e.x,y:e.y})),damage:dealt,critical,phase:'fire',animationEligible:move.damageClass!=='Status',signature:!!slot.starter||move.id===state.pokemon.startingMove};
+}
+export function resolveLegacyProjectileImpact(state:SimState,p:PlayerProjectile,target:Entity,x:number,y:number,mods:ItemModifiers):AttackEvent {
+ const move=MOVES[p.moveId],fx=moveRankStats(move,p.rank),targets=[target];
+ if(mods.impact>8)targets.push(...state.enemies.filter(e=>e!==target&&e.hp>0&&Math.hypot(e.x-target.x,e.y-target.y)<=mods.impact+bodyRadius(e)).sort((a,b)=>a.id-b.id).slice(0,7));
+ let dealt=0,critical=false,applied=false;
+ for(const victim of targets){
+  if(victim.hp<=0)continue;
+  const hit=moveDamage(state,move,victim,p.rank,mods),amount=hit.amount*p.damageScale;victim.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,victim,mods);
+  if(move.status&&seededRoll(state)<fx.statusChance){applied=true;applyStatus(victim,move.status,moveDamage(state,{...move,damageClass:'Special'},victim,p.rank,mods,true).amount,fx.statusSeconds*(1+mods.duration));}
+ }
+ successfulMove(state,mods,dealt>0,applied);
+ return{id:++state.eventId,moveId:move.id,kind:move.kind,type:move.type,x,y,tx:x,ty:y,radius:p.radius,hits:targets.map(e=>e.id),impacts:targets.map(e=>({x:e.x,y:e.y})),damage:dealt,critical,phase:'impact',animationEligible:false,signature:p.signature,projectileIds:[p.id],contact:'enemy'};
+}
+
 /** Called only by a real ready activation, never by the visual renderer. */
-export function activateProfileMove(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers,releasing=false,aim?:{x:number;y:number}):AttackEvent|undefined{
+export function activateProfileMove(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers,releasing=false,aim?:{x:number;y:number},copiedBy?:string):AttackEvent|undefined{
  const profile=MOVE_COMBAT_PROFILES[move.id];if(!profile)return;
  if(move.id==='metronome'||move.id==='transform'){
   // Both call another registered move at this slot's rank. The choice uses the simulation RNG, so replays match.
   const nearest=state.enemies.filter(enemy=>enemy.hp>0).sort((a,b)=>distance(a,state.player)-distance(b,state.player)||a.id-b.id)[0];
   const called=move.id==='metronome'?METRONOME_POOL[Math.min(METRONOME_POOL.length-1,Math.floor(seededRoll(state)*METRONOME_POOL.length))]:nearest&&POKEMON[nearest.species]?.startingMove;
-  const calledMove=called&&MOVE_COMBAT_PROFILES[called]?MOVES[called]:MOVES.tackle;if(calledMove.id===move.id||!nearest)return;
-  const proxy:MoveSlot={id:calledMove.id,rank:slot.rank,evolutionPower:slot.evolutionPower};
-  return MOVE_COMBAT_PROFILES[calledMove.id]?activateProfileMove(state,proxy,calledMove,mods,false,aim):undefined;
+  if(!nearest||!called||!MOVES[called]||called===move.id)return;
+  const proxy:MoveSlot={id:called,rank:slot.rank,starter:slot.starter,evolutionPower:slot.evolutionPower};
+  return MOVE_COMBAT_PROFILES[called]
+   ?activateProfileMove(state,proxy,MOVES[called],mods,false,aim,move.id)
+   :activate(state,proxy,MOVES[called],mods);
  }
  const origin={x:state.player.x,y:state.player.y};
  const fx=moveRankStats(move,slot.rank),range=fx.rangeUnits*state.rangeBonus*(1+(state.masteries.expansion??0)*.12);
  const targets=targetsFor(state,profile,move,slot.rank,range,mods,aim);
  if(profile.pattern!=='support'&&!targets.length){if(releasing&&aim){const event=eventFor(state,slot,move,range,[]);event.tx=aim.x;event.ty=aim.y;event.animationEligible=false;return event;}return;}
  if(profile.chargeSeconds&&!releasing){
-  if(state.combatRuntime.charges.some(charge=>charge.moveId===move.id))return;
+  if(state.combatRuntime.charges.some(charge=>charge.moveId===move.id&&charge.copiedBy===copiedBy))return;
   if(state.combatRuntime.charges.length>=5)return;
-  const target=targets[0];state.combatRuntime.charges.push({moveId:move.id,rank:slot.rank,fireAt:state.time+profile.chargeSeconds*(1-buffStrength(state,'sunlight')),tx:target.x,ty:target.y,signature:!!slot.starter});
+  const target=targets[0];state.combatRuntime.charges.push({moveId:move.id,rank:slot.rank,fireAt:state.time+profile.chargeSeconds*(1-buffStrength(state,'sunlight')),tx:target.x,ty:target.y,signature:!!slot.starter,copiedBy});
   const event=eventFor(state,slot,move,range,targets,0,'charge');event.hits=[];event.animationEligible=true;return event;
  }
  if(profile.support)grantMoveBuff(state,profile.support,move.id,(profile.strength??.1)+slot.rank*.015,(profile.duration??3)*fx.duration);
@@ -225,12 +266,28 @@ export function stepMoveRuntime(state:SimState,dt:number,mods:ItemModifiers){
   }
   const targets=state.enemies.filter(enemy=>enemy.hp>0&&distance(enemy,zone)<=zone.radius+bodyExtent(enemy)).slice(0,24);let damage=0;
   const zoneMove=move.damageClass==='Status'?{...move,damageClass:'Special' as const,power:Math.max(move.power,20)}:move,zoneEffect=MOVE_COMBAT_PROFILES[zone.moveId]?.effect;
-  for(const target of targets){if(zone.kind==='poison')applyEnemyStatus(state,target,'poison',zone.strength,Math.min(4,zone.remaining+1)*(1+mods.duration));else{const amount=moveDamage(state,zoneMove,target,zone.rank,mods).amount*.22;target.hp-=amount;damage+=amount;if(zoneEffect&&(zone.kind==='hazard'||zone.kind==='storm'))applyEnemyStatus(state,target,zoneEffect,amount,1.2*(1+mods.duration));}}
+  for(const target of targets){
+   if(zone.kind==='poison'){
+    applyEnemyStatus(state,target,'poison',zone.strength,Math.min(4,zone.remaining+1)*(1+mods.duration));
+    if(zoneEffect&&zoneEffect!=='poison')applyEnemyStatus(state,target,zoneEffect,zone.strength,1.2*(1+mods.duration));
+   }else{
+    const amount=moveDamage(state,zoneMove,target,zone.rank,mods).amount*.22;
+    target.hp-=amount;damage+=amount;
+    if(zoneEffect&&(zone.kind==='hazard'||zone.kind==='storm'))applyEnemyStatus(state,target,zoneEffect,amount,1.2*(1+mods.duration));
+   }
+  }
   if(targets.length){const event=eventFor(state,{id:move.id,rank:zone.rank},move,zone.radius,targets,damage,'pulse');event.x=zone.x;event.y=zone.y;state.attacks.push(event);}
  }
  runtime.terrains=runtime.terrains.filter(zone=>zone.remaining>0);
  const ready=runtime.charges.filter(charge=>charge.fireAt<=state.time);runtime.charges=runtime.charges.filter(charge=>charge.fireAt>state.time);
- for(const charge of ready){const slot=state.moveSlots.find(slot=>slot.id===charge.moveId);if(!slot)continue;const event=activateProfileMove(state,slot,MOVES[charge.moveId],mods,true,{x:charge.tx,y:charge.ty});if(event)state.attacks.push(event);}
+ for(const charge of ready){
+  const owner=state.moveSlots.find(slot=>slot.id===(charge.copiedBy??charge.moveId));
+  if(!owner)continue;
+  // A copied attack is released at the copied rank even if Transform ranks up mid-charge.
+  const slot=charge.copiedBy?{id:charge.moveId,rank:charge.rank,starter:charge.signature}:owner;
+  const event=activateProfileMove(state,slot,MOVES[charge.moveId],mods,true,{x:charge.tx,y:charge.ty});
+  if(event)state.attacks.push(event);
+ }
 }
 
 export function stepEnemyMoveStatuses(state:SimState,enemy:Entity,dt:number,mods:ItemModifiers){
