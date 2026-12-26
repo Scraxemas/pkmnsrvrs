@@ -61,13 +61,17 @@ test('canopy setting Off removes all shadow objects but keeps the same terrain a
  mkdirSync('test-results/v072-canopy-gallery',{recursive:true});
  await page.goto('/?seed=1337');
  await page.waitForFunction(()=>(window as any).__POKEMON_SURVIVORS__);
+ // Change preferences through Settings so an active run never sees a foreign profile.
  const read=async(level:'off'|'standard')=>{
-  return page.evaluate((lvl)=>{
-   const game=(window as any).__POKEMON_SURVIVORS__,save=JSON.parse(localStorage.getItem('pokemon-survivors-save')||'{"version":2}');
-   save.settings={...save.settings,canopyIntensity:lvl};localStorage.setItem('pokemon-survivors-save',JSON.stringify(save));
-   game.scene.stop('game');game.scene.start('game',{pokemon:'charmander',seed:1337});
-   return lvl;
-  },level);
+  await page.evaluate(()=>{
+   const scene=(window as any).__POKEMON_SURVIVORS__.scene;
+   scene.stop('game');scene.start('settings');
+  });
+  const canopy=page.getByRole('button',{name:'Forest canopy intensity'});
+  await expect(canopy).toBeVisible();
+  for(let n=0;n<3&&!(await canopy.innerText()).includes(level.toUpperCase());n++)await canopy.click();
+  await expect(canopy).toContainText(level.toUpperCase());
+  await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'charmander',seed:1337}));
  };
  await read('off');
  await page.waitForFunction(()=>((window as any).__POKEMON_SURVIVORS__.scene.getScene('game')?.state?.time??0)>.2);

@@ -171,3 +171,22 @@
   .roster-portrait--large { width: 80px; height: 80px; }
   .partner-stat-bars { grid-template-columns: 1fr; }
 }
+
+/* Keep confirmation and Back available while the player inspects a long roster. */
+@media (max-width: 760px), (max-height: 650px) {
+  .frontend--pokemon .frontend-footer {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    background: var(--ui-background);
+    border-top: 1px solid var(--ui-border);
+  }
+  .frontend--pokemon .roster-help { display: none; }
+}
+@media (max-height: 520px) {
+  .frontend[data-roster-mode] .frontend-shell { padding: 8px 0; gap: 8px; }
+  .frontend[data-roster-mode] .page-header .eyebrow, .roster-help { display: none; }
+  .frontend[data-roster-mode] .page-header h1 { margin: 0; font-size: 18px; }
+  .frontend[data-roster-mode] .page-content { gap: 8px; }
+  .roster-grid { max-height: clamp(120px, calc(100dvh - 215px), 250px); }
+}

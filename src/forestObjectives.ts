@@ -1,4 +1,12 @@
 import type {StageMap} from './worldgen';
+import {facingFromVector} from './direction';
+
+/** Keep the direction beside the health bar while the guardian is out of view. */
+export function forestGuardianBearing(player:{x:number;y:number},boss:{x:number;y:number},view:{contains(x:number,y:number):boolean}){
+ if(view.contains(boss.x,boss.y))return '';
+ return ' · '+facingFromVector(boss.x-player.x,boss.y-player.y).toUpperCase();
+}
+
 /** Only nearby optional discoveries are hinted at; no forced route or boss destination. */
 export function forestObjectiveText(map:StageMap,player:{x:number;y:number},bossStarted=false){
  if(bossStarted)return '';

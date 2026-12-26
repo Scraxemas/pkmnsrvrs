@@ -60,11 +60,13 @@ test('combat feedback is pooled, capped, retires fully and never changes the sim
   s.state.time=700;s.state.moveSlots=['razorLeaf','seedBomb','petalBlizzard','sludgeBomb'].map((id:string)=>({id,rank:5,nextAttackAt:s.state.time+.01}));
   // Research progress lives outside the simulation state (scene counters plus the saved profile) and
   // feeds discovered TMs back into it, so each fight must also start from the same profile.
-  (window as any).__V080_START__={state:structuredClone(s.state),profile:Object.fromEntries(Object.entries(localStorage)),researchBase:{...s.researchBase}};
+  (window as any).__V080_START__={state:structuredClone(s.state),profile:(await import('/src/save.ts' as string)).loadSave(),researchBase:{...s.researchBase}};
  });
  const fight=(reducedMotion:boolean)=>page.evaluate(async reducedMotion=>{
    const sim=await import('/src/simulation.ts' as string),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
-   const start=(window as any).__V080_START__;localStorage.clear();for(const [k,v] of Object.entries(start.profile))localStorage.setItem(k,v as string);
+   const start=(window as any).__V080_START__,saves=await import('/src/save.ts' as string);
+   // Restore this test's own checkpoint through the writer so the run keeps its revision.
+   if(!saves.writeSave(start.profile)||saves.saveWarning())throw Error('Could not restore combat fixture');
    s.state=structuredClone(start.state);s.sessionDefeats={};s.sessionBalls=0;s.researchBase={...start.researchBase};s.preferences.reducedMotion=reducedMotion;s.previousEnemies.clear();s.syncViews(1);s.feedback.update(s.state.time+10);
    let peak=0,peakNumbers=0,shots=0;const before=s.state.defeated;
    for(let i=0;i<150;i++){s.state.hp=s.state.maxHp;s.step();if(s.overlay)s.cancelChoices(false);s.acc=0;s.syncViews(1);s.feedback.update(s.state.time);const d=s.feedback.diagnostics;peak=Math.max(peak,d.active);peakNumbers=Math.max(peakNumbers,d.numbers);

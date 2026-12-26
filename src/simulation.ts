@@ -240,7 +240,35 @@ export function createGroundHazard(state:SimState,kind:GroundHazard['kind'],x:nu
  if(kind==='blast'){state.hazards.push({id:++state.eventId,kind,x,y,radius,damage:LOB_DAMAGE_PER_SECOND*(state.stage?.damageScale??1),slow:0,armedAt:state.time+LOB_WARNING,expiresAt:state.time+LOB_WARNING+LOB_ACTIVE});return;}
  state.hazards.push({id:++state.eventId,kind,x,y,radius:kind==='spikes'?36:42,damage:kind==='spikes'?8:4,slow:kind==='spikes'?.3:0,armedAt:state.time+.75,expiresAt:state.time+6});
 }
+/** The forest has no arena wall. Keep the same guardian on reachable ground
+ * after the player outruns it, even if a spawner already streamed in the map. */
+function keepGuardianNearby(state:SimState,boss:Entity){
+ const {world,player,navigation:field}=state;
+ const dx=boss.x-player.x,dy=boss.y-player.y,d=Math.hypot(dx,dy);
+ if(d<=1024&&chunkAtWorld(world,boss.x,boss.y))return;
+
+ // Prefer the old bearing just beyond the screen. The flood fill has already
+ // excluded disconnected islands. Never fall back to spawning on the player.
+ const targetX=player.x+dx*800/d,targetY=player.y+dy*800/d;
+ let best=Infinity,arrival:{x:number;y:number}|undefined;
+ for(let i=0;i<field.distances.length;i++){
+  if(field.distances[i]<0)continue;
+  const x=field.originX+(i%field.cols+.5)*field.cellSize;
+  const y=field.originY+(Math.floor(i/field.cols)+.5)*field.cellSize;
+  const score=(x-targetX)**2+(y-targetY)**2;
+  if(score>=best)continue;
+  const distance=Math.hypot(x-player.x,y-player.y);
+  if(distance<384||distance>896||collides(world,x,y,18))continue;
+  best=score;arrival={x,y};
+ }
+ if(!arrival)return;
+ Object.assign(boss,arrival,{vx:0,vy:0,blockedFor:0,steeringUntil:0,avoidUntil:0,avoidRetryAt:0,attackWindup:0,aiCooldown:1.5});
+ state.projectiles=state.projectiles.filter(p=>p.sourceEntityId!==boss.id);
+ // Only the guardian lays spikes in the streaming forest. Preserve wild powder.
+ state.hazards=state.hazards.filter(h=>h.kind!=='spikes');
+}
 function enemyAI(state:SimState,e:Entity,dt:number,events:string[],mods:ItemModifiers){
+ if(state.world.stream&&e.boss&&e.hp>0)keepGuardianNearby(state,e);
  if(state.world.stream&&!chunkAtWorld(state.world,e.x,e.y)){e.vx=e.vy=0;return;}
  processStatuses(state,e,dt,mods);if(e.hp<=0)return;if(state.time<(e.staggerUntil??0)||e.statuses.some(status=>status.kind==='sleep'||status.kind==='freeze')){e.vx=e.vy=0;return;}
  const dx=state.player.x-e.x,dy=state.player.y-e.y,d=Math.hypot(dx,dy)||1;e.aiCooldown-=dt;const previousWindup=e.attackWindup;e.attackWindup=Math.max(0,e.attackWindup-dt);
@@ -254,7 +282,11 @@ function enemyAI(state:SimState,e:Entity,dt:number,events:string[],mods:ItemModi
    e.phase=phase;e.attackWindup=0;e.aiCooldown=Math.max(.35,e.aiCooldown);
    events.push(`boss-phase:${phase}`);
   }
-  if(!phaseChanged&&previousWindup>0&&e.attackWindup===0){
+  // A forest volley creates hazards around the player. Require the guardian
+  // to return within sight and telegraph again before releasing one.
+  if(state.world.stream&&state.bossSpawned&&d>320){
+   e.attackWindup=0;e.aiCooldown=Math.max(.35,e.aiCooldown);
+  }else if(!phaseChanged&&previousWindup>0&&e.attackWindup===0){
    const shots=phase===1?3:phase===2?6:8,base=Math.atan2(dy,dx);
    for(let i=0;i<shots;i++)fireEnemyProjectile(state,e,base+(i-(shots-1)/2)*.18,130+phase*18);
    if(phase>=2)for(let i=0;i<(phase===3?3:2);i++){

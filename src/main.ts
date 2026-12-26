@@ -16,7 +16,7 @@ import {UpgradeScene} from './upgradeScene';
 import {RunResultsScene} from './ui/runResultsScene';
 import {RunControls} from './ui/runControls';
 import {earnedBadges} from './data/kantoRewards';
-import {isFastMode, discover, discoverTm, loadSave, recordEvolution, recordForestDiscoveries,recordStageDiscovery, recordRun, recordSessionEvents } from './save';
+import {beginSaveRun,endSaveRun,isFastMode, discover, discoverTm, loadSave, recordEvolution, recordForestDiscoveries,recordStageDiscovery, recordRun, recordSessionEvents } from './save';
 import {adjacencyMask,TERRAIN,terrainAt} from './terrain';
 import {PokemonAnimationController} from './animationState';
 import {encounterPhaseAt} from './encounters';
@@ -27,7 +27,7 @@ import {StageGroundRenderer,drawStageZones,preloadStageArt} from './stages/stage
 import {frameGroundOffset} from './groundOffsets';
 import {interpolatePosition,interpolationAlpha,Position} from './interpolation';
 import {chunkKey,prewarmWorldChunk,syncWorldChunks as syncWorldData} from './worldgen';
-import {forestObjectiveText} from './forestObjectives';
+import {forestGuardianBearing,forestObjectiveText} from './forestObjectives';
 import {renderLandmarkArt,landmarkDiscoveryLabel} from './landmarkPresentation';
 import {forestHash} from './forestPlan';
 import {ForestCanopyRenderer} from './forestCanopyRenderer';
@@ -88,7 +88,9 @@ class GameScene extends Phaser.Scene {
 
  constructor(){super('game')}
  init(d:{pokemon:string;fast?:boolean;seed?:number;stage?:string}){
-  const saved=loadSave();this.runStartPokemon=[...saved.unlockedPokemon];this.knownDiscoveries=new Set(saved.discoveredLocations??[]);this.preferences=saved.settings;this.researchBase={...saved.research};this.fast=isFastMode();this.startBadges=earnedBadges(saved);this.nextCheckpoint=15;this.countedDefeats=0;this.debug=import.meta.env.DEV&&new URLSearchParams(location.search).has('debug');const seed=seedForRun(location.search,d.seed);this.stage=stageDef(d.stage??'');this.stageGround=undefined;this.introShown=false;
+  const saved=beginSaveRun();
+  this.events.once('shutdown',()=>endSaveRun());
+  this.runStartPokemon=[...saved.unlockedPokemon];this.knownDiscoveries=new Set(saved.discoveredLocations??[]);this.preferences=saved.settings;this.researchBase={...saved.research};this.fast=isFastMode();this.startBadges=earnedBadges(saved);this.nextCheckpoint=15;this.countedDefeats=0;this.debug=import.meta.env.DEV&&new URLSearchParams(location.search).has('debug');const seed=seedForRun(location.search,d.seed);this.stage=stageDef(d.stage??'');this.stageGround=undefined;this.introShown=false;
   this.state=makeState(POKEMON[d.pokemon]??POKEMON.bulbasaur,seed,this.stage?buildStageMap(seed,this.stage.id,this.stage.theme,this.stage.layout):undefined,{discoveredTms:saved.discoveredTms});if(this.stage)enterStage(this.state,this.stage.id);this.duration=this.fast?90:this.stage?.duration??1800;if(this.state.stage)this.state.stage.duration=this.duration;this.ended=false;this.overlay=undefined;this.acc=0;this.nextSpawn=0;this.miniIndex=0;this.sessionDefeats={};this.sessionBalls=0;this.sessionUnlockedTms=[];this.expDisplay=0;this.expLevel=1;this.expFlash=0;this.inspectMove=0;this.inspectItem=0;
   this.enemyViews.clear();this.enemyShadows.clear();this.enemyAnimations.clear();this.pickupViews.clear();this.projectileViews.clear();this.previousEnemies.clear();this.previousProjectiles.clear();this.chunkViews.clear();this.chunkRangeKey='';this.activeChunk={cx:Number.NaN,cy:Number.NaN};this.previousPlayer={x:this.state.player.x,y:this.state.player.y};
   this.grassViews.clear();this.grassBrush.clear();this.grassParticles.clear();this.grassBrushCount=0;
@@ -236,7 +238,8 @@ class GameScene extends Phaser.Scene {
    const y=b.y+i*53,ratio=Math.max(0,Math.min(1,boss.hp/Math.max(1,boss.maxHp)));
    drawPixelFrame(bg,b.x-8,y-8,b.width+16,b.height+16,0xf1d5a8);
    drawPixelBar(bg,b.x,y,b.width,b.height,ratio,{track:0x3b2023,fill:0xcc4b5d,light:0xf07f8c,border:0x5a2c30},3);
-   label.setY(y-17).setText(`${boss.name.toUpperCase()} · PHASE ${boss.phase}     ${Math.max(0,Math.ceil(boss.hp))} / ${Math.ceil(boss.maxHp)}`);
+   const bearing=this.state.world.stream?forestGuardianBearing(this.state.player,boss,this.cameras.main.worldView):'';
+   label.setY(y-17).setText(`${boss.name.toUpperCase()} · PHASE ${boss.phase}     ${Math.max(0,Math.ceil(boss.hp))} / ${Math.ceil(boss.maxHp)}${bearing}`);
   }
  }
  terrainTexture(x:number,y:number){

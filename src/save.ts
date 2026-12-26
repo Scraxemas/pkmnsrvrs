@@ -1,3 +1,4 @@
+import {stageDef} from './stages/kantoStages';
 import {DEFAULT_SETTINGS,PlayerSettings} from './preferences';
 import {TECHNICAL_MACHINES,TM_RESEARCH_REWARDS} from './data/moveUnlocks';
 import {applyKantoProgress,KANTO_UNLOCKS} from './data/kantoRewards';
@@ -15,7 +16,15 @@ export function isFastMode(){
 const profileKey=()=>isFastMode()?FAST_SAVE_KEY:SAVE_KEY;
 // One fallback per profile and storage object. Never overwrite an unreadable save
 // with the fresh placeholder returned after a read or schema failure.
-interface SaveSession {warning:string;pending?:string;lastGood?:string;}
+type SaveProblem='unavailable'|'conflict'|'recovery';
+interface SaveSession {
+ warning:string;
+ problem?:SaveProblem;
+ pending?:string;
+ lastGood?:string;
+ observed?:string|null;
+ inRun?:boolean;
+}
 const sessions=new WeakMap<object,Map<string,SaveSession>>();
 const browserProfile={};
 function session(storage?:Storage){
@@ -44,7 +53,7 @@ export const freshSave=():SaveData=>({version:2,completedStages:[],discoveredLoc
 type JsonObject=Record<string,unknown>;
 const object=(value:unknown):value is JsonObject=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const count=(value:unknown)=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=0;
-const identifier=(id:unknown)=>typeof id==='string'&&id.length>0&&id.length<=256&&!Object.hasOwn(Object.prototype,id);
+const identifier=(id:unknown):id is string=>typeof id==='string'&&id.length>0&&id.length<=256&&!Object.hasOwn(Object.prototype,id);
 const speciesIds=new Set(KANTO_SPECIES.map(species=>species.id));
 const knownSpecies=(id:unknown)=>typeof id==='string'&&speciesIds.has(id);
 // Older profiles may contain evolved forms alongside a playable partner, and
@@ -60,6 +69,12 @@ const sources:TmDiscoverySource[]=['overworld','trainer','research','quest','sta
 function migrate(raw:unknown):SaveData {
  if(!object(raw)||(raw.version!==1&&raw.version!==2))throw Error('Unsupported save version.');
  const save=freshSave();
+ // Preserve safe extra fields from earlier tools without importing storage metadata.
+ for(const [key,value] of Object.entries(raw)){
+  if(identifier(key)&&key!=='_revision'&&!Object.hasOwn(save,key)&&key!=='lastRun'&&key!=='favoritePokemon'){
+   Object.assign(save,{[key]:value});
+  }
+ }
  for(const key of ['unlockedPokemon','unlockedStages','unlockedItems','pokedex','achievements','claimedResearch','completedStages','discoveredLocations','discoveredTms'] as const){
   const list=raw[key];
   if(list===undefined)continue;
@@ -82,6 +97,11 @@ function migrate(raw:unknown):SaveData {
   const stage=run.stage??(raw.version===1?'viridian':undefined);
   if(!identifier(stage))throw Error('Invalid stage.');
   save.lastRun={...run,stage} as RunRecord;
+  // Last-run metadata will be replaced on the next loss. Preserve a proven clear now.
+  if(run.result==='victory'&&(stage==='viridian'||stageDef(stage))){
+   const clears=save.completedStages??=[];
+   if(!clears.includes(stage))clears.push(stage);
+  }
  }
  if(settings!==undefined){
   if(!object(settings))throw Error('Invalid settings.');
@@ -99,7 +119,18 @@ function migrate(raw:unknown):SaveData {
   if(!Array.isArray(raw.tmDiscoveries)||!raw.tmDiscoveries.every(v=>object(v)&&identifier(v.id)&&sources.includes(v.source as TmDiscoverySource)))throw Error('Invalid TM history.');
   save.tmDiscoveries=raw.tmDiscoveries;
  }
- applyBossUnlocks(save);applyKantoProgress(save);
+ applyBossUnlocks(save);applyKantoProgress(save);claimTmResearchRewards(save);
+ // Older exports can have only one half of a discovery. Preserve the first known source.
+ const seen=new Set<string>();
+ save.tmDiscoveries=save.tmDiscoveries.filter(entry=>{
+  if(seen.has(entry.id))return false;
+  seen.add(entry.id);return true;
+ });
+ for(const reward of TM_RESEARCH_REWARDS){
+  if(!seen.has(reward.tm)&&(save.research[reward.research]??0)>=reward.count){
+   save.tmDiscoveries.push({id:reward.tm,source:'research'});
+  }
+ }
  return save;
 }
 export function discoverTmInSave(save:SaveData,id:string,source:TmDiscoverySource='research'){
@@ -114,57 +145,134 @@ export function claimTmResearchRewards(save:SaveData){
 }
 function validated(text:string|null|undefined){
  if(!text)return;
- try{return migrate(JSON.parse(text));}catch{return;}
+ try{
+  const raw=JSON.parse(text);
+  // A version marker or empty containers alone are not a recoverable profile.
+  // Older saves may legitimately contain just one populated field.
+  if(!object(raw)||!['unlockedPokemon','unlockedStages','unlockedItems','pokedex','achievements','claimedResearch',
+    'completedStages','discoveredLocations','discoveredTms','tmDiscoveries','favoritePokemon','settings','research','best','lastRun']
+    .some(key=>{const v=raw[key];return (object(v)||Array.isArray(v))&&Object.keys(v).length>0;}))return;
+  return migrate(raw);
+ }catch{return;}
 }
-const volatileWarning='Save unavailable. Progress stays in this tab. Export it in Settings.';
+const volatileWarning='Save unavailable. Progress stays in this tab. Retry or export in Settings.';
+const conflictWarning='Save changed in another tab. Export this session or reload the saved profile in Settings.';
+export function saveProblem(storage?:Storage){return session(storage).problem;}
+function isolate(state:SaveSession,problem:SaveProblem,message:string,text?:string){
+ state.problem=problem;
+ state.pending=text??state.pending??state.lastGood??JSON.stringify(freshSave());
+ warn(state,message);
+ return JSON.parse(state.pending) as SaveData;
+}
+function conflict(state:SaveSession,updated?:string){
+ return isolate(state,'conflict',conflictWarning,updated);
+}
+// v0.9.1 could write a default profile with changed preferences over a missing primary.
+// Never rotate an earned backup away on the next edit to this placeholder.
+function onlyDefaults(save:SaveData){
+ return JSON.stringify({...save,settings:DEFAULT_SETTINGS})===JSON.stringify(freshSave());
+}
+// Keep the raw primary, including its revision, as the compare-before-write token.
+// A different tab may replace it between any two gameplay events, even while paused.
+export function beginSaveRun(storage?:Storage){
+ const save=loadSave(storage);
+ session(storage).inRun=true;
+ return save;
+}
+export function endSaveRun(storage?:Storage){session(storage).inRun=false;}
+if(typeof window!=='undefined')window.addEventListener('storage',event=>{
+ if(event.key!==null&&event.key!==profileKey())return;
+ const state=session();
+ if(state.observed===undefined)return;
+ try{
+  if(event.storageArea===localStorage&&localStorage.getItem(profileKey())!==state.observed)conflict(state);
+ }catch{isolate(state,'unavailable',volatileWarning);}
+});
+
 export function loadSave(storage?:Storage):SaveData {
  const state=session(storage);
  if(state.pending!==undefined)return JSON.parse(state.pending) as SaveData;
  try{
   const source=storage??localStorage,key=profileKey(),text=source.getItem(key);
-  if(text===null){state.lastGood=undefined;return freshSave();}
+  if(state.observed!==undefined&&state.observed!==text&&state.inRun)return conflict(state);
   const save=validated(text);
-  if(save){state.lastGood=text;return save;}
-  const previous=validated(source.getItem(key+'-backup'))??validated(state.lastGood);
-  state.pending=JSON.stringify(previous??freshSave());
-  warn(state,previous?'Save damaged. Using a backup in this tab. Restore it in Settings.':'Save unreadable. Original preserved. Import a backup in Settings.');
- }catch{
-  state.pending=JSON.stringify(validated(state.lastGood)??freshSave());
-  warn(state,volatileWarning);
- }
- return JSON.parse(state.pending!) as SaveData;
+  if(save){
+   const versioned=Object.hasOwn(JSON.parse(text!),'_revision');
+   // A replacement may already be visible before the asynchronous storage event.
+   if(state.observed!==undefined&&state.observed!==text&&versioned)return conflict(state);
+   if(!versioned&&onlyDefaults(save)){
+    const backup=validated(source.getItem(key+'-backup'));
+    if(backup&&!onlyDefaults(backup)){
+     state.observed=text;
+     return isolate(state,'recovery','Save looks empty. Using a backup in this tab. Restore or export it in Settings.',JSON.stringify(backup));
+    }
+   }
+   state.observed=text;state.lastGood=JSON.stringify(save);
+   return save;
+  }
+  const backup=validated(source.getItem(key+'-backup'));
+  state.observed=text;
+  if(text===null&&!backup&&!state.lastGood)return freshSave();
+  const previous=backup??validated(state.lastGood);
+  return isolate(state,'recovery',previous
+   ?'Save missing or damaged. Using a backup in this tab. Restore or export it in Settings.'
+   :'Save unreadable. Original preserved. Import a backup in Settings.',JSON.stringify(previous??freshSave()));
+ }catch{return isolate(state,'unavailable',volatileWarning);}
 }
+
 /** Change the active profile only after a replacement passes validation and storage accepts it. */
-function persist(save:SaveData,storage?:Storage,restore=false){
+function persist(save:SaveData,storage?:Storage,mode:'write'|'restore'|'retry'='write'){
  if(!validPartners(save.unlockedPokemon))return false;
  const state=session(storage),key=profileKey(),text=JSON.stringify(save);
- if(!restore&&state.pending!==undefined){state.pending=text;return false;}
+ if(state.observed===undefined&&state.pending===undefined)loadSave(storage);
+ if(mode==='write'&&state.pending!==undefined){state.pending=text;return false;}
+ if(state.problem==='conflict'||(mode==='restore'&&state.inRun))return false;
  try{
   const target=storage??localStorage,previous=target.getItem(key);
-  let snapshotKey=key+'-backup',snapshot=previous??text;
-  if(previous!==null&&!validated(previous)){
-   if(!restore){state.pending=text;warn(state,'Save unreadable. Original preserved. Export progress in Settings.');return false;}
-   // Only explicit recovery may replace a damaged primary. Preserve it separately.
-   snapshotKey=key+'-damaged';
+  // If reads were blocked from startup, only a provably empty store is safe to retry.
+  if(state.observed===undefined){
+   if(previous!==null||target.getItem(key+'-backup')!==null){conflict(state);return false;}
+   state.observed=null;
   }
+  if(previous!==state.observed){conflict(state,mode==='write'?text:undefined);return false;}
+  if(mode==='write'&&previous!==null&&state.lastGood===text)return true;
+  const damaged=previous!==null&&(state.problem==='recovery'||!validated(previous));
+  if(damaged&&mode!=='restore'){
+   isolate(state,'recovery','Save unreadable. Original preserved. Export progress in Settings.',text);
+   return false;
+  }
+  const snapshotKey=key+(damaged?'-damaged':'-backup');
   const oldSnapshot=target.getItem(snapshotKey);
-  // A missing primary must not erase the only surviving backup.
-  if(previous===null&&validated(oldSnapshot))snapshot=oldSnapshot!;
-  const changed=previous!==text&&oldSnapshot!==snapshot;
+  if(previous===null&&mode!=='restore'&&validated(oldSnapshot)){
+   conflict(state,mode==='write'?text:undefined);return false;
+  }
+  const snapshot=previous??oldSnapshot??text;
+  // An explicit import of identical data is still a replacement of the profile.
+  const revision=globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random();
+  const primary=JSON.stringify({...save,_revision:revision});
+  const changed=oldSnapshot!==snapshot;
   if(changed)target.setItem(snapshotKey,snapshot);
-  try{target.setItem(key,text);}catch(error){
-   // A larger replacement can exceed quota even when saving its backup succeeded.
-   if(changed){
+  try{
+   if(target.getItem(key)!==previous){conflict(state,mode==='write'?text:undefined);return false;}
+   target.setItem(key,primary);
+  }catch(error){
+   // Roll back only our own temporary rotation, never another tab's snapshot.
+   if(changed&&target.getItem(key)===previous&&target.getItem(snapshotKey)===snapshot){
     if(oldSnapshot===null)target.removeItem(snapshotKey);
     else target.setItem(snapshotKey,oldSnapshot);
    }
    throw error;
   }
-  state.lastGood=text;state.pending=undefined;warn(state,'');return true;
+  state.observed=primary;state.lastGood=text;state.pending=undefined;state.problem=undefined;warn(state,'');return true;
  }catch{
-  if(!restore){state.pending=text;warn(state,volatileWarning);}
+  if(mode!=='restore')isolate(state,'unavailable',volatileWarning,text);
   return false;
  }
+}
+export function retrySave(storage?:Storage){
+ const state=session(storage);
+ if(state.problem!=='unavailable'||!state.pending)return false;
+ return persist(JSON.parse(state.pending),storage,'retry');
 }
 export function writeSave(save:SaveData,storage?:Storage){return persist(save,storage);}
 export function exportSave(storage?:Storage){
@@ -192,7 +300,7 @@ export function readBackup(text:string):SaveData {
 }
 export function importSave(text:string,storage?:Storage){
  const save=readBackup(text);
- if(!persist(save,storage,true))throw Error('Restore failed. Check browser storage and try again.');
+ if(!persist(save,storage,'restore'))throw Error('Restore failed. Check browser storage and try again.');
  return save;
 }
 export function recordForestDiscoveries(ids:readonly string[],storage?:Storage){

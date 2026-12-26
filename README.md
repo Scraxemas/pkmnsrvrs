@@ -1,8 +1,8 @@
-# Pokémon Survivors · v0.9.1
+# Pokémon Survivors · v0.9.2
 
 Choose a partner, survive the waves and defeat the last boss to unlock the next stop. New profiles start with Bulbasaur, Charmander and Squirtle in Viridian Forest. The campaign has 32 destinations, 79 playable families, eight badges and 32 Technical Machines. The game runs locally in a browser with Phaser 3 and a seeded 30 Hz simulation.
 
-[Stabilization and balance notes](docs/V091_STABILIZATION.md) · [Campaign](docs/v090/CAMPAIGN.md) · [Partner unlocks](docs/v090/ACQUISITION.md) · [TM sources](docs/v090/TMS.md) · [Asset coverage](docs/v090/ASSETS.md)
+[Save integrity and critical fixes](docs/V092_SAVE_INTEGRITY.md) · [Stabilization and balance notes](docs/V091_STABILIZATION.md) · [Campaign](docs/v090/CAMPAIGN.md) · [Partner unlocks](docs/v090/ACQUISITION.md) · [TM sources](docs/v090/TMS.md) · [Asset coverage](docs/v090/ASSETS.md)
 
 ## Start locally
 
@@ -12,7 +12,14 @@ Install Node.js and the pnpm version in `package.json`. From the project directo
 pnpm dev --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open http://127.0.0.1:5173/ in your usual browser. If that port is busy, check for an existing session. A different host, port or browser has its own saves. Use **Settings → Export save** in the original profile and **Import save** in the destination to transfer progress. A failed write is reported on screen. Export before closing the tab if you see this warning.
+Open http://127.0.0.1:5173/ in your usual browser. If that port is busy, check for an existing session. A different host, port or browser has its own saves. Use **Settings → Export save** in the original profile and **Import save** in the destination to transfer progress. Use one tab per profile. The game warns you if progress is only being kept in memory.
+
+## Protect your progress
+
+- **Missing or damaged save** — The last usable backup stays protected while you play. In Settings, use **Restore previous** to recover the snapshot. To keep newer changes from this tab, export them first, then import the exported file.
+- **Storage unavailable** — After resolving the storage problem, choose **Retry saving this session**. If saving still fails, export your progress before closing the tab.
+- **Another tab changed the profile** — The old session cannot replace the new save. Export it if needed, then choose **Reload saved profile**. Imports replace a profile and do not merge two runs.
+- **Starting over** — During recovery, **Start fresh** asks for confirmation. Keep an exported copy of any progress you want to retain.
 
 ## Play
 
@@ -20,6 +27,8 @@ Open http://127.0.0.1:5173/ in your usual browser. If that port is busy, check f
 - Inspect moves with 1–5 and held items with 6–9. Controller shoulder buttons cycle details. Escape or B closes a description.
 - Select upgrades by clicking or tapping, pressing 1–3 on the current page, or using arrows and Enter. On a controller use the D-pad or stick and A. Extra choices have more pages. Narrow screens use a scrollable list.
 - Pause with the Pause button, P, Escape or Start. Leaving ends the run after confirmation. Research and discoveries persist. Active battles cannot be restored after a reload.
+- In the Forest, follow the compass direction beside Beedrill’s health bar when the guardian leaves the screen.
+- Start pauses or resumes combat. Use A to confirm choices and B to go back. A controller disconnect pauses combat. Reconnect and release held buttons, or resume with keyboard or touch.
 - A victory records the stage, rewards and best run. Use the arrows or the reward pager for longer lists.
 
 ## Development and verification
