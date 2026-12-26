@@ -1,4 +1,5 @@
 import {describe,it,expect} from 'vitest';
+import {readFileSync} from 'node:fs';
 import {MOVES,POKEMON,TYPES} from '../src/content';
 import {BULBASAUR_MOVE_CATALOG,BULBASAUR_FAMILY} from '../src/data/bulbasaurMoves';
 import {MOVE_CHAINS,ordinaryPredecessor} from '../src/data/moveChains';
@@ -16,6 +17,7 @@ const expectedCatalog=[
  'solarBeam','sludgeWave','synthesis','grassyTerrain','ingrain','grassKnot','grassyGlide','trailblaze','grassPledge','frenzyPlant',
  'poisonJab','earthPower','earthquake','growl','growth','sleepPowder','sweetScent','worrySeed','protect','swordsDance','helpingHand',
 ];
+const v090Moves=new Set((JSON.parse(readFileSync('assets/moves/v090-generation-manifest.json','utf8')) as {icons:{id:string}[]}).icons.map(entry=>entry.id));
 const world=generateMap(502,'forest');
 const state=(species='bulbasaur',allTms=false)=>makeState(POKEMON[species],502,world,{discoveredTms:allTms?ALL_TM_IDS:[]});
 const choice=(id:string,kind:Upgrade['kind']='move'):Upgrade=>({kind,id,label:id});
@@ -26,6 +28,13 @@ function learnThroughPath(s:SimState,id:string){
  else if(!s.moveSlots.some(slot=>slot.id===id))expect(applyUpgrade(s,choice(id))).toBe(true);
  rankFive(s,id);
 }
+/** v0.9.0: chains and recipes belong to a family. Each is exercised on the latest family member that can begin the path;
+ *  a path no member can begin is a content error and fails here. */
+function rootOf(id:string,species:string){let root=id;for(let previous=ordinaryPredecessor(root,species);previous;previous=ordinaryPredecessor(root,species))root=previous.id;return root;}
+function hostFor(family:readonly string[],ids:readonly string[],fixed?:string){
+ const host=fixed??[...family].reverse().find(species=>ids.every(id=>{const s=state(species,true),root=rootOf(id,species);return s.moveSlots.some(slot=>slot.id===root)||canLearnMove(s,root);}));
+ expect(host,`no ${family.join('/')} member can begin ${ids.join(' + ')}`).toBeDefined();return state(host!,true);
+}
 function memoryStorage(){
  const entries=new Map<string,string>();
  return{get length(){return entries.size;},key:(index:number)=>[...entries.keys()][index]??null,getItem:(key:string)=>entries.get(key)??null,setItem:(key:string,value:string)=>{entries.set(key,value);},removeItem:(key:string)=>{entries.delete(key);},clear:()=>entries.clear()} as Storage;
@@ -34,7 +43,7 @@ function memoryStorage(){
 describe('approved v0.5.0 family data',()=>{
  it('contains exactly the approved 43 unique family moves while retaining all existing global moves',()=>{
   expect([...BULBASAUR_MOVE_CATALOG].sort()).toEqual(expectedCatalog.sort());expect(new Set(BULBASAUR_MOVE_CATALOG).size).toBe(43);
-  expect(Object.keys(MOVES)).toHaveLength(52);
+  /* v0.9.0 adds the shared Kanto library; the 52 pre-existing moves are exactly those not recorded in the v0.9.0 art manifest. */expect(Object.keys(MOVES).filter(id=>!v090Moves.has(id))).toHaveLength(52);
   for(const species of BULBASAUR_FAMILY)expect(new Set(POKEMON[species].learnset)).toEqual(new Set(expectedCatalog));
   for(const id of ['scratch','ember','dragonRage','metalClaw','dragonClaw','hydroPump','waterGun','bubble','rapidSpin'])expect(MOVES[id]).toBeDefined();
  });
@@ -45,8 +54,8 @@ describe('approved v0.5.0 family data',()=>{
  });
  it('uses consistent acyclic chains and valid, reachable fusion inputs',()=>{
   for(const chain of MOVE_CHAINS){expect(chain.stages.length).toBeGreaterThan(1);expect(new Set(chain.stages).size).toBe(chain.stages.length);for(const id of chain.stages){expect(MOVES[id]).toBeDefined();for(const species of chain.family)expect(moveAncestors(id,species)).not.toContain(id);}}
-  expect(MOVE_CHAINS.filter(chain=>chain.kind==='upgrade')).toHaveLength(6);
-  for(const recipe of MOVE_FUSIONS){expect(recipe.ingredients[0]).not.toBe(recipe.ingredients[1]);expect(recipe.ingredients).not.toContain(recipe.result);for(const id of [...recipe.ingredients,recipe.result])expect(MOVES[id]).toBeDefined();const s=state('venusaur',true);for(const id of recipe.ingredients)learnThroughPath(s,id);expect(canFuseMove(s,recipe.result)).toBe(true);}
+  /* v0.9.0: other families add their own chains; the approved Bulbasaur set is still exactly six. */expect(MOVE_CHAINS.filter(chain=>chain.kind==='upgrade'&&chain.family===BULBASAUR_FAMILY)).toHaveLength(6);
+  for(const recipe of MOVE_FUSIONS){expect(recipe.ingredients[0]).not.toBe(recipe.ingredients[1]);expect(recipe.ingredients).not.toContain(recipe.result);for(const id of [...recipe.ingredients,recipe.result])expect(MOVES[id]).toBeDefined();const s=hostFor(recipe.family,recipe.ingredients,recipe.species?.[0]);for(const id of recipe.ingredients)learnThroughPath(s,id);expect(canFuseMove(s,recipe.result)).toBe(true);}
  });
  it('keeps legacy TM numbers generation-aware with one stable identity per machine',()=>{
   expect(new Set(ALL_TM_IDS).size).toBe(TECHNICAL_MACHINES.length);
@@ -81,14 +90,14 @@ describe('general ancestry and apply-time offer validation',()=>{
   const s=state('charmander');expect(canLearnMove(s,'bubble')).toBe(false);s.moveSlots.push({id:'bubble',rank:2});expect(applyUpgrade(s,choice('bubble'))).toBe(true);expect(s.moveSlots.find(slot=>slot.id==='bubble')?.rank).toBe(3);expect(canLearnMove(s,'waterGun')).toBe(false);
  });
  it('does not soft-lock capped builds when obsolete stages are the only unfilled learnset entries',()=>{
-  const s=state('charizard');s.moveSlots=['dragonClaw','ember','dragonRage','tackle'].map(id=>({id,rank:5}));s.items=['magnet','leftovers','scopeLens','luckyEgg'].map(id=>({id,rank:5}));for(const id of Object.keys(s.vitamins) as (keyof typeof s.vitamins)[])s.vitamins[id]=10;
+  /* v0.9.0: Charizard's pool is wider now, so the scenario pins the v0.5.0 learnset in which only obsolete stages remained. */const s=makeState({...POKEMON.charizard,learnset:['dragonClaw','ember','dragonRage','tackle','metalClaw','scratch']},502,world);s.moveSlots=['dragonClaw','ember','dragonRage','tackle'].map(id=>({id,rank:5}));s.items=['magnet','leftovers','scopeLens','luckyEgg'].map(id=>({id,rank:5}));for(const id of Object.keys(s.vitamins) as (keyof typeof s.vitamins)[])s.vitamins[id]=10;
   expect(s.moveSlots.length).toBeLessThan(moveCapacity(s.pokemon,s.level));expect(canSpendMoveCredit(s)).toBe(false);expect(upgradeOptions(s,3,'move')).toEqual([]);expect(upgradeOptions(s)).toEqual([{kind:'heal',id:'heal',label:'Restore 30% HP'}]);
  });
 });
 
 describe('ordinary transformation chains and TM gates',()=>{
  it.each(MOVE_CHAINS.filter(chain=>chain.kind==='upgrade'))('$id requires rank five, preserves its slot and rank, and never offers later tiers as NEW MOVE',chain=>{
-  const s=state('venusaur',true);learnThroughPath(s,chain.stages[0]);
+  const s=hostFor(chain.family,[chain.stages[0]]);learnThroughPath(s,chain.stages[0]);
   for(const id of chain.stages.slice(1)){const previous=ordinaryPredecessor(id,s.pokemonId)!,slot=s.moveSlots.find(slot=>slot.id===previous.id)!;slot.rank=4;expect(canEvolveMove(s,id)).toBe(false);slot.rank=5;slot.nextAttackAt=10;slot.cooldownDuration=2;
    expect(canLearnMove(s,id)).toBe(false);expect(upgradeOptions(s,100).some(offer=>offer.kind==='moveEvolution'&&offer.id===id)).toBe(true);const length=s.moveSlots.length;
    expect(applyUpgrade(s,choice(id,'moveEvolution'))).toBe(true);expect(s.moveSlots).toHaveLength(length);expect(s.moveSlots.find(slot=>slot.id===id)).toBe(slot);expect(slot).toMatchObject({id,rank:5,nextAttackAt:10,cooldownDuration:2});
@@ -111,13 +120,14 @@ describe('ordinary transformation chains and TM gates',()=>{
 
 describe('two-ingredient fusion transactions',()=>{
  it.each(MOVE_FUSIONS)('$result requires both rank-five inputs and all unlocks; consumes two, creates one and frees one slot exactly once',recipe=>{
-  const s=state('venusaur',true);for(const id of recipe.ingredients)learnThroughPath(s,id);
-  const unrelated=s.moveSlots[0],before=s.moveSlots.length;expect(canFuseMove(s,recipe.result)).toBe(true);expect(upgradeOptions(s,100).some(offer=>offer.kind==='moveFusion'&&offer.id===recipe.result)).toBe(true);
+  const s=hostFor(recipe.family,recipe.ingredients,recipe.species?.[0]);for(const id of recipe.ingredients)learnThroughPath(s,id);
+  /* v0.9.0: in some families the signature slot is itself an ingredient, so the bystander slot is found (or learned) rather than assumed to be slot 0. */if(s.moveSlots.every(slot=>recipe.ingredients.includes(slot.id))){const filler=s.pokemon.learnset.find(id=>canLearnMove(s,id)&&!hasLineageConflict(s,id)&&!recipe.ingredients.includes(id)&&id!==recipe.result)!;expect(applyUpgrade(s,choice(filler))).toBe(true);}
+  const unrelated=s.moveSlots.find(slot=>!recipe.ingredients.includes(slot.id))!,unrelatedIndex=s.moveSlots.indexOf(unrelated),unrelatedBefore=JSON.stringify(unrelated),before=s.moveSlots.length;expect(canFuseMove(s,recipe.result)).toBe(true);expect(upgradeOptions(s,100).some(offer=>offer.kind==='moveFusion'&&offer.id===recipe.result)).toBe(true);
   const second=s.moveSlots.find(slot=>slot.id===recipe.ingredients[1])!;second.rank=4;expect(canFuseMove(s,recipe.result)).toBe(false);expect(applyUpgrade(s,choice(recipe.result,'moveFusion'))).toBe(false);second.rank=5;
   for(const ingredient of recipe.ingredients){const index=s.moveSlots.findIndex(slot=>slot.id===ingredient),slot=s.moveSlots.splice(index,1)[0];expect(canFuseMove(s,recipe.result)).toBe(false);s.moveSlots.splice(index,0,slot);}
   const required=moveUnlockRequirements(recipe.result,s.pokemonId);for(const tm of required){s.discoveredTms=s.discoveredTms.filter(id=>id!==tm);expect(canFuseMove(s,recipe.result)).toBe(false);s.discoveredTms.push(tm);}
   for(const input of recipe.ingredients)Object.assign(s.moveSlots.find(slot=>slot.id===input)!,{nextAttackAt:999,cooldownDuration:99});
-  expect(applyUpgrade(s,choice(recipe.result,'moveFusion'))).toBe(true);expect(s.moveSlots).toHaveLength(before-1);expect(s.moveSlots[0]).toBe(unrelated);
+  expect(applyUpgrade(s,choice(recipe.result,'moveFusion'))).toBe(true);expect(s.moveSlots).toHaveLength(before-1);expect(s.moveSlots).toContain(unrelated);expect(JSON.stringify(unrelated)).toBe(unrelatedBefore);if(unrelatedIndex===0)expect(s.moveSlots[0]).toBe(unrelated);
   const output=s.moveSlots.find(slot=>slot.id===recipe.result)!;expect(output.rank).toBe(5);expect(output.nextAttackAt).toBeUndefined();expect(output.cooldownDuration).toBeUndefined();expect(s.fusionHistory).toEqual([recipe.result]);
   const hash=stateHash(s);expect(applyUpgrade(s,choice(recipe.result,'moveFusion'))).toBe(false);expect(stateHash(s)).toBe(hash);
   for(const id of [...recipe.ingredients,...moveAncestors(recipe.result,s.pokemonId)]){expect(canLearnMove(s,id)).toBe(false);expect(applyUpgrade(s,choice(id))).toBe(false);}
@@ -137,7 +147,7 @@ describe('two-ingredient fusion transactions',()=>{
 describe('permanent generation-aware TM discovery and additive saves',()=>{
  it.each([1,2])('migrates a version %i save without wiping progress, items, settings or records',version=>{
   const storage=memoryStorage(),original={...freshSave(),version,unlockedPokemon:['bulbasaur','charmander','squirtle','ivysaur'],unlockedItems:['leftovers','charcoal'],unlockedStages:['viridian','mtMoon'],favoritePokemon:[1],research:{caterpie:123,customResearch:7},best:{viridian:{time:800,level:40,defeated:500}},settings:{...freshSave().settings,musicVolume:.3},lastRun:{result:'victory',pokemon:'bulbasaur',stage:'viridian',level:40,time:800,defeated:500},discoveredTms:undefined,tmDiscoveries:undefined};
-  storage.setItem('pokemon-survivors-save',JSON.stringify(original));const migrated=loadSave(storage);for(const field of ['unlockedItems','favoritePokemon','best','lastRun'] as const)expect(migrated[field]).toEqual(original[field]);expect(migrated.unlockedPokemon).toEqual([...original.unlockedPokemon,'weedle']);expect(migrated.unlockedStages).toEqual([...original.unlockedStages,'pewterGym']);expect(migrated.research).toMatchObject(original.research);expect(migrated.settings).toMatchObject(original.settings);expect(migrated.discoveredTms).toEqual([]);expect(migrated.tmDiscoveries).toEqual([]);
+  storage.setItem('pokemon-survivors-save',JSON.stringify(original));const migrated=loadSave(storage);for(const field of ['unlockedItems','favoritePokemon','best','lastRun'] as const)expect(migrated[field]).toEqual(original[field]);/* v0.9.0: this save's 123 recorded Caterpie defeats also meet Caterpie's new partner requirement (100). Nothing it held is removed. */expect(migrated.unlockedPokemon).toEqual([...original.unlockedPokemon,'weedle','caterpie']);expect(migrated.unlockedStages).toEqual([...original.unlockedStages,'pewterGym']);expect(migrated.research).toMatchObject(original.research);expect(migrated.settings).toMatchObject(original.settings);expect(migrated.discoveredTms).toEqual([]);expect(migrated.tmDiscoveries).toEqual([]);
   writeSave(migrated,storage);expect(loadSave(storage)).toEqual(migrated);
  });
  it('discovers once, preserves machine identity across runs, and rejects unknown machine IDs',()=>{

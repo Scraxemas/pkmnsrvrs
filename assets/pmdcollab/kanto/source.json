@@ -1,0 +1,1982 @@
+{
+ "repository": "https://github.com/PMDCollab/SpriteCollab",
+ "revision": "448d3af85e2cfa85a8c5ead076eddb145251b473",
+ "use": "Walk-Anim.png and portrait Normal.png copied byte-for-byte",
+ "missing": [],
+ "species": {
+  "bulbasaur": {
+   "dex": 1,
+   "walkSha256": "84e8e7a58f68204a47f990becc7e8c324e486e5127557261e8ccbe55e9e979b2",
+   "portraitSha256": "65fa5e2a0e655aff61e6b1bac0b4d8aab3d72496a7f0609761e3e9977ab8fa96",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.323442\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Dance,Shake,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate,EventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,Faint,HitGround"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.324438\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-02-03 17:34:25.591964\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special1,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "ivysaur": {
+   "dex": 2,
+   "walkSha256": "294de55669bceca7e4c0904ce5f41203368c0f24261cedae09ed699cd2002576",
+   "portraitSha256": "9ed265687bfa0f543605bc80d923ab637d3c36808d56965ef6677e1a53416377",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.328428\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Dance,Shake,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2024-07-04 16:57:27.392751\tCHUNSOFT\tCUR\tCC_BY-NC_4\tNormal",
+    "2024-07-04 17:12:44.311890\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "venusaur": {
+   "dex": 3,
+   "walkSha256": "53547ad2b27a60f270a9cd698ab53fe55df8352d6ebc54fecae955362d8563c3",
+   "portraitSha256": "ad837a186afb8399c9c2a1ac832dc77256709e832d71851e2ebade2497daf191",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.332418\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Dance,Shake,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.333415\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-03-02 21:04:24.384998\t<@!276175146304405514>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2024-10-01 04:29:55.680123\t<@!350050109741858829>\tCUR\tCC_BY-NC_4\tHappy,Pain",
+    "2024-10-02 23:43:55.026767\t<@!350050109741858829>\tCUR\tCC_BY-NC_4\tHappy,Pain,Angry,Worried"
+   ]
+  },
+  "charmander": {
+   "dex": 4,
+   "walkSha256": "3e120c93b743fe30d10766114d54e230e851a43e4ffc174bcb7eb424a452a05a",
+   "portraitSha256": "19ece460b8336a72fba5c8615ee1746bb70aa357fd3d9dd5500cbb54cf7109f5",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.337405\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Kick,Shoot,Strike,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate,EventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,Faint,HitGround"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.338402\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-08-12 01:50:44.092609\t<@!237286997645983744>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special0,Special1,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-02-03 17:33:26.842985\tCHUNSOFT\tCUR\tUnspecified\tSpecial2,Special3",
+    "2025-03-29 06:00:59.179867\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tSpecial1,Special0"
+   ]
+  },
+  "charmeleon": {
+   "dex": 5,
+   "walkSha256": "851542353e3b77af75abde27abd0f4f9cafc8e025c6b0351d2230f2a14e9c54e",
+   "portraitSha256": "8420abc5ed79d9c7bd2be9072671afd38c5141a3876d1bc4a63e237b2cdd437d",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.341392\tCHUNSOFT\tCUR\tUnspecified\tAttack,Charge,Double,Hop,Hurt,Idle,Rotate,Shoot,Sleep,Strike,Swing,Walk",
+    "2021-01-26 01:22:03.704417\t<@!199989579682414592>\tCUR\tPMDCollab_1\tCringe,DeepBreath,Double,Eat,EventSleep,Faint,Float,Head,HitGround,Laying,LeapForth,LookUp,LostBalance,Nod,Pain,Pose,Pull,Sink,Sit,Trip,Tumble,TumbleBack,Wake",
+    "2021-01-26 11:30:34.384747\t<@!199989579682414592>\tCUR\tPMDCollab_1\tDouble",
+    "2024-10-22 04:27:26.367585\t<@!193530896211509248>\tCUR\tCC_BY-NC_4\tEat,Pose,Pull,Pain,DeepBreath,Nod,Sink,Trip,Head,LostBalance,HitGround,Faint",
+    "2024-10-24 22:08:25.766375\t<@!217653022094786560>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Float,Nod,Sit,LookUp,Laying,LeapForth,Cringe,TumbleBack",
+    "2026-03-30 00:05:36.049897\t<@!217653022094786560>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Tumble,Float,Trip,Laying,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.342390\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-01-12 21:27:08.219365\t<@!327927398941196289>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-01-13 22:55:43.424968\t<@!327927398941196289>\tCUR\tPMDCollab_1\tStunned,Normal"
+   ]
+  },
+  "charizard": {
+   "dex": 6,
+   "walkSha256": "ceeb33e0db05817c2566e964d7b2264d0fb8fdecd480f7245faeafc864bc0d9b",
+   "portraitSha256": "0f35ef09a0a2fbc6d9187bcb270954b30aa2dbb51c2f13f21ed9ce648f67a591",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.345381\tCHUNSOFT\tCUR\tUnspecified\tAttack,Charge,Double,Hop,Hurt,Idle,Rotate,Shoot,Sleep,Strike,Swing,Walk",
+    "2021-10-01 08:17:01.621356\t<@!237286997645983744>\tCUR\tPMDCollab_1\tCharge,Double,Faint,Hop,Hurt,Rotate,Shoot,Sleep,Strike,Swing",
+    "2023-03-19 18:54:53.170665\t<@!237286997645983744>\tCUR\tPMDCollab_1\tFaint"
+   ],
+   "portraitCredits": [
+    "2024-07-04 18:29:32.233290\tCHUNSOFT\tCUR\tCC_BY-NC_4\tNormal,Happy,Pain,Surprised,Teary-Eyed,Special0",
+    "2024-07-04 18:32:31.753703\t<@!327927398941196289>\tCUR\tCC_BY-NC_4\tSad,Joyous,Crying,Inspired,Sigh,Shouting,Stunned,Angry,Dizzy,Worried,Determined"
+   ]
+  },
+  "squirtle": {
+   "dex": 7,
+   "walkSha256": "0e71a8bf34299cf73e59eccebc0b9fc16dfb9bd9554d8009b2323c8e3c00504f",
+   "portraitSha256": "3d3f7f82309d1e422b4eedf689979584d70144921fa712daa06727e70731212c",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.349371\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate,EventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,Faint,HitGround"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.350368\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-02-03 17:34:37.398739\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special1,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "wartortle": {
+   "dex": 8,
+   "walkSha256": "215892752dc98e5039fbe67d25c06ebe041d1ba9d7189ec329d4f998cc7e95dd",
+   "portraitSha256": "623588f3d602be694872ea614aa4f5cb9db7706451d3b1ecc3bb94bbb3af66a4",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.353362\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Ricochet,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.354358\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-02-12 01:56:14.997255\t<@!356635814668664832>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2024-03-04 22:46:03.723696\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "blastoise": {
+   "dex": 9,
+   "walkSha256": "90074aa6cea5dc4fd11a5ca2bd756f71d83798e2efc346d8d609907489f70350",
+   "portraitSha256": "32d5f208c19f55eecb713eea1eb02e81d435ee85a46cee97c15da7f060d7fabf",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.356353\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Ricochet,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2026-05-04 18:00:18.387688\tCHUNSOFT\tCUR\tCC_BY-NC_4\tNormal,Joyous,Pain,Angry",
+    "2026-05-04 18:54:41.224832\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2026-05-04 18:56:44.753391\t<@!276369635304275968>\tCUR\tCC_BY-NC_4\tHappy,Crying,Inspired,Sigh,Shouting,Surprised,Stunned,Dizzy,Worried,Determined",
+    "2026-05-04 18:56:50.740973\t<@!276369635304275968>\tCUR\tCC_BY-NC_4\tHappy,Crying,Inspired,Sigh,Shouting,Surprised,Stunned,Dizzy,Worried,Determined"
+   ]
+  },
+  "caterpie": {
+   "dex": 10,
+   "walkSha256": "7f19cdd3ec4c88795243999b3f090aa2192c87f5c4399d491ac473908ca09a06",
+   "portraitSha256": "3078de23c30421fb8751f5705531604310ce56aff446627b9682b3374ffe8098",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.360347\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.361344\tCHUNSOFT\tCUR\tUnspecified\tInspired,Normal,Teary-Eyed",
+    "2021-02-18 23:41:08.537808\t<@!173505019268694016>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-17 17:44:30.668926\t<@!544245909639397378>\tCUR\tPMDCollab_1\tSad,Happy,Crying,Sigh,Pain,Shouting,Surprised,Dizzy,Worried",
+    "2023-12-24 05:33:57.560612\t<@!173505019268694016>\tCUR\tPMDCollab_2\tSad,Joyous,Sigh,Pain,Shouting,Stunned,Angry,Dizzy,Worried,Determined",
+    "2026-10-25 23:22:01.825030\t<@!173505019268694016>\tCUR\tCC_BY-NC_4\tShouting"
+   ]
+  },
+  "metapod": {
+   "dex": 11,
+   "walkSha256": "4345551b61fdc6e7b3c881fbc983e49c6ca2e69a01f4083b8d7d7d8735857a34",
+   "portraitSha256": "2df60c5f0f2114131e502aec7a8ccd2d36ea7efa7ffef5a54c1dbb5bf6a9b6dc",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.364330\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.365332\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-06-27 18:32:37.709701\t<@!237286997645983744>\tCUR\tPMDCollab_1\tHappy,Normal,Pain",
+    "2022-10-08 23:13:59.362138\t<@!544245909639397378>\tCUR\tPMDCollab_1\tHappy,Pain,Surprised,Worried",
+    "2023-12-31 00:02:15.655229\t<@!230913498916323329>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Stunned,Angry,Teary-Eyed,Dizzy,Determined",
+    "2024-06-27 06:59:36.415288\t<@!230913498916323329>\tCUR\tCC_BY-NC_4\tSad,Inspired,Sigh,Pain,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "butterfree": {
+   "dex": 12,
+   "walkSha256": "36da453a32e920275d475f669d3e58ece66f5dffda5f95c998b0aac660819ad5",
+   "portraitSha256": "ef86a8ae098fb1c51b11950567e5add10d6db919e87c9f795f5b52495dc3c4af",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.367322\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,FlapAround,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.368320\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-03-05 05:11:45.864314\t<@!356635814668664832>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "weedle": {
+   "dex": 13,
+   "walkSha256": "b7001ca5de802874a0777663f7c1a846e824937d73b6ee68b328410d719b3969",
+   "portraitSha256": "8a8c5b92d9273fcab4ecd564ba728a3a4a4de1248665b6c76cd7bfc54a357e97",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.371313\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Jab,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.371313\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-01-11 16:10:53.976997\t<@!229363481852379136>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "kakuna": {
+   "dex": 14,
+   "walkSha256": "5e959aa36cf5217424f86140ca15d2df28869522167f9f01584300e459563baf",
+   "portraitSha256": "f45f549d367225806b055e8808cb49c226cf687c258af238e7b66fe1b55af690",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.374304\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.374304\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-02-14 05:58:57.577246\t<@!330751862590406656>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-12-18 22:46:35.223959\t<@!330751862590406656>\tCUR\tPMDCollab_2\tCrying,Sigh,Surprised,Angry,Dizzy"
+   ]
+  },
+  "beedrill": {
+   "dex": 15,
+   "walkSha256": "832dfdb59cdd0cd8a17671e077266028198d9497fcc0c31f5016f3abe4ddb0b0",
+   "portraitSha256": "c7b8a8bbc62ac0e6cf5eebb18b1ce87f5b054c0d4f9afbdcd790fbb62ee6771e",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.377297\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Jab,Shoot,Hover,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.378299\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-02-27 08:34:12.045090\t<@!225813236589527041>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "pidgey": {
+   "dex": 16,
+   "walkSha256": "239ccd62395cf202188561697daf990ea4a41e347cfa6b314bee17ed3832448c",
+   "portraitSha256": "690ae834990266ea66e4853dc95d3297f83328bf146524bdfd4c19c467cadd2f",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.381290\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,FlapAround,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2024-12-04 23:02:08.634038\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2024-12-24 02:58:20.250215\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.382284\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-31 05:18:40.038781\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "pidgeotto": {
+   "dex": 17,
+   "walkSha256": "f0b6c635e6f285a1eab19ea64e9f394925bd291b7b78133968af8778d0fb7237",
+   "portraitSha256": "5ea09da2e7d45f840d1dc6d608211ad46f1b84ca22e9eb277198a552ad759422",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.385275\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,FlapAround,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.386272\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-07-02 03:07:20.639239\t<@!283571466891427841>\tCUR\tPMDCollab_1\tNormal,Worried"
+   ]
+  },
+  "pidgeot": {
+   "dex": 18,
+   "walkSha256": "8861506f95b77d7a3ead8d972cab92ed943195f7fdc6ab79535bf6ff4b706978",
+   "portraitSha256": "dcef887c04360edb5d7687997e49212d6ea17f89627461bfd0fc9ec9e8b7befe",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.388267\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,FlapAround,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.389266\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2025-01-07 17:32:36.399130\t<@!338821717365489665>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2025-01-08 04:10:56.163184\t<@!338821717365489665>\tCUR\tCC_BY-NC_4\tJoyous,Dizzy"
+   ]
+  },
+  "rattata": {
+   "dex": 19,
+   "walkSha256": "45f20530831dd09046c2c9ac42a6322eaea6c63427e723940b798f5ba89374ed",
+   "portraitSha256": "d6dce854b5d7366a0506181aa6b613e4b5981d431579bf5488d2522cebc88ac1",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.392257\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,TailWhip,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.393254\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-02-17 19:14:31.506070\t<@!173505019268694016>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-05-25 13:43:50.327824\t<@!173505019268694016>\tCUR\tPMDCollab_1\tNormal,Crying,Dizzy,Happy,Inspired,Joyous,Shouting,Stunned,Surprised,Teary-Eyed",
+    "2023-12-24 22:22:47.904430\t<@!173505019268694016>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "raticate": {
+   "dex": 20,
+   "walkSha256": "0625cf3772af91cf2e2c15ecce28a62383535821322f8dfca707688605bc2d0c",
+   "portraitSha256": "56d1fd3191ab25fc43deb55c79e58301ae29906a4941ecb386ff03d70cd4c185",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.398241\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,TailWhip,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.399237\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2025-03-13 08:41:01.520115\t<@!350050109741858829>\tCUR\tCC_BY-NC_4\tPain",
+    "2025-05-01 03:26:33.215305\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tHappy"
+   ]
+  },
+  "spearow": {
+   "dex": 21,
+   "walkSha256": "c30e85aa535aa47f304846105f944e6dc48c895a44c13c39e151c7ca90da9fc8",
+   "portraitSha256": "1f538eb2473e28b00040bc518f91d1ba54c601617a54f7fd88cc674ebd410d8c",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.403228\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Hover,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.404240\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2024-01-15 23:14:14.142293\t<@!230913498916323329>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Determined,Special3",
+    "2024-08-13 20:04:22.856118\t<@!356187016054046723>\tCUR\tCC_BY-NC_4\tWorried",
+    "2024-08-14 01:22:09.933458\t<@!356187016054046723>\tCUR\tCC_BY-NC_4\tWorried"
+   ]
+  },
+  "fearow": {
+   "dex": 22,
+   "walkSha256": "c46145288a25c2e0a64aee81839477e27f1db2d79959ef0ea9bd6c00b6e360db",
+   "portraitSha256": "9759555ff7a6fc201a8bf9f05e267aada06dc8ddff1b00a9aa5117d6343c3aaf",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.407216\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Hover,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.408213\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2024-07-08 03:31:23.032133\t<@!330751862590406656>\tCUR\tCC_BY-NC_4\tJoyous,Shouting,Surprised,Angry,Dizzy"
+   ]
+  },
+  "ekans": {
+   "dex": 23,
+   "walkSha256": "d26bc40b46f724c41fed8e4280015b28d0ee54379161b5bfe32fc9632c0b72da",
+   "portraitSha256": "917f2a3ea94b7677462bccd8eb3c76b1d4669db5f99c075febe00c3b79ca6b29",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.411209\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2026-05-10 01:47:17.896026\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2022-09-01 05:01:14.205718\tCHUNSOFT\tCUR\tUnspecified\tNormal,Surprised",
+    "2022-09-01 05:06:45.747728\t<@!128989288665710592>\tCUR\tPMDCollab_1\tSad,Joyous,Crying,Inspired,Sigh,Pain,Shouting,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2022-09-01 05:10:17.156965\t<@!801938240562397194>\tCUR\tPMDCollab_1\tHappy",
+    "2023-06-17 22:33:42.188444\t<@!216640380408430592>\tCUR\tPMDCollab_2\tSad,Joyous,Special1,Happy,Crying,Inspired,Sigh,Pain,Shouting,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "arbok": {
+   "dex": 24,
+   "walkSha256": "1c9de0c53d3391b3181e0c07b9be77f9b48696797512f7a86deda8bc58745607",
+   "portraitSha256": "740a27678a54a1feed4e8c42cf2c23858b101a4f18d3db11144245ceb86df921",
+   "spriteCredits": [
+    "2022-12-16 19:40:57.548341\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Twirl,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.415196\tCHUNSOFT\tCUR\tUnspecified\tAngry,Normal,Pain,Surprised",
+    "2021-01-19 21:49:06.546667\t<@!128989288665710592>\tOLD\tPMDCollab_1\tAngry,Happy,Normal,Pain,Shouting,Surprised",
+    "2021-02-08 06:49:45.143505\t<@!217899432652308480>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-07-26 18:23:33.488968\t<@!356635814668664832>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Shouting,Stunned,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "pikachu": {
+   "dex": 25,
+   "walkSha256": "5cfc2c775708c28c11f98e027e883261ab3ae4276e51621eec11c979598651f9",
+   "portraitSha256": "d8b4b0ca1243cc868cf628a4b3bda9f57b99d05dbf5be372c17c1f3a5c255eba",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.416193\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,QuickStrike,Shoot,Shock,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate,EventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,Faint,HitGround"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.417190\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-02-03 17:34:26.112052\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special1,Special2,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "raichu": {
+   "dex": 26,
+   "walkSha256": "6526184cf16f5b97a1fc2d051e423f96b83843e2bf052ac9b1f1b12f90c90a70",
+   "portraitSha256": "f0f636171aab8b200c8ce47781b79e0b179325a1613f94d4667c94aaab20b903",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.421179\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,QuickStrike,Shoot,Shock,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2025-12-23 02:47:04.237398\t<@!217653022094786560>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2025-12-23 02:50:14.012801\t<@!276369635304275968>\tCUR\tCC_BY-NC_4\tTrip,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.422178\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-11-15 02:31:17.234012\t<@!322382592202637322>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2020-11-24 00:16:24.958081\t<@!322382592202637322>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2020-12-12 21:20:07.664193\t<@!322382592202637322>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2020-12-13 01:02:26.785968\t<@!322382592202637322>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2020-12-15 01:13:36.381941\t<@!322382592202637322>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-02-26 01:30:28.859659\t<@!322382592202637322>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-05-22 01:47:54.397666\t<@!270755102178934785>\tOLD\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2023-06-30 07:10:13.541878\t<@!350050109741858829>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "sandshrew": {
+   "dex": 27,
+   "walkSha256": "23fc8ce093564ac34e54c1fe41b185c93364c35a3e6ff37c1583c47c9ae02e99",
+   "portraitSha256": "aa3ca50a4b80a3e313a632949e69d317d3ba9175e0ab12aad7cc6acc30ca05a2",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.425171\tCHUNSOFT\tCUR\tUnspecified\tAttack,Charge,Double,Hop,Hurt,Idle,Rotate,Sleep,Strike,Swing,Walk,Withdraw",
+    "2021-11-08 23:42:12.507887\t<@!237286997645983744>\tCUR\tPMDCollab_1\tEventSleep,Laying,Wake",
+    "2023-09-27 03:52:56.017938\t<@!169247379453640706>\tCUR\tPMDCollab_2\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2023-10-05 00:08:19.400287\t<@!169247379453640706>\tCUR\tPMDCollab_2\tEat,Sit",
+    "2023-10-05 01:31:41.533822\t<@!169247379453640706>\tCUR\tPMDCollab_2\tPull,Sit"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.426168\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-13 10:34:02.337358\t<@!157339721729572864>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2020-12-13 23:44:07.993171\t<@!157339721729572864>\tCUR\tPMDCollab_1\tJoyous,Surprised,Normal",
+    "2023-04-21 02:39:29.597665\t<@!576876006636519434>\tCUR\tPMDCollab_1\tSad,Joyous,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "sandslash": {
+   "dex": 28,
+   "walkSha256": "1b6012d1d07e8b6821e702df9d6308f14b67c21cb0bddfefd797b4c4fb5bb1aa",
+   "portraitSha256": "4d027527e77e1fa52afa57eb62dc665a91572a725ae48fdc62297a44200bc0ee",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.429159\tCHUNSOFT\tCUR\tUnspecified\tAttack,Charge,Double,Hop,Hurt,Idle,Rotate,Sleep,Strike,Swing,Walk,Withdraw",
+    "2021-10-10 13:15:42.860541\t<@!356635814668664832>\tCUR\tPMDCollab_1\tAttack,Charge,Cringe,DeepBreath,Double,Eat,EventSleep,Faint,Float,Head,HitGround,Hop,Hurt,Idle,Laying,LeapForth,LookUp,LostBalance,Nod,Pain,Pose,Pull,Rotate,Sink,Sit,Sleep,Strike,Swing,Trip,Tumble,TumbleBack,Wake,Walk,Withdraw",
+    "2022-01-13 02:05:13.806016\t<@!365627932888268800>\tOLD\tPMDCollab_1\tNod",
+    "2022-04-23 04:26:34.345263\t<@!356635814668664832>\tCUR\tPMDCollab_1\tEat,Sit"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.430154\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-10-01 14:55:50.794726\t<@!365627932888268800>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-10-16 02:26:05.918378\t<@!365627932888268800>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-03-06 07:33:55.982952\t<@!238146046146904069>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "nidoranF": {
+   "dex": 29,
+   "walkSha256": "dc18d551e31e96fa2c73461c052c243a621df088e54e93c978ba876e8cb20c42",
+   "portraitSha256": "e18f339de0d03de00f5e41eb69350c694d045ce7befb061eb35b7b8ef2385337",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.432151\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiScratch,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.432151\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-27 05:38:57.168334\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-05-25 18:51:17.110814\t<@!801938240562397194>\tCUR\tPMDCollab_1\tAngry,Crying,Inspired,Joyous,Normal,Pain,Shouting,Sigh,Special0,Special1,Special2,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "nidorina": {
+   "dex": 30,
+   "walkSha256": "888554895442c52fdf986d5ecef69ae4287ee78784650d24eb6c297a8794b74e",
+   "portraitSha256": "5a3339c3d41140a917ffa0e36903f4e74808bb54865f64cc685528a1a0ba0035",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.434146\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiScratch,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.435140\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2023-01-23 20:07:33.305292\t<@!216640380408430592>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2023-03-21 15:16:40.341203\t<@!216640380408430592>\tCUR\tPMDCollab_1\tSigh,Surprised"
+   ]
+  },
+  "nidoqueen": {
+   "dex": 31,
+   "walkSha256": "f487e5b74299137a435e5c9004046748afc33f634a4244d6505e8b9cd7672cdb",
+   "portraitSha256": "6e0ebd3fb8ec7a67b10dbe201b22fd38f847a0b21247f49feae77b2d3cc754a8",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.437137\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiScratch,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2026-09-11 16:24:40.075718\tCHUNSOFT\tCUR\tCC_BY-NC_4\tNormal",
+    "2026-09-11 16:26:45.910564\t<@!237286997645983744>\tCUR\tCC_BY-NC_4\tSpecial0,Special3",
+    "2026-10-01 17:30:34.236574\t<@!216640380408430592>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "nidoranM": {
+   "dex": 32,
+   "walkSha256": "526d8779bf170b841fde3b324b17b83d4bc0ddc70fb46b07b6b911060ecc1ee7",
+   "portraitSha256": "a3409a399ccf69008f46fbed196aada6c293d0a694c0a376989c94e465e09e65",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.439130\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Appeal,SpAttack,Emit,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.440127\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-31 11:08:24.720788\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "nidorino": {
+   "dex": 33,
+   "walkSha256": "d2c4945944b04c29026d3c9423e41d384052d750ab0b8d6cb962e307b0dd4f22",
+   "portraitSha256": "06f9f2978f73f6755f646a9c39b044799c0c6eb5ed20816cd1e4fa945212d753",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.441125\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Appeal,SpAttack,Emit,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.443123\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2025-07-01 06:01:06.532342\t<@!1377429093997477928>\tCUR\tCC_BY-NC_4\tPain",
+    "2025-07-23 23:25:47.997855\t<@!1377429093997477928>\tCUR\tCC_BY-NC_4\tHappy,Inspired"
+   ]
+  },
+  "nidoking": {
+   "dex": 34,
+   "walkSha256": "47e73a0dbadc870b3dba8ac816b1e43f0359aba2797bef2569883894793cef5c",
+   "portraitSha256": "e68ab68c35fc39345b41218feb472382f41f47836ad3b9027db25fc2e38afd87",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.445116\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Rumble,Sound,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.446112\tCHUNSOFT\tCUR\tUnspecified\tNormal,Surprised",
+    "2020-12-25 19:07:58.898943\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-03-06 02:38:56.561948\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-06-30 14:56:14.447958\t<@!237286997645983744>\tCUR\tPMDCollab_1\tNormal,Special0,Special3,Surprised"
+   ]
+  },
+  "clefairy": {
+   "dex": 35,
+   "walkSha256": "44f655d401567a7b9e409078d1b104eca91143efe9144f86c35bae94b5c8a83d",
+   "portraitSha256": "7aaae3c9a92a922d0671033997cfbcd854976afca53b355f6a549c610846ae35",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.447108\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Withdraw,Dance,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.448107\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2020-12-21 20:18:18.431415\tESTELSTARLIGHT\tCUR\tPMDCollab_1\tAngry,Angry^,Crying,Crying^,Determined,Determined^,Dizzy,Dizzy^,Happy,Happy^,Inspired,Inspired^,Joyous,Joyous^,Normal,Normal^,Pain,Pain^,Sad,Sad^,Shouting,Shouting^,Sigh,Sigh^,Stunned,Stunned^,Surprised,Surprised^,Teary-Eyed,Teary-Eyed^,Worried,Worried^"
+   ]
+  },
+  "clefable": {
+   "dex": 36,
+   "walkSha256": "7e72c95984fc4eab6f8f016cc6ec446bba33e7c404569c800f4cef304ea38939",
+   "portraitSha256": "6a408c990e94ff43931b65bd6b586bd48356b5e06ec9f717bf7f3d480100bf90",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.449104\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Withdraw,Dance,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.450103\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2021-03-31 10:07:30.234409\t<@!784171246011023481>\tCUR\tPMDCollab_1\tAngry,Angry^,Crying,Crying^,Determined,Determined^,Dizzy,Dizzy^,Happy,Happy^,Inspired,Inspired^,Joyous,Joyous^,Normal,Normal^,Pain,Pain^,Sad,Sad^,Shouting,Shouting^,Sigh,Sigh^,Stunned,Stunned^,Surprised,Surprised^,Teary-Eyed,Teary-Eyed^,Worried,Worried^",
+    "2022-11-24 04:05:28.856340\t<@!861005464682889266>\tCUR\tPMDCollab_1\tSad,Joyous,Sad^,Joyous^,Happy,Crying,Inspired,Sigh,Happy^,Crying^,Inspired^,Sigh^,Pain,Shouting,Surprised,Stunned,Pain^,Shouting^,Surprised^,Stunned^,Angry,Teary-Eyed,Dizzy,Angry^,Teary-Eyed^,Dizzy^,Worried,Determined,Worried^,Determined^"
+   ]
+  },
+  "vulpix": {
+   "dex": 37,
+   "walkSha256": "e2d911614423ffa3675f60d653d947394d5a587cf53a688cd13ab3322c157925",
+   "portraitSha256": "3fa5e56d2d8abd1df1c2d80e1d3b7db070fa894337bb4768145dc17df99d4e7f",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.452098\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Appeal,SpAttack,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate,EventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,Faint,HitGround"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.452098\tCHUNSOFT\tCUR\tUnspecified\tNormal,Happy,Pain,Angry,Worried,Sad,Crying,Shouting,Teary-Eyed,Determined,Joyous,Inspired,Surprised,Dizzy,Sigh,Stunned"
+   ]
+  },
+  "ninetales": {
+   "dex": 38,
+   "walkSha256": "905e6511666f0be13efc3317d4b95653085eac09698a8d05e1e39ee989f47ea4",
+   "portraitSha256": "9ab072a10504e49714707261145341ae85176d409784d0cb4e38ad8c65e137cb",
+   "spriteCredits": [
+    "2022-12-17 00:12:55.888411\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Appeal,SpAttack,RearUp,Swing,Double,Rotate,Hop",
+    "2022-12-17 20:31:06.098012\t<@!544245909639397378>\tCUR\tPMDCollab_1\tWalk,Attack,EventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2024-07-04 16:57:42.572810\tCHUNSOFT\tCUR\tCC_BY-NC_4\tNormal",
+    "2024-07-04 17:14:25.154177\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tSad,Joyous,Special1,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Special2,Worried,Determined,Special0"
+   ]
+  },
+  "jigglypuff": {
+   "dex": 39,
+   "walkSha256": "ac5b6bcd172e6dbf6c6dd9978d4b69c093f6d540f9fa41050212c6aa3946f21c",
+   "portraitSha256": "2aa672368217d7ac9d466276db868e90f937ddf7b9dff676ca7455aaa20cd6d8",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.456087\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Slam,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2025-03-11 02:56:35.847602\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2025-03-16 10:21:23.990862\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tNod"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.456087\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-19 22:45:38.221742\t<@!314519507869761556>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-08-10 21:11:03.642229\t<@!237286997645983744>\tCUR\tPMDCollab_1\tHappy,Joyous,Normal,Special0"
+   ]
+  },
+  "wigglytuff": {
+   "dex": 40,
+   "walkSha256": "ed5b6fc945882e49ba701043497d2e897f222e716b0979c34d4eb0d5d1cf17ab",
+   "portraitSha256": "95dfc23b22a87c86beac12a286730206b361554f77c5b579c82b3715682406d5",
+   "spriteCredits": [
+    "2022-12-16 19:40:53.548733\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Slam,Withdraw,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2022-09-01 03:13:12.906001\tCHUNSOFT\tCUR\tUnspecified\tNormal,Sad,Happy,Crying,Surprised,Teary-Eyed,Worried",
+    "2022-09-01 03:54:33.430710\t<@!421379254077620225>\tCUR\tPMDCollab_1\tJoyous,Angry,Dizzy,Determined",
+    "2022-09-01 03:59:25.543478\t<@!237286997645983744>\tCUR\tPMDCollab_1\tShouting",
+    "2022-09-01 04:04:09.342521\t<@!861005464682889266>\tCUR\tPMDCollab_1\tInspired,Sigh,Pain,Stunned",
+    "2023-09-17 01:49:26.517326\t<@!560604377203736617>\tCUR\tPMDCollab_2\tSigh,Pain,Shouting,Stunned,Angry,Dizzy,Determined"
+   ]
+  },
+  "zubat": {
+   "dex": 41,
+   "walkSha256": "37323d0e60074800f58a896d0d7ce9ad940ae9e34357fd10c472cb8b571db139",
+   "portraitSha256": "f4b5d2b353eeacbf38a289c646d92395f7912d68156a685cc5010b82d8f55755",
+   "spriteCredits": [
+    "2022-12-16 19:41:09.853923\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Swing,Double,Rotate,Hop,Hover"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.462069\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-10-03 20:08:45.261916\t<@!388753676140806175>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special0,Special1,Special2,Special3,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "golbat": {
+   "dex": 42,
+   "walkSha256": "0bd763da977f6ebdd84e5cb4fa5474872c5d180ab840ea8a45f632ef8ad1fabf",
+   "portraitSha256": "1c5216aeaae32e63c9608c7e891fbb914623073c4217f6dea1d7a47b452881af",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.464065\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Hover,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.465060\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-11-07 07:12:16.526723\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "oddish": {
+   "dex": 43,
+   "walkSha256": "9d8b24b29c664e9053c98f7712a94d0113e41342e742fab74de482c5304414fb",
+   "portraitSha256": "3ef0142b454020481f3ee30961dff59a7c93d41198db26d77fd7831e4a1e3669",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.468055\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.468055\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-11-05 20:23:05.659687\t<@!273594331577974785>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-01-10 07:03:14.591973\t<@!576876006636519434>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2025-12-19 16:09:38.893762\t<@!273594331577974785>\tCUR\tCC_BY-NC_4\tDizzy"
+   ]
+  },
+  "gloom": {
+   "dex": 44,
+   "walkSha256": "127c937837a92d22b9ba31bdc7ea5478626c9b678c8c5e4fd6c2631307c07700",
+   "portraitSha256": "3d73de0b4b00da9f7cd41856977ab6cec25d18c4a565ec2234f2cfa8b6924e41",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.470049\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.470049\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2025-04-30 16:50:40.859051\t<@!1346022682667388968>\tCUR\tCC_BY-NC_4\tSad,Joyous,Sad^,Joyous^,Happy,Crying,Inspired,Sigh,Happy^,Crying^,Inspired^,Sigh^,Pain,Shouting,Surprised,Stunned,Pain^,Shouting^,Surprised^,Stunned^,Angry,Teary-Eyed,Dizzy,Angry^,Teary-Eyed^,Dizzy^,Worried,Determined,Worried^,Determined^"
+   ]
+  },
+  "vileplume": {
+   "dex": 45,
+   "walkSha256": "259f42559a1592fbdf43e0c6da1730ed972aaecb0b5411024a2b7644db581e1e",
+   "portraitSha256": "62d6195bbc92b0944896b0e270fe6fc842f9841ac113caffb2c94d2d6883b362",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.474038\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.475034\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "paras": {
+   "dex": 46,
+   "walkSha256": "2b56f3d2a80c70c2dc2a6aa0802619576a8e4878c75afe537e9fc754747a023f",
+   "portraitSha256": "2e369f113e852a740d12a4f177a3e8a88a78882ce70650f4c3d80e589613e8d9",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.478026\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.479025\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-03-31 21:21:52.708846\t<@!784171246011023481>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-12-13 12:15:19.083911\t<@!350050109741858829>\tCUR\tPMDCollab_2\tHappy,Pain,Dizzy",
+    "2024-02-19 17:17:10.450635\t<@!193530896211509248>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "parasect": {
+   "dex": 47,
+   "walkSha256": "3fbb6c4ce9265c45239473c70b9fa553cbd88d43a2ed9f02d9482268a66347d6",
+   "portraitSha256": "f71f38caf9012e480436d1e0f785ca5107a34f8718db7c967440457375bbd88e",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.481018\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.481018\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "venonat": {
+   "dex": 48,
+   "walkSha256": "9b7e93c8acec93568a9f2903dabd516156a037d9dc33ee8759b8701792330fa8",
+   "portraitSha256": "d234c74bdd5a5aab08d048813186cc58c4921a7619e716c395e6efb51aa9809b",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.483018\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2026-01-25 18:03:05.145792\t<@!275075929905168384>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.484013\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2023-12-11 16:50:12.462189\t<@!230913498916323329>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "venomoth": {
+   "dex": 49,
+   "walkSha256": "9559743a995b53e68a0d8013ced72a472de0fe5e838ee0b1582a4b264c5645cf",
+   "portraitSha256": "0896dbfd2512eee897743ac90b5f5b4a27ea65fbf46f4782fac9de0f38451b0e",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.485007\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,FlapAround,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.486005\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2023-02-22 04:54:24.126558\t<@!138236921980649472>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2023-02-22 06:21:08.308193\t<@!181829556930347009>\tCUR\tPMDCollab_1\t\""
+   ]
+  },
+  "diglett": {
+   "dex": 50,
+   "walkSha256": "d739b65aae070b3f20df30d8a9fb85247b93a339bcb435788963052e5a271407",
+   "portraitSha256": "aa3614b0db6ac2ba608a819f222fd2fe8333064b437066fce2c2508229df81cb",
+   "spriteCredits": [
+    "2022-12-16 20:06:33.182862\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Twirl,Swing,Double,Rotate,Hop",
+    "2025-09-12 21:14:30.049805\t<@!117780585635643396>\tOLD\tCC_BY-NC_4\tPose"
+   ],
+   "portraitCredits": [
+    "2024-11-29 23:14:49.581607\tCHUNSOFT\tCUR\tCC_BY-NC_4\tNormal,Stunned",
+    "2024-11-29 23:16:48.029197\t<@!861005464682889266>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Shouting,Surprised,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2025-01-10 23:56:33.154194\t<@!228595807132057600>\tCUR\tCC_BY-NC_4\tPain"
+   ]
+  },
+  "dugtrio": {
+   "dex": 51,
+   "walkSha256": "f1eef631a009942eb8cc4db126a95797971f60231bce21c972968690a6824432",
+   "portraitSha256": "a7f19ce2c5fa14f4cd70609ae71602021e7aba6a3bb4a0502d82b8603380294e",
+   "spriteCredits": [
+    "2022-12-16 20:06:37.767376\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,SpAttack,Swing,Double,Rotate,Hop",
+    "2025-09-12 21:14:37.896970\t<@!117780585635643396>\tOLD\tCC_BY-NC_4\tPose"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.489996\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-06-02 05:24:19.943182\t<@!861005464682889266>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "meowth": {
+   "dex": 52,
+   "walkSha256": "c58d87c7bc111288963f7df341e7c38f444908104859810bc505107212cc6eb9",
+   "portraitSha256": "43871b52d93a4fe8e91588c1baa0593c0fdfaccfd1ae7b1a3fe9faa6097212c8",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.491989\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,MultiStrike,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate,EventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,Faint,HitGround"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.492991\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-02-03 17:34:57.133303\tCHUNSOFT\tCUR\tUnspecified\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special1,Special2,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-09-23 04:59:41.214173\t<@!772726854188400641>\tCUR\tPMDCollab_1\tSpecial0"
+   ]
+  },
+  "persian": {
+   "dex": 53,
+   "walkSha256": "8a4a16f4409b34514adebc153ebb63d96bad812d5a9a0dc9cd090806c48969b0",
+   "portraitSha256": "91a70fed00965441a961117aea85842fc69fcae47e3c65f748368187905f0c45",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.493985\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.495012\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-03-20 08:37:45.013433\t<@!544245909639397378>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-21 00:46:08.847478\t<@!356635814668664832>\tCUR\tPMDCollab_1\tJoyous,Happy,Crying,Inspired,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "psyduck": {
+   "dex": 54,
+   "walkSha256": "890be68026823e8c9807c5978d7420665bac67db0f7f5126a30bbf4c1ce9611e",
+   "portraitSha256": "e93ed7dbb47945570b244ffc6a7319d7989450eb6915c32801436e9078324bee",
+   "spriteCredits": [
+    "2022-12-16 20:06:38.135514\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,MultiScratch,Twirl,Swing,Double,Rotate,Hop,Pose"
+   ],
+   "portraitCredits": [
+    "2023-01-23 08:38:01.777219\tCHUNSOFT\tCUR\tUnspecified\tNormal,Sad,Happy,Crying,Inspired,Pain,Shouting,Surprised,Angry,Teary-Eyed,Worried",
+    "2023-09-30 01:10:58.731525\t<@!273594331577974785>\tCUR\tPMDCollab_2\tSigh,Stunned,Dizzy,Determined",
+    "2023-09-30 03:21:41.940839\t<@!593113130213572610>\tCUR\tPMDCollab_2\tJoyous",
+    "2024-02-13 20:36:12.737818\t<@!593113130213572610>\tCUR\tPMDCollab_2\tShouting"
+   ]
+  },
+  "golduck": {
+   "dex": 55,
+   "walkSha256": "58e50d7f4b3f8999cc49e0399f3875f20b7bc73828df0210776fb77bc43f8cd4",
+   "portraitSha256": "a0f0cff962d23ad84d746172329d74153b4841542a537351af0ff49ea1e2d023",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.498972\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiScratch,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.498972\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-01-18 09:07:24.255871\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2026-02-25 17:49:36.011933\t<@!330751862590406656>\tCUR\tCC_BY-NC_4\tCrying,Stunned,Dizzy"
+   ]
+  },
+  "mankey": {
+   "dex": 56,
+   "walkSha256": "a88e9011f7aa2e62b3f1893924fd7d89ce1eef19a46bfe39ce07ab90f5ac6e15",
+   "portraitSha256": "14b16bd66557c988891f3085bc4b42b68c8daccbdd0cda09f4310db3ed12f3e7",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.500964\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Chop,MultiStrike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.501965\tCHUNSOFT\tCUR\tUnspecified\tNormal,Happy",
+    "2022-10-08 23:14:03.711831\t<@!544245909639397378>\tCUR\tPMDCollab_1\tInspired,Angry"
+   ]
+  },
+  "primeape": {
+   "dex": 57,
+   "walkSha256": "6c852396b8c378864b82214ae78ea8f40710b3a18d7add5a0f6ffe4eed04424d",
+   "portraitSha256": "4f07e75669e3b505dbbc3a311b7d58f8d457dc06ee6b97be5349a00237be378e",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.504955\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,MultiStrike,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.505953\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^"
+   ]
+  },
+  "growlithe": {
+   "dex": 58,
+   "walkSha256": "eefaea9bf9241ced7639e6adb976e8ccbc5b2ecac2fa3e1e37708e290302f529",
+   "portraitSha256": "571c6a11b83c8622e0b77e45b879c86bab55f9067ca017b92faff20131a67bdc",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.507947\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Rumble,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2024-04-24 10:39:15.896788\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tEat,Cringe",
+    "2026-07-28 00:43:16.483827\t<@!1377429093997477928>\tCUR\tCC_BY-NC_4\tEventSleep"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.508946\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-10-27 19:21:36.059210\t<@!513590747694497792>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-02-22 09:09:18.844115\t<@!120852359676035072>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "arcanine": {
+   "dex": 59,
+   "walkSha256": "334750447c22099cf87fc6cf7804f4490bb47f87581c5134a05c0998aeb4537e",
+   "portraitSha256": "ca862c03cc8a13cdf649fdd9f0dcaf118b0d408153b18c8628072dc7ce0f8370",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.511936\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,QuickStrike,Shoot,SpAttack,Rumble,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.511936\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-04-19 02:43:37.028466\t<@!544245909639397378>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special0,Special1,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-25 08:29:06.110038\t<@!544245909639397378>\tCUR\tPMDCollab_1\tSigh,Shouting,Surprised,Determined"
+   ]
+  },
+  "poliwag": {
+   "dex": 60,
+   "walkSha256": "b4a9006f9a2afa2f69ddb34b85de1c636f6024b97eabfad9a0ce29188b6bd1e3",
+   "portraitSha256": "c482c9d87d06d8b1dd398e25d8d3f6ff6d3fa8b78e29bbc63f9059deb1a649be",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.513930\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,RearUp,Appeal,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.513930\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2022-06-12 15:22:11.876436\t<@!662304890143375391>\tCUR\tPMDCollab_1\tSad,Joyous,Sad^,Joyous^,Happy,Crying,Inspired,Sigh,Happy^,Crying^,Inspired^,Sigh^,Pain,Shouting,Surprised,Stunned,Pain^,Shouting^,Surprised^,Stunned^,Angry,Teary-Eyed,Dizzy,Angry^,Teary-Eyed^,Dizzy^,Worried,Determined,Special0,Worried^,Determined^,Special0^"
+   ]
+  },
+  "poliwhirl": {
+   "dex": 61,
+   "walkSha256": "8482ee9bb2e530f56fcd37d3a0d6265640f5e1016d33a59b5aa3cc78262e9aed",
+   "portraitSha256": "8841555e1e6dbeed9635086783800ddb51fa1ccd0e84d372d10569840b472aad",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.515924\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.516922\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2020-12-17 06:32:40.348008\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Angry^,Crying,Crying^,Determined,Determined^,Dizzy,Dizzy^,Happy,Happy^,Inspired,Inspired^,Joyous,Joyous^,Normal,Normal^,Pain,Pain^,Sad,Sad^,Shouting,Shouting^,Sigh,Sigh^,Stunned,Stunned^,Surprised,Surprised^,Teary-Eyed,Teary-Eyed^,Worried,Worried^",
+    "2025-06-06 17:33:26.247370\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tSad,Joyous,Sad^,Joyous^,Happy,Crying,Inspired,Sigh,Happy^,Crying^,Inspired^,Sigh^,Pain,Shouting,Surprised,Stunned,Pain^,Shouting^,Surprised^,Stunned^,Angry,Teary-Eyed,Dizzy,Angry^,Teary-Eyed^,Dizzy^,Worried,Determined,Worried^,Determined^"
+   ]
+  },
+  "poliwrath": {
+   "dex": 62,
+   "walkSha256": "df824077d96c0196ff3e167eaf26c1c2ac4273d695eae7591440cdd6e1755eff",
+   "portraitSha256": "95ad343b60e5de8e9fd254340e663ce60ec6228824706a1a3b55228b845ac779",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.517919\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.518916\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2024-06-17 17:42:54.741973\t<@!108260609241423872>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2024-06-24 18:14:07.127697\t<@!108260609241423872>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2024-06-25 01:01:37.797531\t<@!108260609241423872>\tCUR\tCC_BY-NC_4\tSad,Crying",
+    "2026-07-18 02:03:06.756794\t<@!108260609241423872>\tCUR\tCC_BY-NC_4\tCrying,Inspired,Pain,Surprised,Stunned,Teary-Eyed,Worried",
+    "2026-07-26 20:56:59.331704\t<@!1377429093997477928>\tCUR\tCC_BY-NC_4\tSad^,Joyous^,Happy^,Crying^,Inspired^,Sigh^,Pain^,Shouting^,Surprised^,Stunned^,Angry^,Teary-Eyed^,Dizzy^,Worried^,Determined^"
+   ]
+  },
+  "abra": {
+   "dex": 63,
+   "walkSha256": "53dc06585a45660cda943823aa481d5bff82543128b3577b057bebb01cf3b83d",
+   "portraitSha256": "46806da17bc250f4ccd16bc6b8ade0922cdfa48b6f325470fffb53b0ab8b998f",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.520911\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Jab,Strike,SpAttack,Shoot,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2024-04-20 08:37:17.096204\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2024-04-24 10:38:58.753469\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Float,Laying"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.520911\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-27 17:09:58.358919\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-05-07 01:54:11.802144\t<@!411407718839222272>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "kadabra": {
+   "dex": 64,
+   "walkSha256": "ec6f1200ff54bafdd2bccfc1aa224c7ef1326d4bbb753564efebb7a6b31fdae8",
+   "portraitSha256": "5ac8ec0c4fdf021a593612a9b5457acbe9ef06dd883e1bab038aebaacfaaf8dd",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.522906\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.523903\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-02-26 03:54:29.723091\t<@!327927398941196289>\tCUR\tPMDCollab_1\tNormal,Surprised",
+    "2021-08-23 05:31:12.591924\t<@!544245909639397378>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-25 08:28:58.430407\t<@!544245909639397378>\tCUR\tPMDCollab_1\tShouting,Surprised,Dizzy,Determined",
+    "2023-12-15 07:24:43.155533\t<@!544245909639397378>\tCUR\tPMDCollab_2\tSad,Happy,Crying,Teary-Eyed,Dizzy,Determined"
+   ]
+  },
+  "alakazam": {
+   "dex": 65,
+   "walkSha256": "472a6e8e1517ff6ddc6ae027d90d34d580cfc3acd57363c4907de959c2e37c0c",
+   "portraitSha256": "0d870a7276d136536a2c5f13f87b8843d7eb8520e69491081fa31f72bb78941a",
+   "spriteCredits": [
+    "2022-12-16 20:06:45.260653\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,SpAttack,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.526899\tCHUNSOFT\tCUR\tUnspecified\tNormal,Happy,Surprised",
+    "2022-12-16 10:13:32.175407\t<@!861005464682889266>\tCUR\tPMDCollab_1\tSad,Joyous,Crying,Inspired,Sigh,Pain,Shouting,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "machop": {
+   "dex": 66,
+   "walkSha256": "59f4ecd71b27453edeaa570032b13785d4a4c56108b947ccdcf19ea77331bf83",
+   "portraitSha256": "d4a7c918cb5ac6c9580d0210f70faebeddc42124a7071974ed8116621f2e6669",
+   "spriteCredits": [
+    "2022-12-17 00:12:51.188119\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Kick,Swing,Double,Rotate,Hop,Pose",
+    "2022-12-20 11:53:56.258311\t<@!237286997645983744>\tCUR\tPMDCollab_1\tEventSleep,Wake,Eat,Tumble,Pull,Pain,Float,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2023-01-23 08:38:06.421209\tCHUNSOFT\tCUR\tUnspecified\tNormal,Sad,Happy,Crying,Inspired,Pain,Shouting,Surprised,Angry,Teary-Eyed,Worried",
+    "2023-09-30 01:11:03.095783\t<@!273594331577974785>\tCUR\tPMDCollab_2\tSigh,Stunned,Dizzy,Determined",
+    "2023-09-30 03:21:50.494533\t<@!593113130213572610>\tCUR\tPMDCollab_2\tJoyous",
+    "2024-02-13 20:36:19.717574\t<@!593113130213572610>\tCUR\tPMDCollab_2\tShouting"
+   ]
+  },
+  "machoke": {
+   "dex": 67,
+   "walkSha256": "deaab61e394346ea58351e299706a2748c6e750055c18948b80551253004b152",
+   "portraitSha256": "2deec300a0ec8d3e14101581c4bd66ce0409bede031df223180f7856b220e628",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.531884\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Punch,Shoot,Kick,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.531884\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-01-17 09:13:20.835995\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "machamp": {
+   "dex": 68,
+   "walkSha256": "e169fb82de0226d8abfbc73e6b837af41cfb19347f71943bea804dfe5fc6120f",
+   "portraitSha256": "bb2ad88a3cc71112a627ef1c0d2e72756b04a8c3f845baf35869a3cb112b8a29",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.533877\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Punch,Shoot,Kick,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.534876\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "bellsprout": {
+   "dex": 69,
+   "walkSha256": "fb97696bc3e3614d83f651723cdc8525d155a39f10b33f4de52aaa9cc5f93e93",
+   "portraitSha256": "eea916baa38109b1a0fadf4d11191a49448c72a9e04f6f122e5aadedea7cb349",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.535873\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.536870\tCHUNSOFT\tCUR\tUnspecified\tNormal,Pain",
+    "2021-02-19 16:00:13.470486\t<@!436940337865293834>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-12 05:50:37.757171\t<@!544245909639397378>\tCUR\tPMDCollab_1\tHappy,Surprised,Worried",
+    "2023-07-19 20:45:35.683829\t<@!436940337865293834>\tCUR\tPMDCollab_2\tSad,Joyous,Dizzy"
+   ]
+  },
+  "weepinbell": {
+   "dex": 70,
+   "walkSha256": "5ffeaf5af6a0e4180d52c82f2c005f67e85bb0c4b0df82f295b402c8a0c5f6b1",
+   "portraitSha256": "ce472486bfcbdc19b8414fca12a0e6409dabbc5a4fabccdac8536d3267c0d0fb",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.537866\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiStrike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.538865\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2026-02-18 02:47:16.732570\t<@!350050109741858829>\tCUR\tCC_BY-NC_4\tPain,Pain^"
+   ]
+  },
+  "victreebel": {
+   "dex": 71,
+   "walkSha256": "dfe143633931a28f6fcb22b2857875e40968ba068b3949fdfdc4bbb1f1a4de64",
+   "portraitSha256": "65633999fcd16c417cf13b0ffb0aeb9bc971e78ef70ea550348cc24c30dbe08c",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.539863\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.540860\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^"
+   ]
+  },
+  "tentacool": {
+   "dex": 72,
+   "walkSha256": "91449da3edb0b17d94d1d7cd2a5c32812438859077f9cb7de0f58a709291da29",
+   "portraitSha256": "31773cd3c23e58ee4edba1e068a6892b344b07a12a19637caeb6fc9d2b9a84a9",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.542853\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Slam,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.543855\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-07-14 21:12:49.035734\t<@!330751862590406656>\tCUR\tPMDCollab_1\tAngry",
+    "2025-06-26 14:47:30.000520\t<@!255219192901402624>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "tentacruel": {
+   "dex": 73,
+   "walkSha256": "64be4736f766def612d9761bc03d4afbb64ffe1bed4e37b47d5fa7a8ce2c4e10",
+   "portraitSha256": "abecb51db7c79f70a52112ec466d46b386ec257da556ab4e079aa813e7ff00ca",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.546843\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Slam,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.547841\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "geodude": {
+   "dex": 74,
+   "walkSha256": "a0d4753f962a93ee469bfb66e3a0acd8799f5d0a989f1527397689470384e0b2",
+   "portraitSha256": "d9de4a1396e6ae5cd7fe2eee936c2a2ee618b1e38eafd29339f287ed04238a8f",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.548838\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Punch,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.549835\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2026-05-09 23:04:54.211570\t<@!1377429093997477928>\tCUR\tCC_BY-NC_4\tHappy,Inspired,Pain"
+   ]
+  },
+  "graveler": {
+   "dex": 75,
+   "walkSha256": "998b9819389dd9a56b6d6bbc3d1c388b0dcb805f601488cee3d2a8ca926e3f7b",
+   "portraitSha256": "0400b41589439d4ef0c29ade42702bfc727d9b55fb411bfb6fd909c7b3af309c",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.550832\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Slam,SpAttack,Rumble,Shoot,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2024-03-08 03:18:31.185092\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tSpecial0",
+    "2024-03-13 02:27:37.813866\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tTumble,Cringe,TumbleBack"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.551829\tCHUNSOFT\tCUR\tUnspecified\tAngry,Joyous,Normal,Surprised",
+    "2022-03-29 15:58:28.451645\t<@!283571466891427841>\tCUR\tPMDCollab_1\tAngry,Joyous,Normal,Pain,Surprised,Worried"
+   ]
+  },
+  "golem": {
+   "dex": 76,
+   "walkSha256": "b90f014a4a216feab9af0d149d1517930070dadb15c65316e4d55a7ab8d62ddc",
+   "portraitSha256": "b01989c5b3533bd0cef4b7dfd2fa3ed2e6fd99d77d718f5590765cc6f5d0fc35",
+   "spriteCredits": [
+    "2022-12-16 23:48:21.416574\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Withdraw,Swing,Double,Rotate,Hop",
+    "2024-12-18 09:55:51.875707\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tSpecial0"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.553823\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2023-03-17 04:15:51.598491\t<@!544245909639397378>\tCUR\tPMDCollab_1\tSurprised"
+   ]
+  },
+  "ponyta": {
+   "dex": 77,
+   "walkSha256": "1e6b41df7b572f46d4faaf7a361cb674d7d8f39f7e16632cbfd5d0b02f7cb247",
+   "portraitSha256": "304ed4c6996e6e10c4b3a12825fec7f3ba861b0161b939eb079e4d13ecb8b9fc",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.554821\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2025-03-11 05:13:10.454377\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2025-03-18 05:33:22.818298\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tWake,Nod,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.555819\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-06-12 22:16:17.042543\t<@!555360707617488904>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-06-14 07:43:08.205629\t<@!555360707617488904>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-18 01:56:54.100438\t<@!544245909639397378>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "rapidash": {
+   "dex": 78,
+   "walkSha256": "61880189382705dcf971baee5b4b7ce8acdf63c7ce89dfc4ae259f752b118cf0",
+   "portraitSha256": "a6ef9286f31bae3ec2c4ed759676f2b40c4b827135d38cd5018bb9228994bccd",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.556816\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.557813\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-06-20 17:54:27.917475\t<@!555360707617488904>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2024-07-02 07:09:57.055357\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "slowpoke": {
+   "dex": 79,
+   "walkSha256": "8f9c17c5b5d04759e782036ccbec76eeafed3effd0f46d88565f1ab2460fa684",
+   "portraitSha256": "cb07a76630d997b8730dabfab4d989b866831fd7ae29f83c682072355ece9362",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.559808\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.560807\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-10-02 00:20:27.423845\t<@!136619914512433152>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2022-10-24 02:55:22.566302\t<@!136619914512433152>\tCUR\tPMDCollab_1\tSad",
+    "2023-04-17 16:51:25.800693\t<@!593113130213572610>\tCUR\tPMDCollab_1\tCrying,Sigh,Pain,Surprised,Stunned,Teary-Eyed"
+   ]
+  },
+  "slowbro": {
+   "dex": 80,
+   "walkSha256": "55efb36975eb95833c98a4ccc7614072c8985db884844c5502ae6d3d0676fc6b",
+   "portraitSha256": "9a018dc016a02a459828a4e2b42c95b1c779af77c77c507a481895a75e165e93",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.562800\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Appeal,Shake,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.563798\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-05-11 21:13:20.300704\t<@!330751862590406656>\tCUR\tPMDCollab_1\tDetermined,Happy,Inspired,Normal,Sad,Special3,Stunned,Teary-Eyed",
+    "2023-09-21 01:18:04.102136\t<@!330751862590406656>\tCUR\tPMDCollab_2\tSad,Happy,Inspired,Stunned,Teary-Eyed,Dizzy,Determined"
+   ]
+  },
+  "magnemite": {
+   "dex": 81,
+   "walkSha256": "680523289171c5ca6e3719ad814c8fd1759899c8119e74b8c7a232a0cc13d3a2",
+   "portraitSha256": "a439e5ef650cc5b9c13e7b4ab592fa00bc0fbf77b52611c19da7df164b71e101",
+   "spriteCredits": [
+    "2022-12-16 20:06:45.473215\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,SpAttack,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.565792\tCHUNSOFT\tCUR\tUnspecified\tJoyous,Joyous^,Normal,Normal^,Surprised,Surprised^",
+    "2021-05-26 19:55:24.079474\t<@!801938240562397194>\tCUR\tPMDCollab_1\tAngry,Angry^,Determined,Determined^,Dizzy,Dizzy^,Happy,Happy^,Inspired,Inspired^,Joyous,Joyous^,Normal,Normal^,Pain,Pain^,Sad,Sad^,Shouting,Shouting^,Sigh,Sigh^,Special0,Special0^,Stunned,Stunned^,Surprised,Surprised^,Worried,Worried^",
+    "2021-07-02 15:08:26.902311\t<@!237286997645983744>\tCUR\tPMDCollab_1\tCrying,Crying^,Teary-Eyed,Teary-Eyed^"
+   ]
+  },
+  "magneton": {
+   "dex": 82,
+   "walkSha256": "3dbe328636fb0eeccbae97caba35474e8c26520304e157719c8acedac2cbdc89",
+   "portraitSha256": "0979a1dbe0e9d231882d7dd9bc15c72ad65cd69d611cd9a6db4f28215182a106",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.567786\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.567786\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-12-22 17:15:37.302979\t<@!262696514294513664>\tCUR\tPMDCollab_1\tAngry,Dizzy,Happy,Normal,Pain,Sad,Teary-Eyed",
+    "2022-02-02 10:09:58.037395\t<@!262696514294513664>\tCUR\tPMDCollab_1\tHappy"
+   ]
+  },
+  "farfetchd": {
+   "dex": 83,
+   "walkSha256": "2f75ab73c640d52d0e43f7fd62e4734074bd6b46d765243068c223a93befb8fc",
+   "portraitSha256": "aef2d88834cc20e354c1c3640df71dbee241247b23e3b9a2500dc95d32b7219d",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.569782\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.569782\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2021-02-20 23:56:07.975610\t<@!217899432652308480>\tCUR\tPMDCollab_1\tAngry,Angry^,Crying,Crying^,Determined,Determined^,Dizzy,Dizzy^,Happy,Happy^,Inspired,Inspired^,Joyous,Joyous^,Normal,Normal^,Pain,Pain^,Sad,Sad^,Shouting,Shouting^,Sigh,Sigh^,Stunned,Stunned^,Surprised,Surprised^,Teary-Eyed,Teary-Eyed^,Worried,Worried^"
+   ]
+  },
+  "doduo": {
+   "dex": 84,
+   "walkSha256": "a12e3fdf5cad21578c06fd68981b0a4e7736714f15712c14a491b04f02ec0d4c",
+   "portraitSha256": "af9b74c9341595c2ef9effc29be4ad6a47625d6753a3bdfe653d8fff70ae6f1e",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.571775\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiStrike,Shoot,Jab,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.572773\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-02-18 10:17:23.615063\t<@!540823632054714388>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "dodrio": {
+   "dex": 85,
+   "walkSha256": "06f0b6c6f0ff745a17e91cc158a0e31ef2e662d8e8b91a0ab23228fae86e6f22",
+   "portraitSha256": "567c3c622fee4d91873109908dae43342671cb10da24456c00bce7b7c772a316",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.576765\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiStrike,Shoot,Jab,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.577759\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-07-14 15:51:15.196562\t<@!276369635304275968>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined,Special3"
+   ]
+  },
+  "seel": {
+   "dex": 86,
+   "walkSha256": "0ef2ef8ddfd94ea4288b3f60b6b22150303d0c1d507a78ddf9e88a40639f4630",
+   "portraitSha256": "664f41736c7047474d01c55443aba826f20e696ff624a7554d4af5c1449be520",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.581749\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.581749\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-04-29 23:53:06.581635\t<@!544245909639397378>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-25 17:29:29.629498\t<@!544245909639397378>\tCUR\tPMDCollab_1\tCrying,Inspired,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Determined"
+   ]
+  },
+  "dewgong": {
+   "dex": 87,
+   "walkSha256": "430faf06842395392366a12653e827756b785910ba04f53be2b36944efc5954a",
+   "portraitSha256": "7e0ed6cf3318319c7789145ca0fa0f804986f4bd01c5e0e570afce8d81224ec1",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.583744\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.584741\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-07-13 18:59:00.180233\t<@!401608319762038794>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-12-19 07:58:44.366039\t<@!401608319762038794>\tCUR\tPMDCollab_2\tSad,Happy,Crying,Inspired,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Worried,Determined"
+   ]
+  },
+  "grimer": {
+   "dex": 88,
+   "walkSha256": "e6279af25a648c8a36bbc4448d11c04f46ce2c6fab94a56b4d3344c5b1acc421",
+   "portraitSha256": "678c0b67360567f2fbd1a9434a9a1030b53b1c76a61a79e2c4afe36b56295dd9",
+   "spriteCredits": [
+    "2024-05-06 05:41:25.438424\tCHUNSOFT\tCUR\tCC_BY-NC_4\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Twirl,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.587733\tCHUNSOFT\tCUR\tUnspecified\tNormal,Pain,Surprised"
+   ]
+  },
+  "muk": {
+   "dex": 89,
+   "walkSha256": "50db24ccced618d830da80648a9b378744930a7207025458b94ddf7f784cc03c",
+   "portraitSha256": "beff87e9db6fd908a9c7cc70f38b03c1147ff09f48d8a1e991b9b6fddd424c4c",
+   "spriteCredits": [
+    "2023-09-08 17:19:11.478244\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Twirl,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.589738\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "shellder": {
+   "dex": 90,
+   "walkSha256": "c033f6fd20fe4f2815febc439d31f112ee84c856d750f2dc2c76a1d3cedb8e97",
+   "portraitSha256": "971e4c5e3a93442b895f997d24cafb404b3d515676f7e1ecef46fbe7126922df",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.590725\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2025-07-28 17:24:57.070678\tCHUNSOFT\tCUR\tCC_BY-NC_4\tNormal",
+    "2025-07-28 17:41:36.039178\t<@!356635814668664832>\tCUR\tCC_BY-NC_4\tSad,Joyous,Special1,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined,Special0"
+   ]
+  },
+  "cloyster": {
+   "dex": 91,
+   "walkSha256": "18041ab9c58b8d7a623f99a29085300a1bca99dfabde8a93cb45f8e165f04074",
+   "portraitSha256": "b003df3ee94a4f66c764804529e796cbd1c2641992d1278189be58da1e5460af",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.594715\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.594715\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "gastly": {
+   "dex": 92,
+   "walkSha256": "d60535fae6d2d131c6ba5d75a776446753eef826d956a3827172631d4ed5878f",
+   "portraitSha256": "70bc9d236837cc442be4fc34822506ca5dce2ae0e137346c1227b72e7b40fe7b",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.596710\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Lick,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.597708\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-01-06 16:16:36.392479\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "haunter": {
+   "dex": 93,
+   "walkSha256": "d53ebfe1a9e6a736663b63e7f5c8bc699e9d7632d2d1f10d619a62ca3e50f326",
+   "portraitSha256": "a3fb3198f28069bbe6d5901070aee9f6712be93dd6047ce896eb192e759280a1",
+   "spriteCredits": [
+    "2022-12-16 20:06:58.019393\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,MultiStrike,Lick,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.599700\tCHUNSOFT\tCUR\tUnspecified\tAngry,Dizzy,Joyous,Normal,Pain,Surprised",
+    "2021-06-04 13:01:56.666491\t<@!772726854188400641>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special0,Special1,Special3,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-12-14 16:05:31.607623\t<@!772726854188400641>\tCUR\tPMDCollab_1\tSad,Special1,Happy,Crying,Inspired,Sigh,Shouting,Stunned,Teary-Eyed,Worried,Determined,Special0"
+   ]
+  },
+  "gengar": {
+   "dex": 94,
+   "walkSha256": "be39dae12dae3715a3328628c4c6bc542fc9805d483e877d420d8dac31279a0d",
+   "portraitSha256": "fc8b85ba9fb6267f6c7e8737154aa2058c6edfacb476f45055ab93e3dd209385",
+   "spriteCredits": [
+    "2022-12-17 00:13:11.432426\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Lick,Twirl,Swing,Double,Rotate,Hop",
+    "2023-04-22 22:29:17.717502\t<@!237286997645983744>\tCUR\tPMDCollab_1\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2023-04-20 14:49:55.758882\tCHUNSOFT\tCUR\tUnspecified\tNormal,Sad,Happy,Pain,Surprised,Angry"
+   ]
+  },
+  "onix": {
+   "dex": 95,
+   "walkSha256": "f6a619b7f34f8dab42165d9f1a61b92113f42675d175c6d75ccdf7c68acf03b0",
+   "portraitSha256": "95edb26aa78c4c58de551e45f6e4bc517df613a0dbcad995f7f450978108694b",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.602694\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Slam,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.603691\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2023-03-04 18:43:55.552232\t<@!544245909639397378>\tCUR\tPMDCollab_1\tSurprised"
+   ]
+  },
+  "drowzee": {
+   "dex": 96,
+   "walkSha256": "b7fc0638cb6fc11bb3f447793c42108ca625c78ef1cd9a6c26777479423db100",
+   "portraitSha256": "8d97a0cce8bbf415a17709b9c91a439449833bcc3322be5286fa87abcaa07447",
+   "spriteCredits": [
+    "2022-12-16 20:06:54.472920\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Slam,Twirl,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.605684\tCHUNSOFT\tCUR\tUnspecified\tHappy,Normal,Sad",
+    "2022-03-16 16:38:36.471336\t<@!330751862590406656>\tCUR\tPMDCollab_1\tDetermined,Happy,Normal,Sad,Sigh,Special3,Stunned,Teary-Eyed",
+    "2022-04-11 05:44:26.938151\t<@!128989288665710592>\tCUR\tPMDCollab_1\tAngry,Determined,Happy,Normal,Pain,Sad,Sigh,Special3,Stunned,Teary-Eyed",
+    "2024-02-07 11:43:40.600268\t<@!350050109741858829>\tCUR\tPMDCollab_2\tSurprised,Teary-Eyed,Determined,Special3",
+    "2024-09-28 15:53:06.476223\t<@!330751862590406656>\tCUR\tCC_BY-NC_4\tJoyous"
+   ]
+  },
+  "hypno": {
+   "dex": 97,
+   "walkSha256": "c7538797051ab93c012b60a9573459ddb5d78cc3e328a8fe78a4aaff725792d0",
+   "portraitSha256": "7fa5cebbaab2adc55c82eebec9253fc7dd389f217a662058e84a2c4a5519da44",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.608677\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Punch,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.609677\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-07-26 05:48:45.682248\t<@!330751862590406656>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "krabby": {
+   "dex": 98,
+   "walkSha256": "ec5ad124f4d26c25010694a05ec0f092faaddf58568eb0e0bb429161eb0d7fc7",
+   "portraitSha256": "c87829713b1c47909842120c975ea26de89c04e398edd9b8b072bef5e655e9b0",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.613663\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Slam,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.614661\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-05-07 16:10:13.275339\t<@!967585139485999154>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special3,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "kingler": {
+   "dex": 99,
+   "walkSha256": "cf123ec7cd029afc721d179537d55f788fb868132f4a55bd0afd9c02b8de8d30",
+   "portraitSha256": "2b9ca3ee69935e25152877b51935ae25c75f63148bde2f79aae2e0aefd9e334b",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.615658\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.616656\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2024-11-21 03:34:43.648523\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tSad,Joyous,Sad^,Joyous^,Happy,Crying,Inspired,Sigh,Happy^,Crying^,Inspired^,Sigh^,Pain,Shouting,Surprised,Stunned,Pain^,Shouting^,Surprised^,Stunned^,Angry,Teary-Eyed,Dizzy,Angry^,Teary-Eyed^,Dizzy^,Worried,Determined,Worried^,Determined^"
+   ]
+  },
+  "voltorb": {
+   "dex": 100,
+   "walkSha256": "d3a33aeb5b4f150932fd782a6b9019907aa443c223107a67b82e2c116e2b8e4c",
+   "portraitSha256": "e92ce8cf49a74ac51b8d45ef2a72da2d348305713d1a1fded34df090ff9dd2d1",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.618650\tCHUNSOFT\tCUR\tUnspecified\tAttack,Charge,Double,Hop,Hurt,Idle,Rotate,Sleep,Swing,Twirl,Walk",
+    "2022-06-05 04:07:40.969287\t<@!237286997645983744>\tCUR\tPMDCollab_1\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2023-03-13 02:49:36.058081\t<@!237286997645983744>\tCUR\tPMDCollab_1\tEventSleep,Wake,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.619649\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-01-10 09:27:57.755947\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "electrode": {
+   "dex": 101,
+   "walkSha256": "c02d24fb693354bde6ea34fb7a618ebdca7d4ad975ea13fbe3f554aad42edca1",
+   "portraitSha256": "33fa4bdf353b2b93166458f83b5b26b68b3cd236baa1ec5c1853f8f8b54d123e",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.621644\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,RearUp,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.622639\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-06-09 10:24:23.246149\t<@!772726854188400641>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special0,Special1,Special3,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-05-05 16:18:06.885366\t<@!772726854188400641>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Pain,Sad,Shouting,Sigh,Special0,Special3,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-30 04:29:03.486311\t<@!350050109741858829>\tCUR\tPMDCollab_1\tSpecial1,Crying,Pain,Stunned,Angry,Dizzy,Special0,Special3"
+   ]
+  },
+  "exeggcute": {
+   "dex": 102,
+   "walkSha256": "8b82a76f6d7a5f7cc7da507c18e98c74d30c05c7f726301aa350beaf8da6547f",
+   "portraitSha256": "0b58ac3775c0643e4dab6a97cfd3342e0efb2bf88124432ea45011554c79cfdd",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.623636\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.624636\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "exeggutor": {
+   "dex": 103,
+   "walkSha256": "3531ba64819759990ee721cb19da4612d8f0c859f2c709a93d9edc0d54a59fc3",
+   "portraitSha256": "9839f4700d29c0fcab22273de9c7130c8cfd3d5499aae5b036014f706fcab6f9",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.626631\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Shake,Dance,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.627626\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2023-12-19 11:31:32.000637\t<@!193530896211509248>\tCUR\tPMDCollab_2\tSad,Joyous,Normal^,Sad^,Joyous^,Happy,Crying,Inspired,Sigh,Happy^,Crying^,Inspired^,Sigh^,Pain,Shouting,Surprised,Pain^,Shouting^,Surprised^,Angry,Teary-Eyed,Angry^,Teary-Eyed^"
+   ]
+  },
+  "cubone": {
+   "dex": 104,
+   "walkSha256": "839c41d482239230c15e8ce71ed435f219ee7d511663bdd5ad539dc5d540b44b",
+   "portraitSha256": "9962a0c11360fc7796031a040054f2f3c2ec26887ce5bf69d6838ff0c879e730",
+   "spriteCredits": [
+    "2022-12-17 00:12:56.028560\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,SpAttack,Swing,Double,Rotate,Hop,Pose",
+    "2023-01-02 22:54:59.449267\t<@!356635814668664832>\tCUR\tPMDCollab_1\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Float,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2023-03-18 06:05:50.508814\t<@!965734014604410990>\tCUR\tPMDCollab_1\tDeepBreath",
+    "2026-10-11 21:52:15.062676\t<@!965734014604410990>\tCUR\tCC_BY-NC_4\tDeepBreath",
+    "2026-10-25 06:09:07.952293\t<@!1519393734008115314>\tCUR\tCC_BY-NC_4\tPain"
+   ],
+   "portraitCredits": [
+    "2023-01-23 08:38:10.181997\tCHUNSOFT\tCUR\tUnspecified\tNormal,Sad,Happy,Crying,Inspired,Pain,Shouting,Surprised,Angry,Teary-Eyed,Worried",
+    "2023-09-30 01:11:07.345894\t<@!273594331577974785>\tCUR\tPMDCollab_2\tSigh,Stunned,Dizzy,Determined",
+    "2023-09-30 03:21:45.124378\t<@!593113130213572610>\tOLD\tPMDCollab_2\tJoyous",
+    "2023-10-10 04:45:19.754504\t<@!356635814668664832>\tCUR\tPMDCollab_2\tJoyous,Sigh,Shouting,Stunned,Dizzy,Determined"
+   ]
+  },
+  "marowak": {
+   "dex": 105,
+   "walkSha256": "d34ef35f038f3a6d2a221f49de21a4eeddb7eefa012d6b38601b5f15563cb5e2",
+   "portraitSha256": "2c7c1a7a9f2c3ba93dcf0fd385e34601d16e73964734e2e30a9dbeb0c5f34cb8",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.631617\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Punch,Shoot,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.632613\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-01-25 23:59:35.768133\t<@!702275233125630042>\tOLD\tPMDCollab_1\tJoyous,Normal,Surprised",
+    "2021-07-26 10:22:21.535398\t<@!356635814668664832>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "hitmonlee": {
+   "dex": 106,
+   "walkSha256": "1582c8851d2ce4fda82e2b3d8a80bbc527963bf99a4a51610b2e4b8bb78038b1",
+   "portraitSha256": "a18ebbb699b39a91dd13d29fd572956cf241db9d0db2ec3ca783307e65bfb795",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.634608\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Kick,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.634608\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-03-29 15:59:19.750913\t<@!283571466891427841>\tCUR\tPMDCollab_1\tAngry,Normal,Special0,Surprised,Worried",
+    "2023-05-20 16:42:51.554342\t<@!350050109741858829>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined,Special0"
+   ]
+  },
+  "hitmonchan": {
+   "dex": 107,
+   "walkSha256": "94bde154fc4658d0bde58ce20e85620d6a8e3d313fced46ea2db07dc5899c877",
+   "portraitSha256": "9a506c4a99802144b0820b2ef2c16258aa187d2330abef240430cca39aa298ca",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.636603\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Punch,Shoot,Uppercut,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.636603\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "lickitung": {
+   "dex": 108,
+   "walkSha256": "389bcbf62a2c68e4442fd23bf7614b30b6ebd1c34708fff39f65c6f87761fa27",
+   "portraitSha256": "0c4019b0625a830eb5831ed45deb21c1028cabae9b0b0e39abcd8691a57e7de4",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.638598\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Lick,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.638598\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2023-08-04 01:58:15.645755\t<@!292039958829727744>\tCUR\tPMDCollab_2\tSpecial0"
+   ]
+  },
+  "koffing": {
+   "dex": 109,
+   "walkSha256": "3fe7938688e8ce24571641f7368294f9661b980027e34ca8dfc35c634b6875ab",
+   "portraitSha256": "98cb8f8b8c0924bee79fca23e3c361d31b59664a79a2f1781fd5aeab8d6c979c",
+   "spriteCredits": [
+    "2022-12-16 20:07:09.282889\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Twirl,Gas,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.641589\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-03-20 21:46:36.602726\t<@!330751862590406656>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special3,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-03-22 09:55:19.752508\t<@!330751862590406656>\tCUR\tPMDCollab_1\tDizzy,Teary-Eyed"
+   ]
+  },
+  "weezing": {
+   "dex": 110,
+   "walkSha256": "4eae17ff74b7cb4ce8c5bfa07f90c52498e633ebb02197c8377a9b48011779e7",
+   "portraitSha256": "7a75a5854c49626a42d0faf4069b5d9700f4d121aed10630794455fd1ffe87f3",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.645579\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Swell,Gas,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.645579\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^"
+   ]
+  },
+  "rhyhorn": {
+   "dex": 111,
+   "walkSha256": "87a517c14d19693e6f1d7be396803862e32bfa9313e6bff379e92a6b49264333",
+   "portraitSha256": "710f9df7c7a3991eed993747b6b57c4c25eca49461b0cb83d73fa315d3a47a02",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.648570\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Stomp,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.648570\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2025-05-16 18:30:33.014757\t<@!1346022682667388968>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "rhydon": {
+   "dex": 112,
+   "walkSha256": "96d89d75637f5d7ae3b5a9ffa3daedb11289255b114ebe8835ed1f988a938ff8",
+   "portraitSha256": "91b07435835c509acc9eba478441a19ea697735eba42a625d81f49388c4cd2ed",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.651562\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Stomp,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.652559\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-21 10:20:45.652064\t<@!702275233125630042>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-01-22 16:51:45.493103\t<@!772726854188400641>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined,Special3",
+    "2023-07-08 15:29:31.098014\t<@!772726854188400641>\tCUR\tPMDCollab_2\tSad,Joyous,Inspired,Sigh,Pain,Shouting,Surprised,Angry,Teary-Eyed,Determined"
+   ]
+  },
+  "chansey": {
+   "dex": 113,
+   "walkSha256": "a8f9da37b1eb801649429a5748e1f84a0b635bc426f74fa7d0c5e10e53561302",
+   "portraitSha256": "bf552fb07e1f1cc1f558a519977b0b0d5fe38592f846b718a167802ed33613ef",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.655551\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.655551\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-21 08:52:18.123758\t<@!314519507869761556>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "tangela": {
+   "dex": 114,
+   "walkSha256": "75296e311d1755dcd609307134b546b3003664d0c5152ff67ae495bc59dbbe18",
+   "portraitSha256": "10883ff0d22ea1c52c2145c3df06b12868023f5e2064ed5ffeb0a00205734fb0",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.657547\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Shake,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.658543\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-20 05:25:06.913264\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-04-24 15:55:12.925532\t<@!593113130213572610>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2023-04-25 04:54:32.139537\t<@!593113130213572610>\tCUR\tPMDCollab_1\tSigh,Pain,Surprised,Stunned"
+   ]
+  },
+  "kangaskhan": {
+   "dex": 115,
+   "walkSha256": "10e0ad9cb74f27ace544d8e5da162159bb0e0d56f36149754e51034a471d3664",
+   "portraitSha256": "530cf7aa528c4b61f9134a39358c14f2417e14a28647b491ce2e094e9ed16466",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.661535\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.661535\tCHUNSOFT\tCUR\tUnspecified\tHappy,Normal",
+    "2022-05-07 07:44:54.694070\t<@!276369635304275968>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special3,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "horsea": {
+   "dex": 116,
+   "walkSha256": "b08761a8e3db6de7b7ce7742836849b75ac5eb9fd873f287f2a598b4590103a0",
+   "portraitSha256": "b969bb792a397f7ffcf04d6ba36851ec71d41f6b6835e4aa22b8ae557e424123",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.664528\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.664528\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-10-13 01:44:22.101756\t<@!192178759376306176>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2024-08-09 19:33:38.298301\t<@!230913498916323329>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "seadra": {
+   "dex": 117,
+   "walkSha256": "c55092faa8f636ea8b6d2c8ec2f554dded80881a2fecc4cb5598ec93a6ad7c49",
+   "portraitSha256": "ab267cbf02bed771568b17be9f2160741b9dd37a09e1bfa13edeedbb9539ede4",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.666523\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.667519\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "goldeen": {
+   "dex": 118,
+   "walkSha256": "69c75026e0e876d4dd7d327d52c99cee8e036659f98ab1349006da3378c9654f",
+   "portraitSha256": "9e6265a78c80b56a854099b5c10208a486d49ebb06b2a2ede86f6fbf7d4c45e3",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.668517\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.669514\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2024-04-15 00:59:16.517306\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tHappy,Pain,Surprised,Worried"
+   ]
+  },
+  "seaking": {
+   "dex": 119,
+   "walkSha256": "3577ae8c9fb490827210bffa030393b5c1bebc21185fe67af5c154c94e9ca401",
+   "portraitSha256": "2f6741710626347e168afb72aec7fcd87b6122f223e03e3bbf3241f19d5fbb6b",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.672508\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.673504\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "staryu": {
+   "dex": 120,
+   "walkSha256": "568f454e8ed71d163b22e312652957168c2dcd745dc179f9a1fc97c86208b71d",
+   "portraitSha256": "8715d813341c86edb7f9a2dccd5bf5d964347f51c6210418cac159a01a425bfa",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.676497\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.677495\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2025-07-25 21:15:12.261390\t<@!1377429093997477928>\tCUR\tCC_BY-NC_4\tHappy,Inspired,Happy^,Inspired^,Pain,Pain^"
+   ]
+  },
+  "starmie": {
+   "dex": 121,
+   "walkSha256": "d37b87824f6020808cc22de7a3fc6cd6ad76a4d0d0f64e6becef6786118e9fda",
+   "portraitSha256": "8d7ad8a9244e24e8ab7f6d840fdbaa6b50f5e803cb70d6759e5532d4c0dad134",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.679488\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.679488\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "mrMime": {
+   "dex": 122,
+   "walkSha256": "33a6ec7b5718f4577cd9d9bb32bdd15efba96eae5cf86aceea3762bb35806345",
+   "portraitSha256": "02238e6178c45b42dd6ce9ac82b857a412e4d045fcbea65689fcd64a5c4d8978",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.681482\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.682480\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "scyther": {
+   "dex": 123,
+   "walkSha256": "beca8bf4fbe76c844a2120fb97da09948d06295b6196f4179e774c06b5d2cf84",
+   "portraitSha256": "b86e37ce47ef98409651413502ab0312413f81318646de141d99303e9a21049f",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.683476\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Slice,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.683476\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-02-07 05:54:18.064272\t<@!217899432652308480>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2025-05-31 07:42:16.389129\t<@!350050109741858829>\tCUR\tCC_BY-NC_4\tShouting,Stunned"
+   ]
+  },
+  "jynx": {
+   "dex": 124,
+   "walkSha256": "9dab1114d59d70014ac84234dffd8a95bf9ce5f7f0ad93bbefe250c0290fed42",
+   "portraitSha256": "f4c3006e10ed5082c14b5410b425f1e0808bba59f281dd633233c100a8750c63",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.685471\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Slap,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.686468\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "electabuzz": {
+   "dex": 125,
+   "walkSha256": "fcf52d580d4fb59cb359919a6a66261f0f048bec42b177038c198491d255119d",
+   "portraitSha256": "d9885ddbf0accad187dcd4e0eb4bbda0fb4d8f29bb3991ea86efcf1bcb1814d8",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.687465\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Punch,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.687465\tCHUNSOFT\tCUR\tUnspecified\tNormal,Normal^",
+    "2024-10-16 08:44:54.657358\t<@!143644728230019072>\tCUR\tCC_BY-NC_4\tSad,Joyous,Sad^,Joyous^,Happy,Crying,Inspired,Sigh,Happy^,Crying^,Inspired^,Sigh^,Pain,Shouting,Surprised,Stunned,Pain^,Shouting^,Surprised^,Stunned^,Angry,Teary-Eyed,Dizzy,Angry^,Teary-Eyed^,Dizzy^,Worried,Determined,Worried^,Determined^",
+    "2024-10-16 17:07:34.566430\t<@!143644728230019072>\tCUR\tCC_BY-NC_4\tSad,Joyous,Sad^,Joyous^,Crying,Crying^,Pain,Shouting,Surprised,Stunned,Pain^,Shouting^,Surprised^,Stunned^,Angry,Teary-Eyed,Angry^,Teary-Eyed^,Dizzy^,Worried,Determined,Worried^,Determined^"
+   ]
+  },
+  "magmar": {
+   "dex": 126,
+   "walkSha256": "f9fade19eabc69b55c9e21d675d833f9015687deb9724ab510a96f8736ccfdbb",
+   "portraitSha256": "c40e173a92189a784c1e32f84e0f271189bbfebce2938581320ecd042dbf0f7f",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.689460\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.689460\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2025-03-02 03:55:32.612797\t<@!330751862590406656>\tCUR\tCC_BY-NC_4\tInspired,Worried"
+   ]
+  },
+  "pinsir": {
+   "dex": 127,
+   "walkSha256": "deab8e4a805c79811e9059f325188d3a40534f5d6f3496fb6467bc550f5f8edf",
+   "portraitSha256": "03462a2be61aa01cb5917248550d188fc387b9de257cfdfa988aedeaa2822469",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.691455\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Slice,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.692453\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "tauros": {
+   "dex": 128,
+   "walkSha256": "3f72c1f7d4bb63f6a4a455b9b98d882652c201c81e71ec893bdd46e97c476c8c",
+   "portraitSha256": "4338a14a82b83441e47a6d62d610c4757969b30cde9ccdd1b5c69e3e5b72081f",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.695446\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Stomp,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.695446\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-02-08 20:08:16.295891\t<@!356635814668664832>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-02-09 02:37:10.899274\t<@!356635814668664832>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Joyous,Pain,Sad,Shouting,Stunned,Surprised,Teary-Eyed,Worried",
+    "2022-12-10 19:09:06.631422\t<@!356635814668664832>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "magikarp": {
+   "dex": 129,
+   "walkSha256": "a1d26b4fbee1da62d6616dc1cbd3dc30330c21017cbb25108864e9a597129ab4",
+   "portraitSha256": "09ea8c029125aceb3ced749cc855fa4f36406f6436764085275a4cbdb29b7e05",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.697441\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.697441\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-15 00:52:39.620503\t<@!408301000445788180>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "gyarados": {
+   "dex": 130,
+   "walkSha256": "7cee3a662c821e98b990151f96b5a7964b95d1a0495f3adbc90e3d1f610739a5",
+   "portraitSha256": "27c04643260c74fb28ac53bdfa565f5d872c5aeb998294eb11fa7e70a586b3a1",
+   "spriteCredits": [
+    "2023-05-04 14:55:15.921758\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Rumble,RearUp,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.702426\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2024-09-29 17:53:16.889052\t<@!350050109741858829>\tOLD\tCC_BY-NC_4\tStunned",
+    "2024-11-12 21:49:09.890671\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "lapras": {
+   "dex": 131,
+   "walkSha256": "7f2fac19960cf6ca7683329caff196e8d71e3e41f9ac027b57f38f088c8db9ca",
+   "portraitSha256": "379b7458b03e84d972efaf8112f02ccca6b2699d2b4cdaf9ee77984a35d74916",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.706416\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Sound,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.707412\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-01-04 22:27:32.485195\t<@!322382592202637322>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-08-09 01:17:13.510101\t<@!476409795239477248>\tCUR\tPMDCollab_2\tJoyous,Crying,Inspired,Pain,Surprised,Angry,Determined"
+   ]
+  },
+  "ditto": {
+   "dex": 132,
+   "walkSha256": "6bbde652cc0c8d34dfbedf04a233d209f84f7e9fd6faa4e7bf2db960fa50181f",
+   "portraitSha256": "04f5f6c14ff79bf394a58de9c9720bfec036953b6e4555422dc70040f2939969",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.709410\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2026-10-26 00:37:25.225566\t<@!330751862590406656>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.710406\tCHUNSOFT\tCUR\tUnspecified\tNormal,Sad",
+    "2021-02-20 17:04:57.709296\t<@!787048769883602956>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Special0,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "eevee": {
+   "dex": 133,
+   "walkSha256": "037329dca93572a20115e679f10a85d4981b7cb961b6c8f0fd9c78745ba98cc0",
+   "portraitSha256": "daa8255f13f8c2cf8abd99ebf8b54a862ba018f6fea53b754367ceb3c8d60ab5",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.712400\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Appeal,TailWhip,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate,EventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,Faint,HitGround"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.713397\tCHUNSOFT\tCUR\tUnspecified\tNormal,Happy,Pain,Angry,Worried,Sad,Crying,Shouting,Teary-Eyed,Determined,Joyous,Inspired,Surprised,Dizzy,Sigh,Stunned"
+   ]
+  },
+  "vaporeon": {
+   "dex": 134,
+   "walkSha256": "7664f55b8d717981f49c88e96999686f236ad2a2f2dc9ef496d468737eced3ac",
+   "portraitSha256": "6487e2e12ca28e9e6017e25baa91aa9396863b058f9b29d18e831c73a7548479",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.716391\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.716391\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-03-22 02:07:51.051638\t<@!544245909639397378>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-02-09 06:20:46.039446\t<@!544245909639397378>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "jolteon": {
+   "dex": 135,
+   "walkSha256": "f8e5a80569dd52725510cd01c367fe994736b6445726bee46598039abb9a0fda",
+   "portraitSha256": "7e8421830a34bce2d48ab1c7a608a094621a28afed10a524c45a298f47199151",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.719381\tCHUNSOFT\tCUR\tUnspecified\tAttack,Charge,Double,Hop,Hurt,Idle,Rotate,Shock,Shoot,Sleep,Swing,Walk",
+    "2021-05-09 08:03:16.469247\t<@!474262233442942995>\tCUR\tPMDCollab_1\tAttack,Charge,Cringe,DeepBreath,Double,Eat,EventSleep,Faint,Float,Head,HitGround,Hop,Hurt,Idle,Laying,LeapForth,LookUp,LostBalance,Nod,Pain,Pose,Pull,Rotate,Shock,Shoot,Sink,Sit,Sleep,Swing,Trip,Tumble,TumbleBack,Wake,Walk"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.719381\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-05-07 08:48:52.217536\tMOTHERHENNA\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-05-16 06:10:35.583400\tMOTHERHENNA\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Sad,Teary-Eyed,Worried",
+    "2021-06-20 10:21:58.727318\t<@!593113130213572610>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-08-15 15:29:07.217662\t<@!343150274795405314>\tCUR\tPMDCollab_1\tDetermined,Happy,Pain,Sad",
+    "2021-08-15 16:10:19.462867\t<@!593113130213572610>\tOLD\tPMDCollab_1\tDetermined,Happy,Pain,Sad",
+    "2022-03-22 09:55:15.790645\t<@!593113130213572610>\tOLD\tPMDCollab_1\tDetermined,Happy,Pain,Sad",
+    "2022-03-31 11:33:42.772829\t<@!544245909639397378>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-02-26 20:28:34.762787\t<@!576876006636519434>\tCUR\tPMDCollab_1\tDizzy",
+    "2023-09-21 01:18:11.755793\t<@!544245909639397378>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2023-12-09 01:24:58.644404\t<@!544245909639397378>\tCUR\tPMDCollab_2\tSurprised",
+    "2024-01-04 04:46:56.452399\t<@!544245909639397378>\tCUR\tPMDCollab_2\tSurprised"
+   ]
+  },
+  "flareon": {
+   "dex": 136,
+   "walkSha256": "58b7008226aa2532baad0b463c1c8feee227ba773247b5ab9c3a63e5b0031912",
+   "portraitSha256": "f013904cb043fb96e43144b4a5d233f5ea6d02eb5117f78b884bcc4006ab3297",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.722373\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Appeal,TailWhip,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2024-06-13 09:55:30.372631\t<@!722542425196724289>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Pose,Pull,Pain,Float,DeepBreath,Nod,Sink,Laying,Head,Cringe,LostBalance",
+    "2024-07-06 07:30:13.316346\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2024-07-15 15:25:49.675866\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tTumble,Sink,LostBalance,TumbleBack"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.722373\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-19 15:28:06.469633\t<@!573283158674505749>\tOLD\tPMDCollab_1\tAngry,Happy,Normal,Pain,Worried",
+    "2021-04-20 19:26:04.451487\t<@!544245909639397378>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-08-15 15:29:10.651197\t<@!343150274795405314>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-08-15 16:10:15.985041\t<@!544245909639397378>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-01-29 01:15:44.525310\t<@!576876006636519434>\tCUR\tPMDCollab_1\tStunned,Dizzy"
+   ]
+  },
+  "porygon": {
+   "dex": 137,
+   "walkSha256": "cd56599feda21290a7681ff959392050f17f942a9abbeab9a84cd323c140cb56",
+   "portraitSha256": "d30e3eae5f209ec4c5afcf7369d5c3c38555386140eeddf90854c6099b1ec504",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.724368\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.724368\tCHUNSOFT\tCUR\tUnspecified\tNormal,Pain,Surprised",
+    "2020-12-15 22:20:07.278587\t<@!314519507869761556>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-08-17 20:36:24.784962\t<@!356635814668664832>\tCUR\tPMDCollab_1\tHappy,Inspired,Joyous,Normal,Pain,Surprised"
+   ]
+  },
+  "omanyte": {
+   "dex": 138,
+   "walkSha256": "45e96469ff829cec5c1dfcac49849aa03174496f285871dd5a6f61a1da4f9d0f",
+   "portraitSha256": "8dcd76e1fe96d8d252a8a5f5ff2034c4fa71fa8e9b112da066ed5d50b6a20f86",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.727360\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.727360\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-02-21 16:14:47.206501\t<@!173505019268694016>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried"
+   ]
+  },
+  "omastar": {
+   "dex": 139,
+   "walkSha256": "2639988dc8c9bfb5ea6040e916f288808c291b6cacd4a74de5a1d390608f6f45",
+   "portraitSha256": "12ff2fce5b854bbbb3af74f491d427d35761eb2dc65960052dcf73923668ead7",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.730353\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Withdraw,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.730353\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "kabuto": {
+   "dex": 140,
+   "walkSha256": "97be18709ed5d8f28600b5ab721547ab07e9c2c7d96b4271777885e390bc884e",
+   "portraitSha256": "0cc6f6806f81ea0f23b52b3226456f4271ffec0c7727994fc6efce8c2c3edf16",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.732347\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2026-03-05 06:39:22.234932\t<@!275075929905168384>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint",
+    "2026-03-15 04:09:04.552415\t<@!275075929905168384>\tCUR\tCC_BY-NC_4\tPose,Nod,Sit,LookUp,Sink,LeapForth,Head,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.733344\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-02-20 13:05:33.425904\t<@!173505019268694016>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-08-03 05:44:15.616460\t<@!350050109741858829>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "kabutops": {
+   "dex": 141,
+   "walkSha256": "1d769e21fd34e03431397ef521a74bf6c3ad676d14e6cc9b829d28e2b318b9f6",
+   "portraitSha256": "3e4ffec18ae8f98c979c67f22b791888c5595cd4a479180d1914a514bbae220e",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.734340\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiStrike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.735338\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2024-07-17 23:20:43.511674\t<@!350050109741858829>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "aerodactyl": {
+   "dex": 142,
+   "walkSha256": "7f9c0ace84f4911b6945be4c0fb765fa8127796a7cfb94e9df3698643e84eb43",
+   "portraitSha256": "d571d9a01b48c3fed8f394cffdd6257a8d14d7603afbf6b02ee43b1a6d3c8022",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.736336\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Hover,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.737333\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2022-07-15 02:13:42.122109\t<@!330751862590406656>\tCUR\tPMDCollab_1\tInspired,Stunned,Determined"
+   ]
+  },
+  "snorlax": {
+   "dex": 143,
+   "walkSha256": "304247a70ae32ee08cf1927caf71926903d7b67a3e480f15dcd76feb4be801b6",
+   "portraitSha256": "386c58dfc42381f25d2e490544cea21d52116febf42e39dc409d87a79e66ccba",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.739327\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Stomp,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.739327\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2024-01-22 04:39:24.202147\t<@!833717817445974046>\tCUR\tPMDCollab_2\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined",
+    "2024-07-14 17:11:58.800551\t<@!237286997645983744>\tCUR\tCC_BY-NC_4\tSurprised"
+   ]
+  },
+  "articuno": {
+   "dex": 144,
+   "walkSha256": "2f1475714c40f7c68938bf6a2c5aa86c2edbd992a687562efb759630928045fd",
+   "portraitSha256": "29701c2a25a973600e2a7200d5c661890431179d8e857161c561dc7900c389e7",
+   "spriteCredits": [
+    "2023-05-04 17:21:45.663338\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,SpAttack,RearUp,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.742320\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "zapdos": {
+   "dex": 145,
+   "walkSha256": "6e5df7ace5c8d492de5a900c0f0963ce07763d48885e47c1731232025b5598d2",
+   "portraitSha256": "097f4f023c9dcd529ae7d55934f6f13b324e3af08c0b736fc295c7b27899951f",
+   "spriteCredits": [
+    "2023-05-04 17:22:01.976723\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Emit,SpAttack,Swing,Double,Rotate,Hop"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.744316\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "moltres": {
+   "dex": 146,
+   "walkSha256": "2ad929f43ac6509fa6f9fc2d19a6391e9fccef983e6baa2af808f444133b0dac",
+   "portraitSha256": "8187c99f03152d94a77f218f538ab45953350405357336ebcb891df05eab5931",
+   "spriteCredits": [
+    "2023-05-04 17:21:54.081407\tCHUNSOFT\tCUR\tUnspecified\tIdle,Walk,Sleep,Hurt,Attack,Charge,Shoot,Strike,Swing,Double,Rotate,Hop,Hover"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.746310\tCHUNSOFT\tCUR\tUnspecified\tNormal"
+   ]
+  },
+  "dratini": {
+   "dex": 147,
+   "walkSha256": "5bb7a6f744a19ea2ef1f2bf4200d6d8ec3d6f0eade4932959632c256a1ae88df",
+   "portraitSha256": "c4f72e3a2519528c354a5005356722190f53c0f60ea66485f7220094eed776cc",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.748303\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,SpAttack,RearUp,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2024-07-18 23:05:22.804957\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Tumble,Pain,Float,Laying,TumbleBack"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.748303\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-10-14 14:49:59.522562\t<@!192178759376306176>\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-03-13 04:30:41.210943\t<@!861005464682889266>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined,Special0"
+   ]
+  },
+  "dragonair": {
+   "dex": 148,
+   "walkSha256": "2e51bdec537524d12c392eda7aaa6d8eec1e6afe1e5deb959447f8807c12dd64",
+   "portraitSha256": "8d0b0fe7a6479e6bf130576e8c176157801237103d7a206d292b5139295afa5a",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.750299\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,MultiStrike,Shoot,Ricochet,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.750299\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-03-24 08:14:13.750697\t<@!356635814668664832>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2023-02-27 04:17:33.728876\t<@!356635814668664832>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined"
+   ]
+  },
+  "dragonite": {
+   "dex": 149,
+   "walkSha256": "04ae6ed9a69da739e09b2d8fca24905cb81c6f963865ee4e343dd82f25d06637",
+   "portraitSha256": "6d843369c5b418bd46795cc35e33dda90390bf9a32a614273ec014be04271fc6",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.752293\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Withdraw,Emit,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2025-11-09 03:55:24.114365\t<@!268261643178344448>\tCUR\tCC_BY-NC_4\tSpecial0",
+    "2025-11-09 03:58:59.331082\t<@!157796074457661440>\tCUR\tCC_BY-NC_4\tSpecial0",
+    "2025-11-09 03:59:05.496762\t<@!157796074457661440>\tCUR\tCC_BY-NC_4\tSpecial0"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.753290\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2021-06-02 06:43:48.665594\tMOTHERHENNA\tOLD\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-07-09 15:06:51.018246\t<@!237286997645983744>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2021-08-08 01:29:07.515631\t<@!237286997645983744>\tCUR\tPMDCollab_1\tSpecial0",
+    "2022-05-16 21:08:48.637056\t<@!141718238336778241>\tCUR\tPMDCollab_1\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined,Special0"
+   ]
+  },
+  "mewtwo": {
+   "dex": 150,
+   "walkSha256": "80fe3d8d560ac468a16e6dbdcf259681ccb2a3bd78af7b3355da8646ec36108f",
+   "portraitSha256": "56bd149a8de98441de858b69caf604fc1ef8a2dfd9d813a80e42ea48dfb38aba",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.755287\tCHUNSOFT\tCUR\tUnspecified\tAttack,Charge,Double,Hop,Hover,Hurt,Idle,Punch,Rotate,Shoot,Sleep,Swing,Walk",
+    "2022-04-14 00:56:01.712419\t<@!702275233125630042>\tCUR\tPMDCollab_1\tAttack,Charge,Cringe,DeepBreath,Double,Eat,EventSleep,Faint,Float,Head,HitGround,Hop,Hover,Hurt,Idle,Laying,LeapForth,LookUp,LostBalance,Nod,Pain,Pose,Pull,Punch,Rotate,Shoot,Sink,Sit,Sleep,Swing,Trip,Tumble,TumbleBack,Wake,Walk"
+   ],
+   "portraitCredits": [
+    "2024-07-13 01:07:42.692884\tCHUNSOFT\tCUR\tCC_BY-NC_4\tNormal",
+    "2024-07-13 01:28:34.177412\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tSad,Joyous,Happy,Crying,Inspired,Sigh,Pain,Shouting,Surprised,Stunned,Angry,Teary-Eyed,Dizzy,Worried,Determined,Special0"
+   ]
+  },
+  "mew": {
+   "dex": 151,
+   "walkSha256": "aea7850de7a572739716f69da45c439f37a32409151ef977bff23ae9bf7fd032",
+   "portraitSha256": "ecc71d719f7cc447cde95c44948ca6d1f6a878c8dfefda8efffce3fef6348cb9",
+   "spriteCredits": [
+    "2020-10-07 17:58:43.757279\tCHUNSOFT\tCUR\tUnspecified\tWalk,Attack,Strike,Shoot,Twirl,Sleep,Hurt,Idle,Swing,Double,Hop,Charge,Rotate",
+    "2024-07-02 16:38:18.898184\t<@!702275233125630042>\tCUR\tCC_BY-NC_4\tEventSleep,Wake,Eat,Tumble,Pose,Pull,Pain,Float,DeepBreath,Nod,Sit,LookUp,Sink,Trip,Laying,LeapForth,Head,Cringe,LostBalance,TumbleBack,HitGround,Faint"
+   ],
+   "portraitCredits": [
+    "2020-10-07 17:58:43.757279\tCHUNSOFT\tCUR\tUnspecified\tNormal",
+    "2020-12-14 21:13:33.550362\t<@!314519507869761556>\tCUR\tPMDCollab_1\tAngry,Crying,Determined,Dizzy,Happy,Inspired,Joyous,Normal,Pain,Sad,Shouting,Sigh,Stunned,Surprised,Teary-Eyed,Worried",
+    "2024-06-30 01:44:28.989799\t<@!350050109741858829>\tCUR\tCC_BY-NC_4\tHappy,Dizzy",
+    "2024-06-30 04:10:58.965168\t<@!544245909639397378>\tCUR\tCC_BY-NC_4\tShouting",
+    "2026-09-11 16:44:26.725715\t<@!314519507869761556>\tCUR\tCC_BY-NC_4\tJoyous"
+   ]
+  }
+ }
+}

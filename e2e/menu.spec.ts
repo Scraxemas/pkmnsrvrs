@@ -46,20 +46,41 @@ test('settings persist, preserve progression, and control real gameplay presenta
   await expect(page.locator('.profile-strip')).toHaveCount(0);await page.getByRole('button',{name:'Research',exact:true}).click();await page.getByRole('tab',{name:'Statistics',exact:true}).click();await expect(page.getByRole('tabpanel',{name:'Statistics'})).toContainText('Level 33 · 123 KO');await page.keyboard.press('Escape');await ready(page);
   await page.getByRole('button',{name:'Settings',exact:true}).click();await expect(page.getByRole('heading',{name:'Settings',exact:true})).toBeVisible();
   await page.getByRole('switch',{name:'Reduced motion'}).click();await page.getByRole('switch',{name:'Damage numbers'}).click();await page.getByRole('switch',{name:'Screen shake'}).click();
+  const volume=page.getByRole('slider',{name:'Sound effects volume'});
+  await expect(volume).toHaveValue('60');
+  await volume.press('ArrowLeft');
+  await expect(volume).toBeFocused();
+  await expect(volume).toHaveValue('55');
   await page.screenshot({animations:'disabled',path:'test-results/screenshots/v038-settings.png'});
   await page.reload();await ready(page);await page.getByRole('button',{name:'Settings',exact:true}).click();
   await expect(page.getByRole('switch',{name:'Reduced motion'})).toBeChecked();await expect(page.getByRole('switch',{name:'Damage numbers'})).not.toBeChecked();await expect(page.getByRole('switch',{name:'Screen shake'})).toBeChecked();
-  await page.getByRole('button',{name:'Back',exact:true}).click();await singlePlayer(page);await choosePartner(page);await expect(page.getByRole('button',{name:'Mt. Moon',exact:true})).toHaveAttribute('data-unlocked','true');await page.getByRole('button',{name:'Enter Forest',exact:true}).click();
+  await expect(volume).toHaveValue('55');
+  await page.getByRole('button',{name:'Back',exact:true}).click();
+  const replayForest=async()=>{
+    await singlePlayer(page);await choosePartner(page);
+    // The legacy Mt. Moon flag is kept, but the map starts at the next earned stop.
+    const moon=page.getByRole('button',{name:'Mt. Moon',exact:true});
+    await expect(moon).toHaveAttribute('data-unlocked','true');
+    await expect(moon).toHaveAttribute('data-launchable','false');
+    await expect(page.getByRole('button',{name:'Pewter Gym',exact:true})).toHaveAttribute('aria-pressed','true');
+    await page.getByRole('button',{name:'Viridian Forest',exact:true}).click();
+    await page.getByRole('button',{name:'Enter Forest',exact:true}).click();
+  };
+  await replayForest();
   await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return s.keys?.D&&s.player?.active;});
   const state=await page.evaluate(()=>{
     const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),p=s.state.player;s.renderAttack({id:999,moveId:'tackle',kind:'charge',type:'Normal',x:p.x,y:p.y,tx:p.x+20,ty:p.y,radius:70,hits:[],damage:1234});
     s.state.projectiles=[{id:9999,x:p.x,y:p.y,vx:0,vy:0,radius:5,damage:1,ttl:5,type:'Bug',source:'caterpie'}];s.step();
     return{numbers:s.effectsLayer.list.some((child:any)=>child.text==='1234'),shake:s.cameras.main.shakeEffect.isRunning,settings:s.preferences,save:JSON.parse(localStorage.getItem('pokemon-survivors-save')!)};
   });
-  expect(state.numbers).toBe(false);expect(state.shake).toBe(false);expect(state.settings).toEqual({damageNumbers:false,reducedMotion:true,screenShake:true});expect(state.save.research.viridianWins).toBe(4);expect(state.save.best.viridian.level).toBe(33);
+  expect(state.numbers).toBe(false);expect(state.shake).toBe(false);expect(state.settings).toEqual({damageNumbers:false,reducedMotion:true,screenShake:true,soundEffects:true,sfxVolume:.55,canopyIntensity:'standard'});expect(state.save.research.viridianWins).toBe(4);expect(state.save.best.viridian.level).toBe(33);
   await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.stop('game');(window as any).__POKEMON_SURVIVORS__.scene.start('settings');});await expect(page.getByRole('heading',{name:'Settings',exact:true})).toBeVisible();
+  // Returning from gameplay must leave menu navigation and the range input usable.
+  await volume.press('ArrowRight');
+  await expect(volume).toHaveValue('60');
   await page.getByRole('switch',{name:'Reduced motion'}).click();await page.getByRole('switch',{name:'Damage numbers'}).click();await page.keyboard.press('Escape');
-  await singlePlayer(page);await choosePartner(page);await page.getByRole('button',{name:'Enter Forest',exact:true}).click();
+  await ready(page);
+  await replayForest();
   await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return s.keys?.D&&s.player?.active;});
   const enabled=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),p=s.state.player;s.renderAttack({id:999,moveId:'tackle',kind:'charge',type:'Normal',x:p.x,y:p.y,tx:p.x+20,ty:p.y,radius:70,hits:[],damage:1234});s.state.projectiles=[{id:9999,x:p.x,y:p.y,vx:0,vy:0,radius:5,damage:1,ttl:5,type:'Bug',source:'caterpie'}];s.step();return{numbers:s.effectsLayer.list.some((child:any)=>child.text==='1234'),shake:s.cameras.main.shakeEffect.isRunning};});expect(enabled).toEqual({numbers:true,shake:true});
 });
@@ -88,6 +109,12 @@ test('subpage layouts fit 720p, full HD, and 1440p without clipped controls',asy
       const layout=await page.evaluate(()=>{const root=document.querySelector('.frontend')!;return{horizontal:root.scrollWidth>innerWidth,vertical:root.scrollHeight>innerHeight+1,items:[...root.querySelectorAll<HTMLElement>('.page-header h1,.frontend-footer button,.stage-enter,.location-card')].map(element=>{const r=element.getBoundingClientRect();return{top:r.top,bottom:r.bottom,left:r.left,right:r.right};})};});
       expect(layout.horizontal,`${key} ${width} horizontal`).toBe(false);expect(layout.vertical,`${key} ${width} vertical`).toBe(false);
       for(const item of layout.items){expect(item.top,`${key} top`).toBeGreaterThanOrEqual(0);expect(item.bottom,`${key} bottom`).toBeLessThanOrEqual(height);expect(item.left).toBeGreaterThanOrEqual(0);expect(item.right).toBeLessThanOrEqual(width);}
+      if(key==='research'||key==='settings'){
+        const last=page.locator(key==='research'?'.research-entry':'.setting-row').last();
+        await last.scrollIntoViewIfNeeded();
+        await expect(last).toBeInViewport({ratio:.99});
+        await expect(page.getByRole('button',{name:'Back',exact:true})).toBeInViewport({ratio:.99});
+      }
     }
   }
 });

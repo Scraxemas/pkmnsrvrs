@@ -23,14 +23,14 @@ if not exist "node_modules\vite\bin\vite.js" (
 )
 
 echo Starting Pokemon Survivors...
-echo Vite will select a free port and open the game automatically.
+echo Using port 5173 to keep your local save available.
 echo Close this window when you are finished testing.
 echo.
 
-"%NODE_CMD%" "node_modules\vite\bin\vite.js" --host 127.0.0.1 --open "/?fast=1"
+"%NODE_CMD%" "node_modules\vite\bin\vite.js" --host 127.0.0.1 --port 5173 --strictPort --open "/"
 
 if errorlevel 1 (
   echo.
-  echo The game server stopped with an error.
+  echo Check that port 5173 is free. If the game is already running, open http://127.0.0.1:5173/
   pause
 )

@@ -29,7 +29,12 @@ test('native Pokémon attack sheets stay pixel-sharp when swapping away from wal
   return{sheets,actual};
  });
  // Phaser 3 FilterMode.NEAREST=1; zero is the blurry LINEAR filter.
- expect(samples.sheets.filter((x:any)=>x.key.startsWith('pokemon-action:')).length).toBeGreaterThanOrEqual(12);
+ // Only the partner can use native actions. Production loads its full evolution line.
+ const actions=samples.sheets.filter((x:any)=>x.key.startsWith('pokemon-action:')).map((x:any)=>x.key).sort();
+ const required=['charmander','charmeleon','charizard'].flatMap(id=>
+  ['physical','special','hurt'].map(kind=>`pokemon-action:${id}:${kind}`)).sort();
+ expect(actions).toEqual(expect.arrayContaining(required));
+ if(test.info().project.metadata.production||process.env.PROD_TEST)expect(actions).toEqual(required);
  expect(samples.sheets.filter((x:any)=>x.filter!==1)).toEqual([]);
  expect(samples.actual).toEqual([
   expect.objectContaining({kind:'physical',texture:'pokemon-action:charmander:physical',filter:1}),

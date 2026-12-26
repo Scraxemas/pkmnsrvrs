@@ -17,14 +17,14 @@ describe('Viridian boss progression',()=>{
   expect(rosterState(weedle(),save)).toBe('locked');expect(rosterRequirement(weedle(),save)).toContain('Defeat Beedrill');
   expect(new Set(CHARACTER_RECORDS.map(p=>p.id)).size).toBe(CHARACTER_RECORDS.length);
  });
- it.each(['event','session','victory'])('persists the %s boss reward, starts Weedle, and keeps Brock a preview',source=>{
+ it.each(['event','session','victory'])('persists the %s boss reward, starts Weedle, and opens Pewter Gym',source=>{
   const storage=memoryStorage();
   if(source==='event')recordEvent('defeat','beedrill',storage);
   else if(source==='session')recordSessionEvents({beedrill:1},0,storage);
   else recordRun({result:'victory',pokemon:'bulbasaur',stage:'viridian',time:1800,level:30,defeated:400},storage);
   const save=loadSave(storage),selection=new CharacterSelection('test');
   expect(save.unlockedPokemon.filter(id=>id==='weedle')).toHaveLength(1);expect(save.unlockedStages).toContain('pewterGym');expect(save.achievements).toContain('first-boss');
-  expect(resolveCampaignNode(campaignNode('pewterGym')!,save)).toMatchObject({unlocked:true,launchable:false,status:'Coming Soon'});
+  /* v0.9.0: Pewter Gym is a real stage, so the earned boss reward now opens it. */expect(resolveCampaignNode(campaignNode('pewterGym')!,save)).toMatchObject({unlocked:true,launchable:true,status:'Available'});
   selection.preview(13);const selected=selection.confirm(weedle(),save);expect(selected).toBe('weedle');
   const state=makeState(POKEMON[selected!],77);expect(state.pokemonId).toBe('weedle');expect(state.moveSlots[0].id).toBe('tackle');
  });

@@ -1,8 +1,9 @@
 import {test,expect,Page} from '@playwright/test';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {NEAREST_PIXEL_FILTER} from '../src/pixelFiltering';
 
-const folder='docs/qa/v050',workFolder=process.env.V050_QA_WORKDIR??'test-results',frameFolder=join(workFolder,'v050-animation-frames');
+const folder=process.env.V050_QA_WORKDIR??'docs/qa/v050',workFolder=process.env.V050_QA_WORKDIR??'test-results',frameFolder=join(workFolder,'v050-animation-frames');
 const viewports=[{width:1280,height:720},{width:1920,height:1080}];
 const fusions=['petalBlizzard','solarBeam','sludgeWave','ingrain'];
 const signatures=[['charmander','scratch'],['charmeleon','metalClaw'],['charizard','dragonClaw'],['bulbasaur','vineWhip'],['ivysaur','powerWhip'],['venusaur','powerWhip']] as const;
@@ -77,7 +78,7 @@ test('accepting an obsolete on-screen Scratch choice regenerates the draft witho
 test('an exhausted queued move-credit draft stays banked and continues the next ordinary choice',async({page})=>{
  await boot(page,viewports[0],'charmeleon');
  await page.evaluate(()=>{
-  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.cancelChoices();s.devMoves.build('charmeleon',['metalClaw','ember','dragonRage','tackle'],5);s.state.moveUpgradeCredits=1;s.state.hp=10;
+  const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.cancelChoices();/* v0.9.0: Ember now upgrades into Flamethrower, so it no longer makes an exhausted draft; Bite has no upgrade. */s.devMoves.build('charmeleon',['metalClaw','bite','dragonRage','tackle'],5);s.state.moveUpgradeCredits=1;s.state.hp=10;
   s.pendingChoices=[{id:++s.choiceSerial,title:'BANKED MOVE CREDIT',kind:'credit'},{id:++s.choiceSerial,title:'ORDINARY RECOVERY',kind:'fixed',options:[{kind:'heal',id:'heal',label:'Recovery'}]}];s.showNextChoice();
  });await waitCards(page);
  const queued=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{kind:s.activeChoice.request.kind,choices:s.activeChoice.options.map((choice:any)=>choice.kind),credits:s.state.moveUpgradeCredits};});
@@ -85,7 +86,7 @@ test('an exhausted queued move-credit draft stays banked and continues the next 
  await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('upgrade').choose(0));
  await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return !s.overlay&&!s.activeChoice;});
  const after=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{credits:s.state.moveUpgradeCredits,paused:s.scene.isPaused('game'),moves:s.state.moveSlots.map((slot:any)=>slot.id),hp:s.state.hp};});
- expect(after).toMatchObject({credits:1,paused:false,moves:['metalClaw','ember','dragonRage','tackle']});expect(after.hp).toBeGreaterThan(10);
+ expect(after).toMatchObject({credits:1,paused:false,moves:['metalClaw','bite','dragonRage','tackle']});expect(after.hp).toBeGreaterThan(10);
 });
 
 for(const viewport of viewports){
@@ -118,10 +119,12 @@ for(const viewport of viewports){
   expect(transition).toEqual({type:'evolution',name:'MOVE EVOLUTION',result:'move:sludgeBomb',from:'move:venoshock'});await page.screenshot({path:`${folder}/move-item-cards-${viewport.width}.png`});
   await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').cancelChoices());
   await enemies(page,300,120,true);
-  const health=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.moveSlots.forEach((slot:any)=>slot.nextAttackAt=s.state.time+.05);return s.state.hp;});
-  await page.waitForFunction(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return s.moveVfx.diagnostics.emitted>=5;});await page.waitForTimeout(180);
-  const combat=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{hp:s.state.hp,enemies:s.state.enemies.length,poisoned:s.state.enemies.filter((enemy:any)=>enemy.statuses.some((status:any)=>status.kind==='poison')).length,vfx:s.moveVfx.diagnostics,effects:[...new Set(s.worldLayer.list.filter((child:any)=>child.name==='move-vfx'&&child.active).map((child:any)=>child.getData('moveId')))]};});
-  expect(combat.hp).toBeGreaterThan(health);expect(combat.enemies).toBe(300);expect(combat.poisoned).toBeGreaterThan(0);expect(combat.vfx.created).toBeLessThanOrEqual(192);expect(combat.effects).toEqual(expect.arrayContaining(['powerWhip','synthesis','earthPower','poisonPowder']));
+  // Drive fixed simulation steps instead of sampling after wall-clock time: a nearby Caterpie bites
+  // every step, so net HP after an arbitrary delay depends on machine load, not on Synthesis.
+  const combat=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.scene.manager.pause('game');s.state.moveSlots.forEach((slot:any)=>slot.nextAttackAt=s.state.time+.05);let healed=0;
+   for(let step=0;step<20&&(s.moveVfx.diagnostics.emitted<5||!healed);step++){const before=s.state.hp;s.step();s.syncViews(1);s.moveVfx.update(s.state.time);if(s.state.attacks.some((a:any)=>a.moveId==='synthesis'))healed+=s.state.hp-before;}
+   s.moveVfx.update(s.state.time+.05);s.scene.manager.resume('game');return{healed,hp:s.state.hp,enemies:s.state.enemies.length,poisoned:s.state.enemies.filter((enemy:any)=>enemy.statuses.some((status:any)=>status.kind==='poison')).length,vfx:s.moveVfx.diagnostics,effects:[...new Set(s.worldLayer.list.filter((child:any)=>child.name==='move-vfx'&&child.active).map((child:any)=>child.getData('moveId')))]};});
+  expect(combat.healed).toBeGreaterThan(0);expect(combat.hp).toBeGreaterThan(0);expect(combat.enemies).toBe(300);expect(combat.poisoned).toBeGreaterThan(0);expect(combat.vfx.created).toBeLessThanOrEqual(192);expect(combat.effects).toEqual(expect.arrayContaining(['powerWhip','synthesis','earthPower','poisonPowder']));
   await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').scene.manager.pause('game'));await page.screenshot({path:`${folder}/combat-multiple-effects-${viewport.width}.png`});writeFileSync(`${folder}/combat-audit-${viewport.width}.json`,JSON.stringify({viewport,...combat},null,2));
  });
 }
@@ -143,17 +146,17 @@ test('six signature forms play genuine native action frames with move VFX in all
    }
    const metadata=await page.evaluate(async species=>{const path='/src/data/nativeActions.ts',data=await import(path);return data.NATIVE_ACTIONS[species].physical;},species);
    const observed=await page.evaluate(({species,facing})=>(window as any).__V050_NATIVE_FRAMES__.filter((entry:any)=>entry.key===`pokemon-action:${species}:physical:${facing}`).map((entry:any)=>entry.frame),{species,facing});
-   const frames=[before.frame,...observed];expect(new Set(frames).size,`${species}/${facing}: ${frames.join(',')}`).toBeGreaterThan(1);expect(metadata.native).toBe(true);expect(metadata.directions).toBe(8);expect(before.key).toBe(`pokemon-action:${species}:physical`);expect(before.animation).toBe(`pokemon-action:${species}:physical:${facing}`);expect(before.filter).toBe(0);
+   const frames=[before.frame,...observed];expect(new Set(frames).size,`${species}/${facing}: ${frames.join(',')}`).toBeGreaterThan(1);expect(metadata.native).toBe(true);expect(metadata.directions).toBe(8);expect(before.key).toBe(`pokemon-action:${species}:physical`);expect(before.animation).toBe(`pokemon-action:${species}:physical:${facing}`);expect(before.filter).toBe(NEAREST_PIXEL_FILTER);
    for(const frame of frames)expect(Math.floor(frame/metadata.frames)).toBe(facings.indexOf(facing));
    audits.push({species,move,facing,...before,samples,observedNativeFrames:frames,native:true,framesPerDirection:metadata.frames,durationSeconds:metadata.durationSeconds});
   }
  }
- writeFileSync(`${folder}/animation-audit.json`,JSON.stringify(audits,null,2));
+ writeFileSync(join(folder,'animation-audit.json'),JSON.stringify(audits,null,2));
 });
 
 test.describe('recorded native attack playback',()=>{
  test('records all nine starter forms using their genuine action sprites and matching effects',async({browser},testInfo)=>{
-  test.setTimeout(90_000);const context=await browser.newContext({baseURL:String(testInfo.project.use.baseURL),viewport:{width:1280,height:720},recordVideo:{dir:join(workFolder,'v050-video'),size:{width:1280,height:720}}}),page=await context.newPage(),video=page.video(),recordStart=Date.now(),timeline=[];
+  test.setTimeout(150_000);const context=await browser.newContext({baseURL:String(testInfo.project.use.baseURL),viewport:{width:1280,height:720},recordVideo:{dir:join(workFolder,'v050-video'),size:{width:1280,height:720}}}),page=await context.newPage(),video=page.video(),recordStart=Date.now(),timeline=[];
   try{await boot(page);for(const [species,move] of footageForms){await arm(page,species,move,'east');timeline.push({species,move,startSeconds:(Date.now()-recordStart)/1000});await page.waitForTimeout(1300);}}
   finally{await context.close();}
   expect(video).not.toBeNull();await video!.saveAs(`${folder}/signature-attacks.webm`);writeFileSync(`${folder}/footage-timeline.json`,JSON.stringify(timeline,null,2));

@@ -1,0 +1,50 @@
+[
+  {
+    "species": "caterpie",
+    "boss": false,
+    "elite": false,
+    "radius": 13
+  },
+  {
+    "species": "kakuna",
+    "boss": false,
+    "elite": false,
+    "radius": 10.5
+  },
+  {
+    "species": "pidgey",
+    "boss": false,
+    "elite": false,
+    "radius": 12
+  },
+  {
+    "species": "butterfree",
+    "boss": false,
+    "elite": false,
+    "radius": 17
+  },
+  {
+    "species": "pikachu",
+    "boss": false,
+    "elite": true,
+    "radius": 18.9
+  },
+  {
+    "species": "beedrill",
+    "boss": false,
+    "elite": false,
+    "radius": 20.5
+  },
+  {
+    "species": "pidgeotto",
+    "boss": false,
+    "elite": true,
+    "radius": 20.7
+  },
+  {
+    "species": "beedrill",
+    "boss": true,
+    "elite": false,
+    "radius": 28.3
+  }
+]

@@ -1,0 +1,26 @@
+.pause-button,.run-status,.pause-dialog,.compact-choices{
+ font:600 15px/1.45 system-ui,sans-serif;color:#f8f7e8;
+}
+.pause-button,.pause-dialog button,.compact-choices button{
+ background:#153932f5;border:1px solid #8db6a0;border-radius:6px;
+ padding:10px 16px;cursor:pointer;min-height:44px;font:inherit;color:inherit;touch-action:manipulation;
+}
+.pause-button{position:fixed;z-index:38;bottom:16px;right:16px;color:white;font:bold 12px system-ui;letter-spacing:.06em}
+.run-status{position:fixed;z-index:95;bottom:12px;left:12px;max-width:72vw;padding:8px 12px;background:#271d0b;color:#ffe49c;pointer-events:none}
+.run-status:empty{display:none}
+.pause-dialog,.compact-choices{position:fixed;inset:0;background:#061919b8;z-index:80;display:grid;place-items:center;padding:16px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+.pause-dialog section,.compact-choices section{box-sizing:border-box;width:min(100%,440px);background:#102923;border:1px solid #80ab91;border-radius:10px;padding:24px;text-align:center}
+.pause-dialog h2,.compact-choices h2{color:#ffe498;margin:0;font-size:23px}
+.pause-dialog p{font-weight:400;margin:12px auto 22px}
+.pause-dialog button{display:block;width:100%;margin-top:10px}
+.pause-dialog button:focus,.pause-button:focus-visible,.compact-choices button:focus-visible,.compact-choices button.is-selected{outline:3px solid #f5d678;outline-offset:2px;background:#285b48}
+.compact-choices{display:none}
+@media(max-width:700px),(max-height:480px){
+ .pause-button{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;right:12px}
+ .compact-choices{display:grid;background:#081f1bf7;padding:14px;z-index:85}
+ .compact-choices section{max-width:600px;width:100%;padding:0;border:none;background:transparent}
+ .compact-choices h2{font-size:18px}
+ .compact-choices button{display:grid;text-align:left;width:100%;margin:12px 0;gap:3px;padding:12px;font-size:14px;font-weight:400}
+ .compact-choices b{color:#ffe498;font-size:16px}
+ .compact-choices small{font-size:13px;color:#bff1d9;white-space:pre-line}
+}

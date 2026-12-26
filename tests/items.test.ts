@@ -18,7 +18,12 @@ const mods=(id:string,rank=5)=>aggregateItems([{id,rank}]);
 const target=(s=state())=>{spawnSpecies(s,'caterpie');const e=s.enemies[0];Object.assign(e,{x:s.player.x+80,y:s.player.y,hp:10000,maxHp:10000,speed:0,baseSpeed:0,types:['Normal']});return e;};
 const equip=(s:ReturnType<typeof state>,id:string,rank=5)=>{s.items=[{id,rank}];return s;};
 const matchingRoll=()=>{for(let seed=0;seed<10000;seed++)if(new RNG(seed).next()<.03)return seed;throw new Error('seed not found');};
-const cast=(id:string,item?:string,rank=5)=>{const s=state();if(item)equip(s,item,rank);s.moveSlots=[{id,rank:1}];const e=target(s);if(id==='tackle')e.x=s.player.x+45;s.hp=50;s.time=MOVES[id].cooldown-dt/2;tick(s,dt,idle);return{s,e};};
+const finishProjectiles=(s:ReturnType<typeof state>)=>{
+  const impacts:typeof s.attacks=[];for(const slot of s.moveSlots)slot.nextAttackAt=Infinity;
+  for(let step=0;step<90&&s.playerProjectiles.length;step++){tick(s,dt,idle);impacts.push(...s.attacks.filter(attack=>attack.phase==='impact'));}
+  expect(s.playerProjectiles).toHaveLength(0);return impacts;
+};
+const cast=(id:string,item?:string,rank=5)=>{const s=state();if(item)equip(s,item,rank);s.moveSlots=[{id,rank:1}];const e=target(s);if(id==='tackle')e.x=s.player.x+45;s.hp=50;s.time=MOVES[id].cooldown-dt/2;tick(s,dt,idle);if(s.playerProjectiles.length)finishProjectiles(s);return{s,e};};
 
 describe('verified PokéSprite content',()=>{
   it('has 40 distinct items and all 18 type boosters with valid limits and local artwork',()=>{
@@ -76,7 +81,7 @@ describe('all 40 item effects reach combat or progression',()=>{
   it.each([['muscleBand','Physical','Special'],['wiseGlasses','Special','Physical']] as const)('%s modifies only its damage class',(id,matching,other)=>{const s=state(),e=target(s),m={...MOVES.waterGun,damageClass:matching};expect(moveDamage(s,m,e,1,mods(id)).amount).toBeGreaterThan(moveDamage(s,m,e,1,aggregateItems([])).amount);m.damageClass=other;expect(moveDamage(s,m,e,1,mods(id)).amount).toBe(moveDamage(s,m,e,1,aggregateItems([])).amount);});
   it('Expert Belt improves only super-effective hits',()=>{const s=state(),e=target(s);e.types=['Grass'];expect(moveDamage(s,MOVES.ember,e,1,mods('expertBelt')).amount).toBeGreaterThan(moveDamage(s,MOVES.ember,e,1,aggregateItems([])).amount);e.types=['Water'];expect(moveDamage(s,MOVES.ember,e,1,mods('expertBelt')).amount).toBe(moveDamage(s,MOVES.ember,e,1,aggregateItems([])).amount);});
   it('Wide Lens widens an actual projectile impact to catch an off-axis enemy',()=>{
-    const hits=(item?:string)=>{const s=state('charmander');if(item)equip(s,item);s.moveSlots=[{id:'ember',rank:1}];const e=target(s);spawnSpecies(s,'caterpie');Object.assign(s.enemies[1],{x:e.x+10,y:e.y+38,hp:10000,maxHp:10000,speed:0,baseSpeed:0});s.time=.74;tick(s,dt,idle);return s.attacks[0].hits.length;};expect(hits()).toBe(1);expect(hits('wideLens')).toBe(2);
+    const hits=(item?:string)=>{const s=state('charmander');if(item)equip(s,item);s.moveSlots=[{id:'ember',rank:1}];const e=target(s);spawnSpecies(s,'caterpie');Object.assign(s.enemies[1],{x:e.x+10,y:e.y+38,hp:10000,maxHp:10000,speed:0,baseSpeed:0});s.time=.74;tick(s,dt,idle);expect(s.attacks[0]).toMatchObject({phase:'fire',damage:0,hits:[]});expect(s.enemies.every(enemy=>enemy.hp===10000)).toBe(true);return new Set(finishProjectiles(s).flatMap(impact=>impact.hits)).size;};expect(hits()).toBe(1);expect(hits('wideLens')).toBe(2);
   });
   it('Light Clay extends supported status fields and Binding Band increases actual DOT',()=>{
     const a=cast('poisonPowder'),b=cast('poisonPowder','lightClay');expect(b.e.statuses[0].remaining).toBeCloseTo(a.e.statuses[0].remaining*1.6);

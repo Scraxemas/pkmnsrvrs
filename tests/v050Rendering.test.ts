@@ -4,9 +4,10 @@ import {MOVES,POKEMON} from '../src/content';
 import {FACINGS} from '../src/direction';
 import {NATIVE_ACTIONS} from '../src/data/nativeActions';
 import {VFX_ASSETS} from '../src/data/vfxAssets';
-import {nativeActionFor,nativeAnimationKey,registerNativeAnimations} from '../src/nativeAnimation';
+import {NATIVE_ACTIONS as ALL_NATIVE_ACTIONS,nativeActionFor,nativeAnimationKey,registerNativeAnimations} from '../src/nativeAnimation';
 import {PokemonAnimationController} from '../src/animationState';
-import {MOVE_VFX_PROFILES,MoveVfxRenderer} from '../src/moveVfx';
+import {MOVE_VFX_PROFILES,MoveVfxRenderer,ProjectileRenderState} from '../src/moveVfx';
+import {PROJECTILE_VISUALS} from '../src/projectileVisuals';
 import type {AttackEvent} from '../src/simulation';
 import {makeState} from '../src/simulation';
 import {BULBASAUR_MOVE_CATALOG} from '../src/data/bulbasaurMoves';
@@ -22,8 +23,12 @@ function sceneFixture(){
 describe('v0.5.0 native character action playback',()=>{
  it('registers every source frame and eight directions with original per-frame timing',()=>{
   const configs:any[]=[],textureFilters:{key:string;filter:number}[]=[];registerNativeAnimations({textures:{exists:()=>true,get:(key:string)=>({setFilter:(filter:number)=>textureFilters.push({key,filter})})},anims:{exists:()=>false,create:(config:any)=>configs.push(config)}} as any);
-  expect(configs).toHaveLength(9*3*8);
-  expect(textureFilters).toHaveLength(27);expect(new Set(textureFilters.map(entry=>entry.key)).size).toBe(27);expect(NEAREST_PIXEL_FILTER).toBe(1);expect(textureFilters.every(entry=>entry.filter===NEAREST_PIXEL_FILTER)).toBe(true);
+  // v0.9.0: the other 142 species gained native attack, special and hurt sheets, so the registry covers all 151.
+  // The nine original starters still account for exactly 9*3 sheets and are checked frame by frame below.
+  const sheets=Object.values(ALL_NATIVE_ACTIONS).reduce((sum,actions)=>sum+Object.values(actions).filter(Boolean).length,0);
+  expect(Object.keys(NATIVE_ACTIONS)).toHaveLength(9);expect(configs.filter(config=>Object.keys(NATIVE_ACTIONS).some(species=>config.key.startsWith(`pokemon-action:${species}:`)))).toHaveLength(9*3*8);
+  expect(Object.keys(ALL_NATIVE_ACTIONS)).toHaveLength(151);expect(configs).toHaveLength(sheets*8);
+  expect(textureFilters).toHaveLength(sheets);expect(new Set(textureFilters.map(entry=>entry.key)).size).toBe(sheets);expect(NEAREST_PIXEL_FILTER).toBe(1);expect(textureFilters.every(entry=>entry.filter===NEAREST_PIXEL_FILTER)).toBe(true);
   for(const [species,actions] of Object.entries(NATIVE_ACTIONS))for(const [kind,action] of Object.entries(actions))for(const facing of FACINGS){
    const config=configs.find(config=>config.key===nativeAnimationKey(species,kind as any,facing));expect(config.repeat).toBe(0);expect(config.frameRate).toBe(60);
    expect(config.frames.map((frame:any)=>frame.duration+1000/60)).toEqual(action!.durations.map(ticks=>ticks*1000/60));
@@ -50,6 +55,45 @@ describe('v0.5.0 native character action playback',()=>{
 });
 
 describe('v0.5.0 pooled sprite VFX',()=>{
+ it('does not invent travel or early impact visuals for authoritative projectile launches',()=>{
+  const {scene,sprites}=sceneFixture(),renderer=new MoveVfxRenderer(scene);
+  renderer.emit({...attack('ember'),damage:0,hits:[],phase:'fire',projectileIds:[7]},0);renderer.update(.5);
+  expect(sprites).toHaveLength(0);expect(renderer.diagnostics.active).toBe(0);
+  renderer.emit({...attack('ember'),damage:0,hits:[],phase:'fire',projectileIds:[]},.5);expect(sprites).toHaveLength(0);
+ });
+ it('draws interpolated physical positions in normal and reduced motion',()=>{
+  const {scene,sprites}=sceneFixture(),renderer=new MoveVfxRenderer(scene);
+  const p:ProjectileRenderState={id:7,moveId:'ember',previousX:100,previousY:100,x:200,y:140,launchAt:0};
+  renderer.syncProjectiles([p],.25,.1);expect(sprites[0].values.setPosition).toEqual([125,96]);
+  // Reduced motion keeps the true heading (direction is information, not motion) but never spins.
+  renderer.syncProjectiles([p],.75,.2,true);expect(sprites[0].values.setPosition).toEqual([175,116]);expect(sprites[0].values.setRotation[0]).toBeCloseTo(Math.atan2(40,100));
+  expect(renderer.diagnostics.projectileActive).toBe(1);expect(renderer.diagnostics.projectileCreated).toBe(1);
+  // A spinning leaf holds still under reduced motion and tumbles otherwise.
+  const leaf:ProjectileRenderState={...p,id:8,moveId:'razorLeaf'},leafView=()=>sprites.find((sprite:any)=>sprite.values.setName?.[0]==='player-projectile'&&sprite.values.setVisible?.[0]===true).values.setRotation[0];
+  renderer.syncProjectiles([leaf],.5,.4,true);const held=leafView();renderer.syncProjectiles([leaf],.5,.9,true);expect(leafView()).toBe(held);
+  renderer.syncProjectiles([leaf],.5,.4);const spinA=leafView();renderer.syncProjectiles([leaf],.5,.9);expect(leafView()).not.toBeCloseTo(spinA);
+ });
+ it('waits for launch times, releases removed projectiles, and reuses a bounded pool',()=>{
+  const {scene,sprites}=sceneFixture(),renderer=new MoveVfxRenderer(scene);
+  const p:ProjectileRenderState={id:1,moveId:'bulletSeed',previousX:100,previousY:100,x:100,y:100,launchAt:1};
+  renderer.syncProjectiles([p],1,.9);expect(sprites).toHaveLength(0);
+  renderer.syncProjectiles([p],1,1);expect(sprites).toHaveLength(1);
+  renderer.syncProjectiles([],1,1);expect(sprites[0].values.setVisible).toEqual([false]);expect(renderer.diagnostics.projectilePooled).toBe(1);
+  renderer.syncProjectiles(Array.from({length:400},(_,id)=>({...p,id})),1,1);expect(renderer.diagnostics.projectileCreated).toBe(256);expect(renderer.diagnostics.projectileActive).toBe(256);expect(sprites).toHaveLength(256);
+  renderer.syncProjectiles([],1,2);renderer.syncProjectiles([p],1,2);expect(sprites).toHaveLength(256);
+  renderer.destroy();expect(renderer.diagnostics.projectileCreated).toBe(0);expect(sprites.every((sprite:any)=>sprite.values.destroyed)).toBe(true);
+ });
+ it('places a terminal contact visual on the same frame as impact, including a saturated effects budget',()=>{
+  const {scene,sprites}=sceneFixture(),renderer=new MoveVfxRenderer(scene);
+  for(let i=0;i<400;i++)renderer.emit(attack(),0);
+  renderer.emit({...attack('ember'),phase:'impact',projectileIds:[7],x:300,y:400,tx:999,ty:999,impacts:[{x:999,y:999}]},.1);
+  expect(renderer.diagnostics.active).toBe(192);expect(sprites).toHaveLength(192);
+  const burst=PROJECTILE_VISUALS.ember.impact;
+  expect(sprites.some((sprite:any)=>sprite.values.setTexture[0]===`vfx:${burst.asset}`&&sprite.values.setFrame[0]===burst.frames[0]&&sprite.values.setPosition[0]===300&&sprite.values.setPosition[1]===386&&sprite.values.setVisible[0]===true)).toBe(true);
+ });
+ it('uses contact artwork rather than misleading flight for charges and jabs',()=>{
+  for(const id of ['takeDown','grassyGlide','poisonJab'])expect(MOVE_VFX_PROFILES[id].motion).not.toBe('travel');
+ });
  it('profiles every current move and gives related moves meaningful shape/motion differences',()=>{
   expect(Object.keys(MOVE_VFX_PROFILES).sort()).toEqual(Object.keys(MOVES).sort());
   for(const profile of Object.values(MOVE_VFX_PROFILES)){expect(VFX_ASSETS[profile.asset]).toBeDefined();if(profile.impact)expect(VFX_ASSETS[profile.impact]).toBeDefined();expect(profile.count).toBeLessThanOrEqual(12);expect(profile.duration).toBeGreaterThan(0);}

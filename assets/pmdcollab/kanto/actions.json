@@ -1,0 +1,2422 @@
+{
+ "repository": "https://github.com/PMDCollab/SpriteCollab",
+ "revision": "448d3af85e2cfa85a8c5ead076eddb145251b473",
+ "processing": "Native frame pixels translated without resampling onto common cells aligned by the upstream per-frame shadow marker; source durations kept at 60 Hz.",
+ "skipped": [],
+ "species": {
+  "caterpie": {
+   "physical": {
+    "source": "sprite/0010/Attack-Anim.png",
+    "sourceSha256": "e2200282620c1b5daf15b3415cd62aab94c0e68805592caac76684daaa267e47",
+    "sha256": "a8db005ef02cc40e673e719077c77ed6740640b3639c0dc71a90fdc69838785c"
+   },
+   "special": {
+    "source": "sprite/0010/Shoot-Anim.png",
+    "sourceSha256": "4317a0caf33333c99ed8f2947848a930ec6a60362c0b0621264bb2621ab4b5c1",
+    "sha256": "c23e69af701f86994808ae572138599652b3a582d955caf4fafd7caf2b935229"
+   },
+   "hurt": {
+    "source": "sprite/0010/Hurt-Anim.png",
+    "sourceSha256": "8377dd1c8bcfcdcd8b5cea709fca7fb547ea17e3fe5db518692428ef157e10f3",
+    "sha256": "d91a45dbaf13981cebbb49a761d87ec034a641212787105970207a8c53db66c1"
+   }
+  },
+  "metapod": {
+   "physical": {
+    "source": "sprite/0011/Attack-Anim.png",
+    "sourceSha256": "548f7810a9df87af7446fd071eef096471f12f227147982bf88bef724e84ac7a",
+    "sha256": "17e894c013eb1185f948c2bdadabb46f5528572c1c160cb16a2bc922adb6d0cc"
+   },
+   "special": {
+    "source": "sprite/0011/Shoot-Anim.png",
+    "sourceSha256": "d7c21ced8a198618965085152b5e87c8a72f54f7321dede6d6102ee5fdc2627e",
+    "sha256": "18c7db884fdabd6f3a382d349404db59dc99a942122a556711f37403253533fc"
+   },
+   "hurt": {
+    "source": "sprite/0011/Hurt-Anim.png",
+    "sourceSha256": "12d4eed10a81bd7767b9e3e5582778864ce98d9c294a795034211154d6b1edea",
+    "sha256": "e2da5ee1e9f112bfd2702d4dbe48686aba79b34a48b32326fc153d8f8e709b64"
+   }
+  },
+  "butterfree": {
+   "physical": {
+    "source": "sprite/0012/Attack-Anim.png",
+    "sourceSha256": "5ce2c76805199f27dd95d25657327cdad276194af026dc3e25ef83516ae7f092",
+    "sha256": "4a8ba3f8a23be28789d0b3037ccccb02badaa1d039bc2e933597c0fa4a4637bb"
+   },
+   "special": {
+    "source": "sprite/0012/Shoot-Anim.png",
+    "sourceSha256": "f3e83c07e5eeacd84515eb519e1dd472f0154e7eaeec3e9214346c23b41bcec4",
+    "sha256": "10042828bbf21cb2eb5d49d9f79de0c4a1de5213314d5c85530749183e3f8ca1"
+   },
+   "hurt": {
+    "source": "sprite/0012/Hurt-Anim.png",
+    "sourceSha256": "b614de88bd704c0c448586a1a41b29752619b1cf073869703dad9a795f3ae8cb",
+    "sha256": "7c3d4c01e9594f1a4cc774db90925133e2f43460875a41ce70cb4026e27cd6b2"
+   }
+  },
+  "weedle": {
+   "physical": {
+    "source": "sprite/0013/Attack-Anim.png",
+    "sourceSha256": "0c1d09ce76ca054d5fa1d7d5fdd85c232b1e04ab40f8aabe839486a7f7146f2f",
+    "sha256": "cf235932ce8b8f668059c5e6611445f62846462f0cca9e85f2c437d9d54a26da"
+   },
+   "special": {
+    "source": "sprite/0013/Shoot-Anim.png",
+    "sourceSha256": "f6345038f2c99cefae67d46b6113d5789445ecff52e55cf010fd959ed89de570",
+    "sha256": "b46f484ba7f9a86a9c99e8cb2a735209b2f94ba419d97d8b016d38ba27d0eddb"
+   },
+   "hurt": {
+    "source": "sprite/0013/Hurt-Anim.png",
+    "sourceSha256": "42db32363507d0609758a535414d6e2c24d76697042152a0372f132fdd41f45d",
+    "sha256": "c6d4f25a4aa889938cb48d8583ee5a684c143c4848df1fe75b166b524c2d9c0d"
+   }
+  },
+  "kakuna": {
+   "physical": {
+    "source": "sprite/0014/Attack-Anim.png",
+    "sourceSha256": "b144e46b2a021bf7fb5748a9140f4d0bf47a8cd556b6001bdb572d583f6dd160",
+    "sha256": "e9cbb0b25ed209f133950010eebac374b50c6ed66e9721f9af48001095b045ca"
+   },
+   "special": {
+    "source": "sprite/0014/Charge-Anim.png",
+    "sourceSha256": "47c87a0f0336d8d4a12a458c1fca2030dc15dfb4fcbc804dd521e1c9e3a24126",
+    "sha256": "8b3bb785e9845c1b60b32920974d2bda298e2bab54516a2064112caac6b59073"
+   },
+   "hurt": {
+    "source": "sprite/0014/Hurt-Anim.png",
+    "sourceSha256": "dd0249efda932c6caf7e06651f6a62da3aabf5819451b63202bd274cd7f4a46d",
+    "sha256": "8ace01baad4d90184a39653dbf013f547aa01d735f45124aafc6ab1872e3dbd2"
+   }
+  },
+  "beedrill": {
+   "physical": {
+    "source": "sprite/0015/Attack-Anim.png",
+    "sourceSha256": "ce93e28493426109af24ff6bd1b61d37f26fab406122967e44481e128da5474f",
+    "sha256": "f553f0c31e8892ae42481695494dd1eca77efe96f542a473ccf10ce057c3e49b"
+   },
+   "special": {
+    "source": "sprite/0015/Shoot-Anim.png",
+    "sourceSha256": "5f25b8d9acee43238e4f8a5a07887cb22be5439076dfa299ea7f3c540b21bd41",
+    "sha256": "cea5cf9788f4f077fffee5349c64329bb2480fe0180c025a3a97dda79ff827fb"
+   },
+   "hurt": {
+    "source": "sprite/0015/Hurt-Anim.png",
+    "sourceSha256": "b4972eededcb5758b6cb6c8dc189388c63aaa94954baf51a1309a9bce3f51688",
+    "sha256": "9a2f86eaf7b9014b79e9a85508d691d09574e62e348d00c708b5e7cb7ace9a78"
+   }
+  },
+  "pidgey": {
+   "physical": {
+    "source": "sprite/0016/Attack-Anim.png",
+    "sourceSha256": "a0c3b1e880df751ee3ca94e7897bf6d17af74c4ca5fd7ebf9efb8aa43cf4267d",
+    "sha256": "a9af07e5391feb91a3afac461875bc2305d2a201ee18b2f718b1f4d1129a18da"
+   },
+   "special": {
+    "source": "sprite/0016/Shoot-Anim.png",
+    "sourceSha256": "c7003d82230537d0735991eac0d27d9cccb150a2ee1e3b8e581e4e92daf1b0ab",
+    "sha256": "bfcb72b4d322576c0d4da0c59a743276cfddb33faf9e02a13ab19761f488b9fe"
+   },
+   "hurt": {
+    "source": "sprite/0016/Hurt-Anim.png",
+    "sourceSha256": "ac2c80d44ce5b789c167ae758b945ff4c674114918d33515eae4cbf8979758e0",
+    "sha256": "af43f2c69eaec07069e69d9650698cf2becd1b3a24e5923ffd98831d2de5b9b9"
+   }
+  },
+  "pidgeotto": {
+   "physical": {
+    "source": "sprite/0017/Attack-Anim.png",
+    "sourceSha256": "d1c30b9626cf549a0efc9556b4ff43cba3463ead67a364fcc96d1332ec579b5d",
+    "sha256": "e1f7255afb5159d7e266f8c7bffbbf43e68a037fa5ba4a7fb0a9f19addecabca"
+   },
+   "special": {
+    "source": "sprite/0017/Shoot-Anim.png",
+    "sourceSha256": "6ca56fdec71cedb5454fe02489b3ccf6bc2f73c3c000b2414505071e2d959065",
+    "sha256": "22bf56e6394bd2c46e8b8fa0ba562630d83c377bae5909dcf2c37463981a1028"
+   },
+   "hurt": {
+    "source": "sprite/0017/Hurt-Anim.png",
+    "sourceSha256": "7badc3d0e86ce656ebb6493e2c709caa498f9133791951ff20379e7885a0f68e",
+    "sha256": "0e5339443d492090ddb4fcebb723c8e90cef8a6b4ba5541e597e2d49de0a2504"
+   }
+  },
+  "pidgeot": {
+   "physical": {
+    "source": "sprite/0018/Attack-Anim.png",
+    "sourceSha256": "cebd01dbc3522ff49f8d26805a0fef7419446c9741c41e3b34bc205b4c3e6379",
+    "sha256": "acceb3444f6c3198dfe2a0b6233056420fd5e0a984df4f4e491c95c155c99e9d"
+   },
+   "special": {
+    "source": "sprite/0018/Shoot-Anim.png",
+    "sourceSha256": "812a30269b017aa0f9d7c523a887afff0304194ff5ecb5d3b5eedb35110be347",
+    "sha256": "94e69dd5cab9dd88c5d70ea35d1227bd6856531221689b7bc9446bc0620087c1"
+   },
+   "hurt": {
+    "source": "sprite/0018/Hurt-Anim.png",
+    "sourceSha256": "11c83ccf8ffed012086f65eb8b6f3aae7783857f6f04531a1ca986c5421efbf3",
+    "sha256": "48b5ca17d0d7a74c595c97e6513fd29b2fbfc16d5ffea0ae0f3a038ad03afd50"
+   }
+  },
+  "rattata": {
+   "physical": {
+    "source": "sprite/0019/Attack-Anim.png",
+    "sourceSha256": "3f8a7c6ad98a42f5fca964fc1b9a292613c150e3986f2adb530417d80a6c4185",
+    "sha256": "0bbbb8b939fa5c6bb90dca0ee18dc0520c0d53b82ba115bec059d7f8472a07b6"
+   },
+   "special": {
+    "source": "sprite/0019/Shoot-Anim.png",
+    "sourceSha256": "2f0bb371d73e07025550c242397263cd9638ab269947f0ccd75bb1e9741cf38b",
+    "sha256": "704647c758f30e6db6f22810d197b842c2fa13a5776b4f98fc9a5f6f59e411e6"
+   },
+   "hurt": {
+    "source": "sprite/0019/Hurt-Anim.png",
+    "sourceSha256": "5a2ef8940076bc25d17b3e4ff3d837d5d0f5799c3b3c96730aac5c990c0edd32",
+    "sha256": "54bca898a34ffc631257d4b571a2da893f5e847aef706d402d08871ef8030bfe"
+   }
+  },
+  "raticate": {
+   "physical": {
+    "source": "sprite/0020/Attack-Anim.png",
+    "sourceSha256": "3e69a4e1bf5606543e5770e810d61c8066c42ab63b1117d227fcfa1991ec83de",
+    "sha256": "1faf20d8c5c40c7247190f355a547930f840b94b09c891394e5d99a48df3c9ff"
+   },
+   "special": {
+    "source": "sprite/0020/Shoot-Anim.png",
+    "sourceSha256": "1d9e2206020da5b78e37f1cba5c768511094ef4a3c975749d40fc6e51c80aa74",
+    "sha256": "74cef4b0c4d8cd92d4880914e530755d0bd66130675086a1ab67d2ef023c144d"
+   },
+   "hurt": {
+    "source": "sprite/0020/Hurt-Anim.png",
+    "sourceSha256": "b46e913dfd648efbc6c8d8a965769fca0c11551d43e9465542840030d85ace59",
+    "sha256": "f2dfbb4f3504ab5b14d3de46b12c04dc4b21595dc7c482d50cf4d3b878365dbb"
+   }
+  },
+  "spearow": {
+   "physical": {
+    "source": "sprite/0021/Attack-Anim.png",
+    "sourceSha256": "0755ef21e8c0ed0017a621f83d83c126a03e09647a2086292a98b94fe11c798b",
+    "sha256": "2888fb2beb51580ac6c37ce4b41ad394f11fe6a9fe62317e1753b71651cf2723"
+   },
+   "special": {
+    "source": "sprite/0021/Shoot-Anim.png",
+    "sourceSha256": "e8070bb0a4da6c56ef9c305c1afa98f41c62f12fbe52f10983a1918c5d9eecef",
+    "sha256": "7fe02f44178c1f304ac7e16035e8e49eb4b2cdb3a522eda9b3ee188b8223a81f"
+   },
+   "hurt": {
+    "source": "sprite/0021/Hurt-Anim.png",
+    "sourceSha256": "471ffcbe291f67c313ace8578c4814cb95fd9fdfc623086e80abd3b0ae099904",
+    "sha256": "4a82dd187e88715758ea99ace43130bec954a2078d802d43c035a8677a177a74"
+   }
+  },
+  "fearow": {
+   "physical": {
+    "source": "sprite/0022/Attack-Anim.png",
+    "sourceSha256": "9dbc0cf59a116431b7c37b7baa9e700ea9b935bf360f0fa1438fca4c5ba66221",
+    "sha256": "bd566645f1071cd2339f2be11ef78d105219e760f9783b24d1ed38e8a426fb20"
+   },
+   "special": {
+    "source": "sprite/0022/Shoot-Anim.png",
+    "sourceSha256": "695fce9f16bd42ae0b6ddd5c6834105af3ec898bc5a0f8bcc7ff624536882b9b",
+    "sha256": "03616dc246a438347a943df6f5d5d51e0f69b5695051a141edb1182e2075f0ad"
+   },
+   "hurt": {
+    "source": "sprite/0022/Hurt-Anim.png",
+    "sourceSha256": "b63ed3991bbb54c32e54d274561e5d56886c08e41bb3e9d27d34351e1d0d1b24",
+    "sha256": "09e2ea039f687d982174074d7f3a19901bdd490ec797e1ec0a164b0268594a60"
+   }
+  },
+  "ekans": {
+   "physical": {
+    "source": "sprite/0023/Attack-Anim.png",
+    "sourceSha256": "94afb52af8088ea2a8a06b6ff54dd9a2d95ce5e9f4b074970a9ff69477c0d52c",
+    "sha256": "add0314d9116c0f4bbbec5e94c02a2ca35d9f0209ee01681600a74f883d07f4f"
+   },
+   "special": {
+    "source": "sprite/0023/Shoot-Anim.png",
+    "sourceSha256": "90849c18f06f6d1c00e21a2e121d27a8d35fb5462d2030d35163c7363e02918d",
+    "sha256": "48c8625dea97f757c22c827f26b001734887337f70040b5a269e57fa853de288"
+   },
+   "hurt": {
+    "source": "sprite/0023/Hurt-Anim.png",
+    "sourceSha256": "67b357ad27f81048505fedeb3c8ce9f53f78c3479745f171df799c21af6f9c0d",
+    "sha256": "b2c525d799d50a794debe300e01de4dcba50ea819520adaa688f480d3f9e47b7"
+   }
+  },
+  "arbok": {
+   "physical": {
+    "source": "sprite/0024/Attack-Anim.png",
+    "sourceSha256": "533dc38f6afe7204a88bb58a165db139138c418c2b2998565a56de86c40c95b4",
+    "sha256": "432d9470c4eb26f51c94785a326ebef0836183b23dbe29befe91a97b64d994cf"
+   },
+   "special": {
+    "source": "sprite/0024/Shoot-Anim.png",
+    "sourceSha256": "c638f4391bf1c44279f11c97fef2134c3686e06a000f8ec8876813c8dd229f8c",
+    "sha256": "2831b6d35fcc3f40c947b41f4f574de538b96dca9003a15b45b93e00f7641dfc"
+   },
+   "hurt": {
+    "source": "sprite/0024/Hurt-Anim.png",
+    "sourceSha256": "0d0dc53564001cdce93a36b7abcae1672e96302da5ed3113d6bee5064a0c2d3a",
+    "sha256": "698a3803e3393804efa96495cd4a48afa394cb3b6fb34fc954abc674bf4d8a47"
+   }
+  },
+  "pikachu": {
+   "physical": {
+    "source": "sprite/0025/Attack-Anim.png",
+    "sourceSha256": "06822d01f15ebb2c4f2cff9e94bb4ee615b8d25b41527c9297b80d81576be857",
+    "sha256": "d0ee7f122d47bbdc3299293992816eac173f6f250655e8e4fb44a5c927ad09a7"
+   },
+   "special": {
+    "source": "sprite/0025/Shoot-Anim.png",
+    "sourceSha256": "3c8167cd86262fc6a81382836574b083afd2958ffe41861555c51789c974c0d0",
+    "sha256": "e7a094bd5778d31bd3605e606cdad2351d999f72b73f07769a88dee839303ba1"
+   },
+   "hurt": {
+    "source": "sprite/0025/Hurt-Anim.png",
+    "sourceSha256": "4f096cee94aab6e2c444e6e5a9e77680858d81ad90ddaded05f7e2fea69e3776",
+    "sha256": "180f8330da1dc8a25ac50dc96b3d419ab4507ae711d565925a11ab1d356f1c76"
+   }
+  },
+  "raichu": {
+   "physical": {
+    "source": "sprite/0026/Attack-Anim.png",
+    "sourceSha256": "b58a6e6f8beb0c480e250672abd0160efd38c33b4e9b3e5b5819fc19c4a0bb45",
+    "sha256": "22a88840c1da4769b6b1302a930bb5324d806207ab5206b96e7eb55f462fef18"
+   },
+   "special": {
+    "source": "sprite/0026/Shoot-Anim.png",
+    "sourceSha256": "7b2436a0625813dba014dbe47bd2de4a324ca440fd26675e14e441f546141c87",
+    "sha256": "31052e858a7d8d82d8904f1fb0a0509f6b2f84d7bf0f98b0579d852e4e2d20fc"
+   },
+   "hurt": {
+    "source": "sprite/0026/Hurt-Anim.png",
+    "sourceSha256": "c570c1415cb09c914076086e4c1623d2c6d131fe5693aa2b89b8a415eae21664",
+    "sha256": "6e69f9431072161016be422041be77df1933116124c3daec360feacd87630561"
+   }
+  },
+  "sandshrew": {
+   "physical": {
+    "source": "sprite/0027/Attack-Anim.png",
+    "sourceSha256": "a3f665fc7aa892cd889ce94d64665011b22776f0e880555d18050fdf56b79995",
+    "sha256": "a02e8ee656d2aabd24c17713152716d7e4d758959b79a9d9ddef43a2372ad368"
+   },
+   "special": {
+    "source": "sprite/0027/Charge-Anim.png",
+    "sourceSha256": "bc91efe9f40a03c2a0178e4da207967d4df7266c96806f023c59beda550696f8",
+    "sha256": "74d0d5fb7c66b9a2ce4abaedffbe20c90149909f12734ade2003c3fc349340f0"
+   },
+   "hurt": {
+    "source": "sprite/0027/Hurt-Anim.png",
+    "sourceSha256": "a91f238aa315477cca530e0bbbd62a817470afee21fed6f468551021aac0cde9",
+    "sha256": "8cfe0664188238965af625f511f7b417b7a7c90ae0fe015087cfb7c79c02535f"
+   }
+  },
+  "sandslash": {
+   "physical": {
+    "source": "sprite/0028/Attack-Anim.png",
+    "sourceSha256": "62fd22aeca61f31e3052bed908fd6b5b50bc874bb34e1b04475c073093e533c6",
+    "sha256": "155052632c1cb4151ecb976527b429fd739d07a0257147d4055f1e79f3480b5f"
+   },
+   "special": {
+    "source": "sprite/0028/Charge-Anim.png",
+    "sourceSha256": "e108242b4def49071d3a732e33cce9c1f1ee7afc3598db29d3cfcb310d87d098",
+    "sha256": "0bc715ab0dff9143de482a3cffbd2b4e728ba2272a23e05c68080cc8f1290e32"
+   },
+   "hurt": {
+    "source": "sprite/0028/Hurt-Anim.png",
+    "sourceSha256": "926b7ef3d26ab1bf1aa35c0042fbc7e42d114c13b93747b2aaf2762259e12d42",
+    "sha256": "9a16ee861ac004e72f2af12678af40682d3df77d378adc4570e41b42efc64d40"
+   }
+  },
+  "nidoranF": {
+   "physical": {
+    "source": "sprite/0029/Attack-Anim.png",
+    "sourceSha256": "2aadacb375152c48349304f9b9265aedf1eab55c36182479764b40461857d395",
+    "sha256": "44d8e1f921e580d0c48be53590ea23e6a4e67c0d76e871e7c506e8b32e7d45e1"
+   },
+   "special": {
+    "source": "sprite/0029/Shoot-Anim.png",
+    "sourceSha256": "1777aad4a7bdfdd9446aba93cef2cc46e7287e39281b4a1e4a69e5c37b7c0206",
+    "sha256": "cb5acaca68464319560b6073a53ea1f9a54a01c6380d92ea15d67d2733c6c321"
+   },
+   "hurt": {
+    "source": "sprite/0029/Hurt-Anim.png",
+    "sourceSha256": "f5326980a4b95359df6045d98a967b01b200daf2ba34f67624ff6b270231639a",
+    "sha256": "971e3e9839853a58c683f00906121fa3cd20a3a5cbf8a0fab2ece4eaa3d994a6"
+   }
+  },
+  "nidorina": {
+   "physical": {
+    "source": "sprite/0030/Attack-Anim.png",
+    "sourceSha256": "73670bf81baaf62288da068a81ea0e66c17f5f17123a4c7d61a6059d04f230a1",
+    "sha256": "cc644d3b123e7c61747b115f9446abea66414b6e39c9b5786cce45cc4a0026ce"
+   },
+   "special": {
+    "source": "sprite/0030/Shoot-Anim.png",
+    "sourceSha256": "f0731454f67f19b5215ad00cd82925c6974388667ac33cbd6c08f5da6410a7d0",
+    "sha256": "fa6f13dc211f6de1ff630a7d4f95ae235bcfa2e3dae70e03047b1fc686ef2b5c"
+   },
+   "hurt": {
+    "source": "sprite/0030/Hurt-Anim.png",
+    "sourceSha256": "5d5a208c0acf081f2063cc8b990c1751f93132b19a7a06affc340ba1686cacec",
+    "sha256": "a177d14242d1e3eb90632bd41d9574ad09f6f4a9077d666249140e44cfaeb204"
+   }
+  },
+  "nidoqueen": {
+   "physical": {
+    "source": "sprite/0031/Attack-Anim.png",
+    "sourceSha256": "4a7a5958ac3509282bb5beef2e8426c3cefe1540fd6671eb99452f91d3ec4b84",
+    "sha256": "274ea5c86132478af5059b62a6dbbf639b312fff68712bd897856dc14c0dfd5d"
+   },
+   "special": {
+    "source": "sprite/0031/Shoot-Anim.png",
+    "sourceSha256": "f4fc11252bf9af6d378023b1b531908e648bb9d224bf8a46b26c2b7c1abfb3c7",
+    "sha256": "6b94e45d753aaf41f55673676b23014fefb9ca4940853892e1b75acd888509c4"
+   },
+   "hurt": {
+    "source": "sprite/0031/Hurt-Anim.png",
+    "sourceSha256": "8200f48ef9c1b0241c1c4c96d893e8840f257ad8ce9b363bc77296ea812a0378",
+    "sha256": "21d29b9e989bfbfc42d4e8c605f6b991b215aaa2a59d84126e074dfea1b2e82d"
+   }
+  },
+  "nidoranM": {
+   "physical": {
+    "source": "sprite/0032/Attack-Anim.png",
+    "sourceSha256": "7e727f27d3f7ddf0dc40665372aa44b509e0eccf84f07c11440ddb1e01aad088",
+    "sha256": "88326606ed1079c4462e66ab2ff57d9503a5a63b301b5729939c4bef611a37f2"
+   },
+   "special": {
+    "source": "sprite/0032/Shoot-Anim.png",
+    "sourceSha256": "af04ecb2bcb3de1a9cfb8b5a80d0225869367cbab1c97f651d264ee8bf4c7a0f",
+    "sha256": "a424c734bf08af7f1160646ca8f2a3c46eeb20595403ff7f293f7d3d5c3398be"
+   },
+   "hurt": {
+    "source": "sprite/0032/Hurt-Anim.png",
+    "sourceSha256": "7ee7d5bc7bb2cbed7f645a0fa362c5b75813a1dcb1dcb68a8edb59426df7e987",
+    "sha256": "123a773ebe74ee72e03579fe229e5e83cd0cc465429a5ba177626d239395722a"
+   }
+  },
+  "nidorino": {
+   "physical": {
+    "source": "sprite/0033/Attack-Anim.png",
+    "sourceSha256": "fe475bf1290f8c67ce93e189d3ee81ecc7171b8820d9635511ccfbfee8a72dd7",
+    "sha256": "8bda07e19f70f338653107e0311aa69397c03ed4b3c353c8b0b039b908a851ec"
+   },
+   "special": {
+    "source": "sprite/0033/Shoot-Anim.png",
+    "sourceSha256": "ce89907dcf0f3157f55e78f659cff43b3cb9c655581add57f7ac719e240bc345",
+    "sha256": "19a7b81ee17734e2d4961a9e054586815d99d4e1ba0ebbf052c044711a078413"
+   },
+   "hurt": {
+    "source": "sprite/0033/Hurt-Anim.png",
+    "sourceSha256": "c7160d805ef1bc64ca8a47b54ac67e5809f48cbeef7fe1ca7555dfa3407e275a",
+    "sha256": "e2a6f8a71b6dbf6e7f4ce7c65fca0fb7b4ad480b8f49953b145849ae5e7cdd17"
+   }
+  },
+  "nidoking": {
+   "physical": {
+    "source": "sprite/0034/Attack-Anim.png",
+    "sourceSha256": "c72da1f2e9d65c63a96a1bea52c8afaaf4a7cc45a85e687b82c8175ff24639c0",
+    "sha256": "1a653440f6378612066f7c6300fa5725b357ee8c41e627c7aded18302e538813"
+   },
+   "special": {
+    "source": "sprite/0034/Shoot-Anim.png",
+    "sourceSha256": "b96eef4504ea9e5dd6e85803c813c287abbee187213153dc5955b9f9de5e031c",
+    "sha256": "3622f86b1e4c0fb745d2a4c40f8533ee4c9f6d90900340734e63d72e6f2d839c"
+   },
+   "hurt": {
+    "source": "sprite/0034/Hurt-Anim.png",
+    "sourceSha256": "2c7b394b7eac41d61c26b7368ddc3b92c867f24e790d3fd7399e36eac68e82c2",
+    "sha256": "ce0a49fd1ce6dc49304d4c8de0dd6c3a8c5a9091b9d81f8020fff3f23692682f"
+   }
+  },
+  "clefairy": {
+   "physical": {
+    "source": "sprite/0035/Attack-Anim.png",
+    "sourceSha256": "3ad493a05c22a89e7660ebe6c7d3752bca0b670c8461b19b895cc3d4fbd56fd3",
+    "sha256": "6c5750b3822543ffe1e120d7e48b5bbec7b0aab26599c5f5f382b3c8ba913f25"
+   },
+   "special": {
+    "source": "sprite/0035/Charge-Anim.png",
+    "sourceSha256": "0cb6a75ffcd90ce7e20b6fb988b63748484236cf6e8c143d86b7fa27913ced68",
+    "sha256": "d188c5dff2dc5026c7405a6f45a9c61981f1144e979d6f06d0c98bbf88f8e390"
+   },
+   "hurt": {
+    "source": "sprite/0035/Hurt-Anim.png",
+    "sourceSha256": "44deb0305f909793d8c3f85971d8af4e7e7afeb5dadf94b1dfdba5af84d3e820",
+    "sha256": "ca8b1878439290510f44826749da769f8530e536dfa39dcdc0738dad6344ba6e"
+   }
+  },
+  "clefable": {
+   "physical": {
+    "source": "sprite/0036/Attack-Anim.png",
+    "sourceSha256": "69f296102e9cb32cfb730a66ffe5b8e080bcdedabdeb82f855e9f2e9810efff0",
+    "sha256": "8c1f92d7d98570b1a9b4d2c3b8e43d6bb84cafefcca13eed83fc183dff78de8d"
+   },
+   "special": {
+    "source": "sprite/0036/Charge-Anim.png",
+    "sourceSha256": "ec3b66d582cdf4758fd9ba88add7c718bb172ff12eb614c5668377008987bcea",
+    "sha256": "0ecd44dce07e867c072dabc46b30eb2caa2a7cbfd961af68f43f6bc3169d76f8"
+   },
+   "hurt": {
+    "source": "sprite/0036/Hurt-Anim.png",
+    "sourceSha256": "557cc6403144c47f776eac8cc765543f8627cff0eef5b9047390359b3df76ad6",
+    "sha256": "e78fb6bd8219b67a88a753087ed13d693dbb24aec5db3884a2b5fc706c4a01da"
+   }
+  },
+  "vulpix": {
+   "physical": {
+    "source": "sprite/0037/Attack-Anim.png",
+    "sourceSha256": "b9fb6516c1050a257cd80001c0b03f0b14e574727408d98adb8751338d95966a",
+    "sha256": "ee0e132702d6055db41a4f56cdbf429e92716f0ed0088a3092c7cdf574b880c7"
+   },
+   "special": {
+    "source": "sprite/0037/Shoot-Anim.png",
+    "sourceSha256": "663684a20421dae0d78aa4329e0ecac95a9d19240725d96761a2c3555483a3f1",
+    "sha256": "2622d24807877bc3a8776ef166d321c76d7a5dbb1323de5c32b662066f9b735c"
+   },
+   "hurt": {
+    "source": "sprite/0037/Hurt-Anim.png",
+    "sourceSha256": "bc0a225deafffdf982286279cdb7784bed63f984e91212ba7b25dda979715531",
+    "sha256": "75b7f1bb62dd2e85c8c71f2518e10c938314219b9654a0ba1b9e6196760d6cc6"
+   }
+  },
+  "ninetales": {
+   "physical": {
+    "source": "sprite/0038/Attack-Anim.png",
+    "sourceSha256": "6ee131d35bb0185c8a72edde89f91baef7321ac14f83fbb0dc100595e5eb605f",
+    "sha256": "23d85aef5ce161d87ddd7099d39ea5fa63b82a0db8784b97263bd886dc8a6c15"
+   },
+   "special": {
+    "source": "sprite/0038/Shoot-Anim.png",
+    "sourceSha256": "26edf82675de895a5c14c453e6eeddbc10604a60b0610853622980d042ef1562",
+    "sha256": "48867e9fd613fa861e9b1ef7d4b73dec642b6788fc916f7959a7848c3d5ffe02"
+   },
+   "hurt": {
+    "source": "sprite/0038/Hurt-Anim.png",
+    "sourceSha256": "a45ed5018ac5205e290035d94b1e0add3ff63e2ff95c99d78fb17d45e86ea299",
+    "sha256": "afd74607636f631f8ca9dcd4020ae09f2f28bc12cf358fd31f1d99ae852c1f96"
+   }
+  },
+  "jigglypuff": {
+   "physical": {
+    "source": "sprite/0039/Attack-Anim.png",
+    "sourceSha256": "b772c33f6e8253056d0b74e8de7433c3f3cf47d10fce928919c5bf2d642dac04",
+    "sha256": "37493ae2b4a1dbdbd9aa58334764222cc0593f4cd6519798abf88a40720ff6ba"
+   },
+   "special": {
+    "source": "sprite/0039/Shoot-Anim.png",
+    "sourceSha256": "8bd1164cc9c69b2dc926a535d0405a47e48cc5a4a94ebc447e6d437e08b5fdc4",
+    "sha256": "70105688ef324ebe71871d13bd26e4d0c3a8597c67cbc540a5a7704b6f202bc5"
+   },
+   "hurt": {
+    "source": "sprite/0039/Hurt-Anim.png",
+    "sourceSha256": "aff49b2ffab49c9d83db38da026a8d4ee9ea766ee3144c2c3574617b22c9f2b7",
+    "sha256": "786a3bd9de5a2aa47a0e6bf32e2b58901620e18cc05766a7450aad563d661667"
+   }
+  },
+  "wigglytuff": {
+   "physical": {
+    "source": "sprite/0040/Attack-Anim.png",
+    "sourceSha256": "13da2cdf646bc5bc3c36e0e5a52b76660436d3a41d24e0a108c6780d90ecb682",
+    "sha256": "b78a7785cbea25ef4f3fc5b5888878357ed0040c729e653ac996bad42c4ddefe"
+   },
+   "special": {
+    "source": "sprite/0040/Shoot-Anim.png",
+    "sourceSha256": "5c28bbe741a37ff00bcbecd40a503c68f2257660d72ef6eb9c602054e8ffd393",
+    "sha256": "de00a2db9d43cdf8382934f2c0b5d546da06fbc77ef0e4d503f1a3f289372953"
+   },
+   "hurt": {
+    "source": "sprite/0040/Hurt-Anim.png",
+    "sourceSha256": "f2fca6bbc60a411d2303b4b9f39eb36a03af0a3e6399e0d0445d44b3b7c8bfd7",
+    "sha256": "441aa741184c95c9b3d1ea89833b49e08b2863e517783335da24dbcbd05382b1"
+   }
+  },
+  "zubat": {
+   "physical": {
+    "source": "sprite/0041/Attack-Anim.png",
+    "sourceSha256": "f39286bcbde5f5ecb12f21d3a0786e69b4da36a0c50704d6d4237533907d30e7",
+    "sha256": "976ac040c036a184e956008012d3b1114808ad518542b424dd81a067006a5b79"
+   },
+   "special": {
+    "source": "sprite/0041/Shoot-Anim.png",
+    "sourceSha256": "fe28f5f4c548d741c8f8685f529f8901fcf3ee4ac2c14e020552e973b9281008",
+    "sha256": "2a8acfc72bf372aee94fd57f71ca8197a2d97fe0dcd95834a3256ee1f0b5b7c0"
+   },
+   "hurt": {
+    "source": "sprite/0041/Hurt-Anim.png",
+    "sourceSha256": "55deab15a9ecf226f8508e57b12817c67cbee1fb3756cd779f2a35bc57630add",
+    "sha256": "fb31b5b37de77ba2f8340a343ef12df3848e513f350ebf3675a2f46eec6cc97a"
+   }
+  },
+  "golbat": {
+   "physical": {
+    "source": "sprite/0042/Attack-Anim.png",
+    "sourceSha256": "bad119f22b81885cd2e3e1df1b2f9432428b848b4c337521a0bcb52e5131d12f",
+    "sha256": "8172f580c7fa198fddf085d1c509bf5ead95c3f47be42061688145c2bc0d5526"
+   },
+   "special": {
+    "source": "sprite/0042/Shoot-Anim.png",
+    "sourceSha256": "901583390d646244004bd375680f728f3e4ed615757fa8e7c2afb1308583eeeb",
+    "sha256": "f416eff979d78cdb63946df7e1029ff8f9e918fa3894f05c728d9c88f310db5e"
+   },
+   "hurt": {
+    "source": "sprite/0042/Hurt-Anim.png",
+    "sourceSha256": "4f0ec9c39dcc7d18acd186ac969a31c708966e9c204e92f1a8e9ede7ab3e60e9",
+    "sha256": "3b87b8e677e44618e24968bfb36871568dd4bcb8e8ed78d7a5e259fd2cc4724e"
+   }
+  },
+  "oddish": {
+   "physical": {
+    "source": "sprite/0043/Attack-Anim.png",
+    "sourceSha256": "242c86bb536daf7cc57dc494997c9b6d40cf6f9110032180b289bdbe4b517edd",
+    "sha256": "287c3bc557fa3431c35fc4494b4dbe8c210c71bb655ffb3c347feee172f27b2c"
+   },
+   "special": {
+    "source": "sprite/0043/Shoot-Anim.png",
+    "sourceSha256": "a6681d91a3cfb7996354406cbaf27b2cccb16e571e598153ffb5a321590e2803",
+    "sha256": "2a240631356ae39c661dc9d351475c43de452181133b2e18dbdedad74c09fd33"
+   },
+   "hurt": {
+    "source": "sprite/0043/Hurt-Anim.png",
+    "sourceSha256": "064f0e8c1e1e9ba3af7355fa47f5af21e8be7f4aa665ca23b4cfd8c6dd978028",
+    "sha256": "ef7aa610179ba470bec709224255d3cab2f8528ed9d9f4d79bcc0b225097b7aa"
+   }
+  },
+  "gloom": {
+   "physical": {
+    "source": "sprite/0044/Attack-Anim.png",
+    "sourceSha256": "451ee44e1367d601d381eff1c56fe978637b005f1084c41f992ddde1bab5cd08",
+    "sha256": "832a9620d013906bac475a48ed3b22f8f1c9b01c7a36cd2e9ff8a8da2b752adb"
+   },
+   "special": {
+    "source": "sprite/0044/Shoot-Anim.png",
+    "sourceSha256": "3487ec3df7729ff7a7a9c9fb71811e35273f415ec57095c6054cb64389e0b52a",
+    "sha256": "a9686513195ee7c8af52b7590a6f27148e34751e5f3a51b7c5ae5de441663810"
+   },
+   "hurt": {
+    "source": "sprite/0044/Hurt-Anim.png",
+    "sourceSha256": "e276850b0f33de866e08c3fd610e13091b45e968547de5849302c7beeb2aaa49",
+    "sha256": "98efc989f878e5a3574bd9acbbc3f5d531e61745cd209215d53c259a86836017"
+   }
+  },
+  "vileplume": {
+   "physical": {
+    "source": "sprite/0045/Attack-Anim.png",
+    "sourceSha256": "d95542692de9d469c35349e8b606ac12ac3c545fd0e6b48e6fb72e82a693c312",
+    "sha256": "af31cfa151bfe9309c0caa8bce7d642d98fc25283f44fe5a6d19c77722367b51"
+   },
+   "special": {
+    "source": "sprite/0045/Shoot-Anim.png",
+    "sourceSha256": "da2d9f1398b32f72a3189920c519d103dae21e2ba6f5a101506950c48dd7a12c",
+    "sha256": "7cba9af34b1ce6e746ccb3d5e1b3cd929e8e3cfd2f28a1f22d764807c1de01d7"
+   },
+   "hurt": {
+    "source": "sprite/0045/Hurt-Anim.png",
+    "sourceSha256": "092207e274e5bd128429ab8f3fbfde2921f77725b5b3c6b75698321dca71e1a7",
+    "sha256": "aa3ddbb7b7ee506f5be6c67dfaafdec4415f106b77ec757111d08e3f41f4676d"
+   }
+  },
+  "paras": {
+   "physical": {
+    "source": "sprite/0046/Attack-Anim.png",
+    "sourceSha256": "56dbeaa1a50abf27f00533390cc082c0a10b7bc929a97e93bac148ecc02adcc8",
+    "sha256": "7542f79b35f604469dad28c003e3b8d240ee851606d6900365c50d3173a6e6a6"
+   },
+   "special": {
+    "source": "sprite/0046/Shoot-Anim.png",
+    "sourceSha256": "ac5303f00f650bd01db1d8b331705ab2e0663291d424d37bc7c179367f1f725f",
+    "sha256": "eb79ef4e943aa337d4b14a643cf1f0d01e9bff9a3ff6e0d5935fedd90b56f3dc"
+   },
+   "hurt": {
+    "source": "sprite/0046/Hurt-Anim.png",
+    "sourceSha256": "dc33eb61f1bf6191c0303d7f13f3aec15e51225b84452b317ee0406cbd2b9ab0",
+    "sha256": "12459296bf68b6e759fc90a26ba6c470b58f5db548c57ed7e407a5493e7b16b7"
+   }
+  },
+  "parasect": {
+   "physical": {
+    "source": "sprite/0047/Attack-Anim.png",
+    "sourceSha256": "8900da564f776654dc5f66a93923394cf518473dcd657e8c4e745be4a58f7278",
+    "sha256": "f36135c6221be739029ebec1fa57be10214129aee6ba30e71f1e18ecb0601493"
+   },
+   "special": {
+    "source": "sprite/0047/Shoot-Anim.png",
+    "sourceSha256": "dd626b571da44ceb0c98056c80db121a6f1a869894d8c469bd0296f1f2f7c1da",
+    "sha256": "fcb7f9b7acfd0b0eb5ab9b8a6248a27ae50f501160e73e7e828f57ee1671bc0b"
+   },
+   "hurt": {
+    "source": "sprite/0047/Hurt-Anim.png",
+    "sourceSha256": "06509d5ac9ec9e0a129c1abe716bf3ce3a9751c6f51efbc90481c36926e1d8be",
+    "sha256": "62cf3e2e4d26faf9a55a8479a67134bd15477204176e9dfac34b528c03029e02"
+   }
+  },
+  "venonat": {
+   "physical": {
+    "source": "sprite/0048/Attack-Anim.png",
+    "sourceSha256": "fee01fd4bfde55e2e0c74fd16c354b5bf031dcf062f25876ec170124fb5908c0",
+    "sha256": "9785ae94bd618a9e9173e886492b918d63e14a01ef81084396727763e30c2b74"
+   },
+   "special": {
+    "source": "sprite/0048/Shoot-Anim.png",
+    "sourceSha256": "2cbb7d59d06e9d1527051cefa8dca3dcf79e7868f4a99e26c8913de313d8551d",
+    "sha256": "931439eb637ee5223b59df127a6f3f873fff2b6b3ac1b94d97abc1c3ba0db9de"
+   },
+   "hurt": {
+    "source": "sprite/0048/Hurt-Anim.png",
+    "sourceSha256": "006a95d97934d7fe5ae33bfcc637b0abf2802982b0d42a2d1c726f3077d7d576",
+    "sha256": "010f1eefb42c823860ac6c5aedcc333acf4eed7ad8bafc3ec1954649b69eaf48"
+   }
+  },
+  "venomoth": {
+   "physical": {
+    "source": "sprite/0049/Attack-Anim.png",
+    "sourceSha256": "3b76c9624c229f5d7d00ad630261d736b9b362ab75e54c7807c6d9a73b619154",
+    "sha256": "2d33532b024954494d86403ded130ad30cea3236a5a80be39a07aac3cdbfba65"
+   },
+   "special": {
+    "source": "sprite/0049/Shoot-Anim.png",
+    "sourceSha256": "6b7ed595c1cac94e49296a1ba3d173c5c5c36843e2f54d3df3b65620b98fd195",
+    "sha256": "59e8b240ff746354a5d8698d38fb726b370ab4505da2aa25672a82df37cbfab6"
+   },
+   "hurt": {
+    "source": "sprite/0049/Hurt-Anim.png",
+    "sourceSha256": "4c4691575c89246f3c65f8999920c78504fb86b7d95c06976a9e8e32fa0b38ed",
+    "sha256": "fcf185e96147de84f7aa78d1d25a48088fde220a335656e1aabd3c363cb46815"
+   }
+  },
+  "diglett": {
+   "physical": {
+    "source": "sprite/0050/Attack-Anim.png",
+    "sourceSha256": "0ea52a3e1d086cb6044fa353a6a2d46f57b437214ae33b86b3742d2b8fa5ddc5",
+    "sha256": "566d3089c1d24903b649a7c72ed251761e7e1890b0f3ea3476e9f815b1bcbc7c"
+   },
+   "special": {
+    "source": "sprite/0050/Charge-Anim.png",
+    "sourceSha256": "ca4dfcce692312f0fa293cfaf9bb37e63ed5c684fc3f7975a61f24bc25a978a7",
+    "sha256": "edebfa495244d498237cc0f08d8dfe216c2abc33842eae43aba0c47de48e9f27"
+   },
+   "hurt": {
+    "source": "sprite/0050/Hurt-Anim.png",
+    "sourceSha256": "a2351f82e935893eda79b8b95b5f040515f4d01a7718ac3daa15462a63c60e23",
+    "sha256": "754cb5c27cdf0f67c58b2de960341e06b27053f9d9313a17155efba4cd00abf2"
+   }
+  },
+  "dugtrio": {
+   "physical": {
+    "source": "sprite/0051/Attack-Anim.png",
+    "sourceSha256": "297b3ddc1101d69e1b59589a6006a2b4c04b8cad3ef654a20c5849d161498b43",
+    "sha256": "6eb63f2e888b8a9db4378a736523d6aad09fb87a122c1d556ff03c1013ef3070"
+   },
+   "special": {
+    "source": "sprite/0051/Charge-Anim.png",
+    "sourceSha256": "113703cf2fa48b8a4d170be7fa680dd3ba03d2eacaca33e10da64cdb1ddb2cc2",
+    "sha256": "9994d7694c0f198da16301c0327ac426c86c7e69e14b97dbe24d5f33a2c16044"
+   },
+   "hurt": {
+    "source": "sprite/0051/Hurt-Anim.png",
+    "sourceSha256": "ca7f42265b66a1c8a1e055af3715adf6509303fbee0745ab2f0ef4ac8d5ddbc3",
+    "sha256": "7b275de03030290013c0a48a18f5cdd90f224554d599dd84865fa4e91171ba1c"
+   }
+  },
+  "meowth": {
+   "physical": {
+    "source": "sprite/0052/Attack-Anim.png",
+    "sourceSha256": "0eece85f3e2e23cae74618637db04683deca07400e19b73ac84b75c6f08a2b97",
+    "sha256": "681d867427dd70a090a42eafb2ef93a7cbc9451aed65774d6db5f7e07b454d22"
+   },
+   "special": {
+    "source": "sprite/0052/Shoot-Anim.png",
+    "sourceSha256": "734209e21f2bb04a878ea70e51956a9348469ba73f1bcf727eca248637b97a7f",
+    "sha256": "34d0e140e72ff775a43e80cc1bafe443197e7c988f1c3779848ab255a239c963"
+   },
+   "hurt": {
+    "source": "sprite/0052/Hurt-Anim.png",
+    "sourceSha256": "0867146aa69147f50c872102f1429f17f29af6cc3cbb55f7055c66ddf1837850",
+    "sha256": "bfd074b8f75e4525fcc09c9825cf9015c49753f6706d18346121d148acd864e3"
+   }
+  },
+  "persian": {
+   "physical": {
+    "source": "sprite/0053/Attack-Anim.png",
+    "sourceSha256": "76375a0049d3bea0bd15a6b01368f6a4ecae3d2b0ee091f8dcf9a24d5d98b649",
+    "sha256": "fda1902b38cf687b4a459598ca8356956ab9f313905af7ac514cb5c55c7dca9f"
+   },
+   "special": {
+    "source": "sprite/0053/Shoot-Anim.png",
+    "sourceSha256": "0d6c23e4d0221694399785e686c61ff186e85f172473f2a4cd84a14921e47aba",
+    "sha256": "60ea85331040adee79e6315d6b0c9c49456426e7b70d606f7df35f6e14c75755"
+   },
+   "hurt": {
+    "source": "sprite/0053/Hurt-Anim.png",
+    "sourceSha256": "1ba92aa952c42dbc97d8a2b69f41ccea8bf53773bbb01333cfd911a7c56c3352",
+    "sha256": "f53c427c16066ffc21b91e3cca4be5b8f1ad8ac91aa2b1f99cc38b57d0a1c7c1"
+   }
+  },
+  "psyduck": {
+   "physical": {
+    "source": "sprite/0054/Attack-Anim.png",
+    "sourceSha256": "ea03d66f893d0a8a8f5580de2f87a344c0051d373c74a4656264675634d149ca",
+    "sha256": "52e9aec854018dae907241a49a1f16f200373d09704e27033540e7fb70e239fe"
+   },
+   "special": {
+    "source": "sprite/0054/Shoot-Anim.png",
+    "sourceSha256": "09077a7b230e4fb7b23f670e9e98f59ea219febfb100b5354117d3fe60cb8293",
+    "sha256": "2d0b5b1d1ac4818efb735d776c20ad00b2d8dbf32c2cf94ddd6b234eb93ddae7"
+   },
+   "hurt": {
+    "source": "sprite/0054/Hurt-Anim.png",
+    "sourceSha256": "e57d8d6453a2f55fbddb47560d5169172cb45903f1edfd7bba4061cc36dd3004",
+    "sha256": "b6b12e0ad190508976fe218cb64a23b522d6f4f7d579042af2b72c795388e9b6"
+   }
+  },
+  "golduck": {
+   "physical": {
+    "source": "sprite/0055/Attack-Anim.png",
+    "sourceSha256": "099c05ce2fd66460043d86a53ac516504813fa3cc289e4eb2610a55736a70d27",
+    "sha256": "c07a5780172b8bdd6bbcedee04a9d84774eda930d59c6ce656b95ef024c835da"
+   },
+   "special": {
+    "source": "sprite/0055/Shoot-Anim.png",
+    "sourceSha256": "f225aff7df6bb92d11816b2aefa03969ca6966a8c5e9b482004cb45ee3bc9709",
+    "sha256": "8e1debe5641005113386b45c97debe8ceebe58c69058402651a1f45265ffa671"
+   },
+   "hurt": {
+    "source": "sprite/0055/Hurt-Anim.png",
+    "sourceSha256": "4b38a173e1818ab11e33b36f195a76bbf72aa892d6d217bcfc81150500aa3f21",
+    "sha256": "8aaae3fd424e7acc9147d22f9e7f927f2e3d1afb4aca8f1027cc091c94a8a221"
+   }
+  },
+  "mankey": {
+   "physical": {
+    "source": "sprite/0056/Attack-Anim.png",
+    "sourceSha256": "003c8d641a578e23f9e86ba42633729142d2a889d211cd82592066de2ee24bad",
+    "sha256": "71bc1975d8497ce8965e79973f0621e757dbc783598532dec4453316df03ffab"
+   },
+   "special": {
+    "source": "sprite/0056/Charge-Anim.png",
+    "sourceSha256": "9c7a6543360f027737739ed602b333cb746ea83f2b7d15ac653091392a6d0053",
+    "sha256": "2b5b1a92dfa3b90280aa4f2ac1a362746545a11b00b68e308acfde4ee48857ee"
+   },
+   "hurt": {
+    "source": "sprite/0056/Hurt-Anim.png",
+    "sourceSha256": "0077eba6138e5f42669d6e8ef93602dbcb2a2f96c4fa7b36d6b13549a2474c5e",
+    "sha256": "5cdf22502496b7d95929b1e5f30f18181bdee624916d6e2ec64440049ef7c154"
+   }
+  },
+  "primeape": {
+   "physical": {
+    "source": "sprite/0057/Attack-Anim.png",
+    "sourceSha256": "3059dcc382aff4946fea526bd3dbafedf43df635f705812cb14b62ef3785077e",
+    "sha256": "fe55a969aedc25cfcf339bce506d659e8eb08b054122e25e27fd5f835b670448"
+   },
+   "special": {
+    "source": "sprite/0057/Charge-Anim.png",
+    "sourceSha256": "fda405eba94201b59a595b428e84e535f77bb08c48792cac3107a499c3ec597f",
+    "sha256": "153514708804dcd132717de112f15b31366174c352739c6ac26214fa7c05eb54"
+   },
+   "hurt": {
+    "source": "sprite/0057/Hurt-Anim.png",
+    "sourceSha256": "25502d639817a49266e2dd2ae064f82ad65a18aa9b5e754cdea4fdcaaf760587",
+    "sha256": "4cb4a919041ddc139836ea6727373ca342a9405fdd8a5c3a81dccb91772d6457"
+   }
+  },
+  "growlithe": {
+   "physical": {
+    "source": "sprite/0058/Attack-Anim.png",
+    "sourceSha256": "23131866f8edcc719918cb290365f03dbce9752bc6b67e32012837e2e7e5ecf0",
+    "sha256": "cc1b43dac75c373daff54eb10342a6a7b8aaaf4aace12694917df361162a9845"
+   },
+   "special": {
+    "source": "sprite/0058/Shoot-Anim.png",
+    "sourceSha256": "bbaaa636c0a41e583d91cb098189f62fdb25a680c120468693fac3b7804477e4",
+    "sha256": "9b4c692df70a499090b30acc972291d6d53d48e03db897ee679c8e49bd164bb1"
+   },
+   "hurt": {
+    "source": "sprite/0058/Hurt-Anim.png",
+    "sourceSha256": "e2c6e1b9705eeef1a0cd8a3509e283bddbae0384e06495db455b7bc0b6f6b0f2",
+    "sha256": "95202fa88671f47c3eafd7f068de5a5146391520f491ff2d2a45c4667f7848ac"
+   }
+  },
+  "arcanine": {
+   "physical": {
+    "source": "sprite/0059/Attack-Anim.png",
+    "sourceSha256": "92a8d3b4c19ea58a8f650d720e4a1dff3164e6adab1fb52d9f59a276834dd5b8",
+    "sha256": "ec0c40267f8422659c763c3b62862b51e833e1ee48fb43bec244a52285a0e4e0"
+   },
+   "special": {
+    "source": "sprite/0059/Shoot-Anim.png",
+    "sourceSha256": "17b08ccb09a424c21235a39ad432b30aadf653e83683d5439dd4c58814e69ea7",
+    "sha256": "cfdb5e453e906ae8211c67d2a925f2a21d0ee52e0f8f407095401689ec816f7c"
+   },
+   "hurt": {
+    "source": "sprite/0059/Hurt-Anim.png",
+    "sourceSha256": "f54455e4e6c34b128abee8dcd85003d272e4371aec0a7017a5c44dc3dfa8070a",
+    "sha256": "922c5cb78f9ea71f19f4fb815fba06146ac05a95d4f10edfdba0a9639c6a0cc4"
+   }
+  },
+  "poliwag": {
+   "physical": {
+    "source": "sprite/0060/Attack-Anim.png",
+    "sourceSha256": "e12e394153f310d43d51ce86d1b4ec99dedbe38e3ea1c5c0e4f64fa0ec09ca72",
+    "sha256": "aa9cbc9a9067623bf0868092bd215dede6436328c9abddec15b462f89b67d392"
+   },
+   "special": {
+    "source": "sprite/0060/Shoot-Anim.png",
+    "sourceSha256": "34214c5b464fa88b3f03ff8f522a956c194b30c23ca7e0c1b4c3fd9813a22cd9",
+    "sha256": "109d1140605368a7a9a6e9f8a13cb775093e115d1f5bd6dc45ed2e738d354da3"
+   },
+   "hurt": {
+    "source": "sprite/0060/Hurt-Anim.png",
+    "sourceSha256": "249aedd173a70c6f3cc9f60ec005fed61942a8b1afeed2e3387c509acc312bde",
+    "sha256": "ba2bedafb3204fb4ec1e0e6a0a8a0d539b8cd090a8fb3bd7f6cf2aca1fbd8d15"
+   }
+  },
+  "poliwhirl": {
+   "physical": {
+    "source": "sprite/0061/Attack-Anim.png",
+    "sourceSha256": "2e81e6a684a36fed301df5553dfa8e0ae8cdd01330732cf49f0a65420dd992e6",
+    "sha256": "d5f08a85cac0804e1033ad0f47515ab3019fb53a71f1a617deb87c3efff180aa"
+   },
+   "special": {
+    "source": "sprite/0061/Shoot-Anim.png",
+    "sourceSha256": "30892cb99011ac8b6d4c818bc263c68f36b50e30f5382c3162793f58c324ca5b",
+    "sha256": "51efbaa196879dc1adeaf32f7af9e39cf0c6f9b91fc3779d4aeccac3bd38c6c9"
+   },
+   "hurt": {
+    "source": "sprite/0061/Hurt-Anim.png",
+    "sourceSha256": "8c7534386faf1de4ed2302b3b66f8ed03e0dd3194ec90a9f3c4dfa3b1e10e310",
+    "sha256": "b97d9fe857cc589743f8d7ce3c75221e81e15942e752ddd47d72876f372c02a8"
+   }
+  },
+  "poliwrath": {
+   "physical": {
+    "source": "sprite/0062/Attack-Anim.png",
+    "sourceSha256": "dd76c94eb69d4892ef79d9b774e2122a8d4bf3599b7e92749f0b674512c035d3",
+    "sha256": "2b2d2ce0c4992c15c39b36cfab4705eb8a33cb3ab44f77454abfb72f361dbd31"
+   },
+   "special": {
+    "source": "sprite/0062/Shoot-Anim.png",
+    "sourceSha256": "76dfa575ebbb3ad066fa9b12cd3d68a9a576645878169c3602a1b1cce2581f13",
+    "sha256": "bb4442a70ffae3ba85a2311ef6cf0c82d090aef2125d6af289e0bd5eabddc108"
+   },
+   "hurt": {
+    "source": "sprite/0062/Hurt-Anim.png",
+    "sourceSha256": "5b972ca98d636103ea0992e6901e2639b04401582fe87a1da5c164da18e3870c",
+    "sha256": "05eba30362b27eec283e02508c59c7906f0ca7655023945cc86851f02a2adba5"
+   }
+  },
+  "abra": {
+   "physical": {
+    "source": "sprite/0063/Attack-Anim.png",
+    "sourceSha256": "35e32784d2dc88203e2984aa0091ac5e41e37652e15dc6cfb1cc75fdf5317588",
+    "sha256": "1740af6bd14d9fc650e729eb5832f3ddbe3ce57511acd3fdcef14cc6d60a578f"
+   },
+   "special": {
+    "source": "sprite/0063/Shoot-Anim.png",
+    "sourceSha256": "ad57028660a61773446aae31961d56ada8fe867c58ada1308eb43def2820d139",
+    "sha256": "71411c70de2a075ae0d95408b402ffa4eb7e68ced681c08d852c6d01b0272d05"
+   },
+   "hurt": {
+    "source": "sprite/0063/Hurt-Anim.png",
+    "sourceSha256": "56436baf476cec9d0e913fd3b5495f3e1d8819adc6f1ea163473da23229a06fc",
+    "sha256": "c565437d12ca3ac216664fdd90c5033b56b0ce4c63736acb5f45594db5704f9f"
+   }
+  },
+  "kadabra": {
+   "physical": {
+    "source": "sprite/0064/Attack-Anim.png",
+    "sourceSha256": "eff54fe421bce1c0a1927a1a55579d052c0a2da1774570fd8cbeac6e6f691d4d",
+    "sha256": "7795f2340a2a001d905cb82fad5b857d8f60a1e45a950a0e1a90c7118f2569f4"
+   },
+   "special": {
+    "source": "sprite/0064/Shoot-Anim.png",
+    "sourceSha256": "04b8b8fc7685fc0ed3907bc7862267f822e891a2c22016405d03b1de9d544ecd",
+    "sha256": "f365e80485c4a5e413cd370c409fef78d676899d6b8b333b063bb9d1f3f6d558"
+   },
+   "hurt": {
+    "source": "sprite/0064/Hurt-Anim.png",
+    "sourceSha256": "5d809ee0812adaaa49234b0c5976374dac881eb6cb83cf178a50097079f564f4",
+    "sha256": "0e4e9b8a550d49eff227dfcbf61b1fc8f588f940a599448d5d83a6816a451880"
+   }
+  },
+  "alakazam": {
+   "physical": {
+    "source": "sprite/0065/Attack-Anim.png",
+    "sourceSha256": "b0a0627a33079516055c4114da3291d2f12ec9daaa78f6d61a81908280403eb5",
+    "sha256": "e4e4e410f04f33095bbacd1e2becaf013c892ee62c198e75ec19d2776e093492"
+   },
+   "special": {
+    "source": "sprite/0065/Shoot-Anim.png",
+    "sourceSha256": "575d0aed56d42b50b6db9fbae8db91650e2c832623f599429f3852bff12c0e6a",
+    "sha256": "7cef7e3cb86b050f77f1434cf90983a296d483907d39b90f8ae15d3d654d27a5"
+   },
+   "hurt": {
+    "source": "sprite/0065/Hurt-Anim.png",
+    "sourceSha256": "3e3fc242f39f069c1db815689bb9276107a012d3a8c7253d4c17ca9ba15c1188",
+    "sha256": "78842686539f1c19ac21be3ff4bd0c707c10252b9f88ce52dfaabb4b272a83f7"
+   }
+  },
+  "machop": {
+   "physical": {
+    "source": "sprite/0066/Attack-Anim.png",
+    "sourceSha256": "dcfdc4cb4e8c4da983b69ff393054de8756ac75292bda9f641051b22f574ad4d",
+    "sha256": "bddaad4fadb3a4b6bb30e695274a047ab53cf61d2db4a74e8ffd40ad462ff2f4"
+   },
+   "special": {
+    "source": "sprite/0066/Shoot-Anim.png",
+    "sourceSha256": "ad56169b13d8af45678f6e14b2cdbd2732b4f74875bd2fb8570af8632be6acb5",
+    "sha256": "48be06868d7085c0f7d62b12996d347077ac5bfc1804cf3c0d2ca810381ba67c"
+   },
+   "hurt": {
+    "source": "sprite/0066/Hurt-Anim.png",
+    "sourceSha256": "6c95f3174f4a65052670fba8e2c6e2d1b77eb62bb13e0235c7210a5eb58a5d8c",
+    "sha256": "5a9338ba022d5cc617e86ccc9e52ea06c16b0d79f9c937aed630d2de327d3f7b"
+   }
+  },
+  "machoke": {
+   "physical": {
+    "source": "sprite/0067/Attack-Anim.png",
+    "sourceSha256": "cd18c4eb111effa7d3cfb0c0564495a2f95fe2a328ca363a8ef0d2236e8023a5",
+    "sha256": "9bfb6b49327953579c13a2589d0fcc7e3792874123e6fe33c6dbad683d3422b1"
+   },
+   "special": {
+    "source": "sprite/0067/Charge-Anim.png",
+    "sourceSha256": "3113723580e347393fc47926dd4c547f3ebdff55dd88bd9ad3b9b87f23002381",
+    "sha256": "5feb1948442107ca95b4a4c322d9901d9e23b44275d411db50653b06971b23ad"
+   },
+   "hurt": {
+    "source": "sprite/0067/Hurt-Anim.png",
+    "sourceSha256": "2fe800c5c9bbcbf8bd77cbd4b45d427c6d6bdedec25978a0a1b456b33be94e31",
+    "sha256": "1d0b8549fa460f39e4ed9daf8ec9a57f773dfd2425cd5558e261a4d1eb1b37ef"
+   }
+  },
+  "machamp": {
+   "physical": {
+    "source": "sprite/0068/Attack-Anim.png",
+    "sourceSha256": "26d5247e14c68ec43866d079134e52a59b9a7d761d0ac2ed4dbb804fddaeb2b2",
+    "sha256": "9b916c025bad034835fc36a02c68862eaf750c69a35d65ffb38c7c8604dd41cb"
+   },
+   "special": {
+    "source": "sprite/0068/Charge-Anim.png",
+    "sourceSha256": "c04d51a80cb9328bf32430d6a0bd9e350441e6ce9657c766e2d1379c1b85a05d",
+    "sha256": "18207304be92a648fd5c87e6af982d244fc3f743322dceb82d95d77f4b42ffe9"
+   },
+   "hurt": {
+    "source": "sprite/0068/Hurt-Anim.png",
+    "sourceSha256": "f9f3a887fa9030cab510fb94183e5edc392bc944aa44fa5ab22b54f62eeae37d",
+    "sha256": "d3965aa2221204931b95e4a53783cae917f4338b119d33afd358fe881b223edd"
+   }
+  },
+  "bellsprout": {
+   "physical": {
+    "source": "sprite/0069/Attack-Anim.png",
+    "sourceSha256": "fa1353d42cdb6e3ffde9ede4c9ed05f43e81097edd898f6e3d28786ee7541f35",
+    "sha256": "70dee9c76e7085bf323aa4ca274a4fbf33194dcb27f23e01c3c07d26e2163a6f"
+   },
+   "special": {
+    "source": "sprite/0069/Shoot-Anim.png",
+    "sourceSha256": "83ee42b9ba0f2e25f3928bdfe352f4ce711bfead2fd65e258f1c496467152058",
+    "sha256": "1847715594b96fe45efb2d07c410632a2b85eaf4c7d3d0e04829940131209b34"
+   },
+   "hurt": {
+    "source": "sprite/0069/Hurt-Anim.png",
+    "sourceSha256": "6f217310fa3388544a5f8ffd218e32384d1faf13938a43021c2ff5f7f496d6ae",
+    "sha256": "a42383418f4fcd20f710d40aba89dac0a6f2c2769fcadf623cf331aa102f93ab"
+   }
+  },
+  "weepinbell": {
+   "physical": {
+    "source": "sprite/0070/Attack-Anim.png",
+    "sourceSha256": "2cdba3bfaa36fca2071b4817c54216d304d752dd59050541aa26454b8f4cf041",
+    "sha256": "680944496242720b3f2a458688f90ae1d13c926142d1aedde790f563f5402f93"
+   },
+   "special": {
+    "source": "sprite/0070/Shoot-Anim.png",
+    "sourceSha256": "8e7c0f80d1fea6e0bf60724596cffd2c47ce6984615ab7c8fd24d930e7adcf42",
+    "sha256": "f8f3e180079daafc19efd5cc2d22b66f2b4d1e72a689f98d16b22e722bf7ab5b"
+   },
+   "hurt": {
+    "source": "sprite/0070/Hurt-Anim.png",
+    "sourceSha256": "c320522d4bba27ad2a1b8438fe98b9b83ef4b6c6029ec556694f70913c3de5ea",
+    "sha256": "8e09eab5c2050354d734be5d51d2bff8eb7c2c93bf322d69b5cb5fdff3e976fd"
+   }
+  },
+  "victreebel": {
+   "physical": {
+    "source": "sprite/0071/Attack-Anim.png",
+    "sourceSha256": "a9ab4cd0712a985578f9cd7ab5c9cd011ee949646a855a3bde459db1ad89e76f",
+    "sha256": "95604d513ff4aa36cc98d8a123d1f9ad217fb2e760249d8488c6c5da1b116abd"
+   },
+   "special": {
+    "source": "sprite/0071/Shoot-Anim.png",
+    "sourceSha256": "0c0592e96877ae6c2a00c0dd7ad4ef967a0d03628168ffcad9dc640e48bc6e72",
+    "sha256": "fb37b141dbabad07482584ddf20db22fe630a7d187a092e0e1e9c5a463f5ce61"
+   },
+   "hurt": {
+    "source": "sprite/0071/Hurt-Anim.png",
+    "sourceSha256": "6dfed41052ad5b5b3e8371c48db2fddebc46b8165a1b873f1774598fa186949c",
+    "sha256": "f8c055347670a60dfc79a899f68e678e508bf786bd86ff8195947f6a7b89e69f"
+   }
+  },
+  "tentacool": {
+   "physical": {
+    "source": "sprite/0072/Attack-Anim.png",
+    "sourceSha256": "7efe36acd738350e39bc9a11da0512df7925e306508f5c8e89fb4171cf80007c",
+    "sha256": "21064804ef31c19317f05815937e04e28f22571557d429bf95256f74da6af008"
+   },
+   "special": {
+    "source": "sprite/0072/Shoot-Anim.png",
+    "sourceSha256": "d71dd2240e94a69950a08c5cc4f411e2aeb3c539e6f4f99cc9288416b544c2fc",
+    "sha256": "5f1864f78ff65a9e7ba146b42d948f34e97c06a70500406c7fc209f36dc29d7f"
+   },
+   "hurt": {
+    "source": "sprite/0072/Hurt-Anim.png",
+    "sourceSha256": "1ac6736e2902e5037a907162e0b8442b9b500becf6069773fc843bc44a0bc2b9",
+    "sha256": "982bd8fa1dc44a9eefbc83ff90808957d71a5de27897e6de9216dedb8c65b2b2"
+   }
+  },
+  "tentacruel": {
+   "physical": {
+    "source": "sprite/0073/Attack-Anim.png",
+    "sourceSha256": "759294bc55f1860d7fafec44a9d2664f1e5609fe3247c6939a1b9d45ae4977b0",
+    "sha256": "8ef3f3034c04e1a8b3172146ed55f621745830167429c12e8bb7019f03d3b92e"
+   },
+   "special": {
+    "source": "sprite/0073/Shoot-Anim.png",
+    "sourceSha256": "e4a0ae646734b135e1afbecf373b5a91d4e0e850ed486c74e9d937c6215f1101",
+    "sha256": "696d43eb3d3d90c03a427337b04344790220e1d7154d43a714fdaf9fa9493783"
+   },
+   "hurt": {
+    "source": "sprite/0073/Hurt-Anim.png",
+    "sourceSha256": "47a538c837ca43525beb9b640e0531910f8c70393e8ecda3d7d529a074c1d134",
+    "sha256": "ee58dda03806ed28081aca69aca906e77229776d3ca775dde3bb03f4407e0861"
+   }
+  },
+  "geodude": {
+   "physical": {
+    "source": "sprite/0074/Attack-Anim.png",
+    "sourceSha256": "b264b2379b8af8547d1ba9258bb5d76f62bfee78ff2ee108441df4f5b52e7d71",
+    "sha256": "a0ad59127f91f7ed6743f76a2d7cbccd67fdd4b4b577af4b1ee8b76cb2ad198b"
+   },
+   "special": {
+    "source": "sprite/0074/Shoot-Anim.png",
+    "sourceSha256": "1cfcd073d401f0e932ca26c2b813c91420236b60d594f373ede025311fd8e8cf",
+    "sha256": "067c2d5ce6431f10da489a105f4c560727d85515ea216efd8d15c06e67de83cd"
+   },
+   "hurt": {
+    "source": "sprite/0074/Hurt-Anim.png",
+    "sourceSha256": "9597cfcc589886b381d56afd20bd59f9967394cc402be44ac6af98067b5cacc1",
+    "sha256": "83f121b6e88913631ea7811ea058e4fdc3a3298b6047c44c913d3d3943ab7dd3"
+   }
+  },
+  "graveler": {
+   "physical": {
+    "source": "sprite/0075/Attack-Anim.png",
+    "sourceSha256": "594c28cfd930b16d85cda0f6f1bdbc5009c174ba8470c60aa29098d3ff7d0736",
+    "sha256": "de06e3b844439457d40becd44d9845d2d708f842dc64fe5c5d55b395a83281db"
+   },
+   "special": {
+    "source": "sprite/0075/Shoot-Anim.png",
+    "sourceSha256": "a0e74c1099b9d076bb0b70fbab76f3e49130ed50aed5f4c3a0b83754ceacf57e",
+    "sha256": "9196ea1f806e2eaca93ff4d3d2e95b17d62fc99f33d1daff5654689d322d3dee"
+   },
+   "hurt": {
+    "source": "sprite/0075/Hurt-Anim.png",
+    "sourceSha256": "875a9587dfffc640a581f755c9db54573cb0e49a6d583c14070648916f6a039e",
+    "sha256": "1d9499775f832dd4cbe819f5f505182003986f8f33a0058835a16656b469e8f0"
+   }
+  },
+  "golem": {
+   "physical": {
+    "source": "sprite/0076/Attack-Anim.png",
+    "sourceSha256": "55d02149b75442c8da5347134a42ca419955022257013d61709c471c2d3ab10c",
+    "sha256": "95121d798df591ea00482082ffe095f9414ac6e25f411bd046541b199e089ecf"
+   },
+   "special": {
+    "source": "sprite/0076/Shoot-Anim.png",
+    "sourceSha256": "dbbbdc9df2732245808df4f19938e1fc0d7ebfba6d3aa03c98507e8bad5ceb99",
+    "sha256": "9f86ef7395dce77e74097b735f01171dcbae80de6d154bbc9b6e69edda3b4799"
+   },
+   "hurt": {
+    "source": "sprite/0076/Hurt-Anim.png",
+    "sourceSha256": "6106b195477d469cf58dd8f8f17ffeeebeafd0d9562f02d725a43d72e154b0b7",
+    "sha256": "d02cb2bd95e9074aadc770da24dbb1f870510abe57418d7e16f91ee72764a167"
+   }
+  },
+  "ponyta": {
+   "physical": {
+    "source": "sprite/0077/Attack-Anim.png",
+    "sourceSha256": "96194fae37f875496620eb15075f52608d57034f79497da3dc607ef45b043967",
+    "sha256": "c1c54f535ee34e8c25f4e3d13e7c96135abf32d3629e1fecf3af3324784ebb79"
+   },
+   "special": {
+    "source": "sprite/0077/Shoot-Anim.png",
+    "sourceSha256": "86705805207a70ce49885d156bab40668bb5c5beff73b1d57c5bdad239e0267c",
+    "sha256": "6fd40c2c901c8d23fab143210538a162cc77a3887dbdcf0e93514cb409b0e009"
+   },
+   "hurt": {
+    "source": "sprite/0077/Hurt-Anim.png",
+    "sourceSha256": "a4618123107a3a70083b998e8ed58d8ce8445eb66e501577efbf3b38368544f6",
+    "sha256": "8c3928992a645d07effd65e385d3eaf43a5e55ecb8c96b5e1f8ba710497b98f5"
+   }
+  },
+  "rapidash": {
+   "physical": {
+    "source": "sprite/0078/Attack-Anim.png",
+    "sourceSha256": "35525b6883efca9325536b6e5e996f4070cc1d97f17bae60a3d58a3ef7deb543",
+    "sha256": "7335f0e9514373c4fe82a1f0a37ff4ca6dc91e1504d5854ed0bc5f1d6cf9af47"
+   },
+   "special": {
+    "source": "sprite/0078/Shoot-Anim.png",
+    "sourceSha256": "7e8faa5c6a1c841bf57297d6c990d2ec9c966a88af7ce3018ac9d6d56a22bb51",
+    "sha256": "1b670c790214290f0db27a7eea2b168f1fbba8cb3272511c58c111e96849ad38"
+   },
+   "hurt": {
+    "source": "sprite/0078/Hurt-Anim.png",
+    "sourceSha256": "601db131dda9dc6b11256b2c1d720a9c2427f95ade2a30055e8e4954075e1317",
+    "sha256": "fa06f14bc3a25d018f965be4f14ef30d1fb36085b41e91e77cbd590de25bc7ed"
+   }
+  },
+  "slowpoke": {
+   "physical": {
+    "source": "sprite/0079/Attack-Anim.png",
+    "sourceSha256": "383c8774883b377b48bffe0d4c83d4d431b365dcbf8b97e9f1c225bfa616ede7",
+    "sha256": "f46f881b25938a55ed9b30c8c997323ac6881edca9c33e8bb74da6927f87360e"
+   },
+   "special": {
+    "source": "sprite/0079/Shoot-Anim.png",
+    "sourceSha256": "33404d9aa631c71f06ac66e6645722aec7efa74c54395b0d7b38a6f74412c646",
+    "sha256": "ac15ad732b614fa132f6bcd3b425d2308cef7773983e76415cd1e336147468a0"
+   },
+   "hurt": {
+    "source": "sprite/0079/Hurt-Anim.png",
+    "sourceSha256": "1d5da84f581306bf6cef9adb8c826485f78b5f07b9a53d0308f41eedd87743bc",
+    "sha256": "465b6a10e471cdaade3e050fa42fed4b643684acff88ee025f78883c50aa6a81"
+   }
+  },
+  "slowbro": {
+   "physical": {
+    "source": "sprite/0080/Attack-Anim.png",
+    "sourceSha256": "9af00870557cfb82dd5c598b412ca24a68cf3efd29bd716641567845ecea1378",
+    "sha256": "488a653e1813612cb1c8a0bed0f596da67a35d52c920f640543dc0019005e3c7"
+   },
+   "special": {
+    "source": "sprite/0080/Shoot-Anim.png",
+    "sourceSha256": "799ede18d550c0e9329b99437313cfc53532212bbc124c01a60d8ccfdaf822a1",
+    "sha256": "1c5ebc0fba564c7b3a688dc055f0a86cd8eac1a3fbca952c4dde32e4b47ce993"
+   },
+   "hurt": {
+    "source": "sprite/0080/Hurt-Anim.png",
+    "sourceSha256": "7f69d13f9eeb7f85236c2ecd32716668d4be41d6ee8dbb34075dfdc70c141a0c",
+    "sha256": "1437116b1c28758337c62775009dd994863b8c4379cba587bdda6b513553ffb4"
+   }
+  },
+  "magnemite": {
+   "physical": {
+    "source": "sprite/0081/Attack-Anim.png",
+    "sourceSha256": "e1112daddde5f0d07ee0005548ee0776fe6cfdb6fca753a16b0a24b42699c5dc",
+    "sha256": "6c3379d650b66a10c0c32a7d7ba6a71a10af428320ec5ac5df9fb7941272d257"
+   },
+   "special": {
+    "source": "sprite/0081/Shoot-Anim.png",
+    "sourceSha256": "cb5d760b6c88403f38f5e9e22bab9b115b51363e3f4c9317d285f141f8fe5c56",
+    "sha256": "143e79710ba8a6d28eb7e512d8dd6318a4aeb10f678e0daed9fcf767d060bf52"
+   },
+   "hurt": {
+    "source": "sprite/0081/Hurt-Anim.png",
+    "sourceSha256": "bf05d45bf4ad9cf7a7bd3ef6bcbb7799586d064a49bed22b4fa34c92330954be",
+    "sha256": "a2fbb767a095efe5bb266a796b72accc48c60e046dfef49232091411a96583f6"
+   }
+  },
+  "magneton": {
+   "physical": {
+    "source": "sprite/0082/Attack-Anim.png",
+    "sourceSha256": "c6ccaecb528c30bddb555a885db59a79f914f98fe0479a7d64cb24ff474ad141",
+    "sha256": "66905934ff91bb109cdebc5f6184cbd44fad17d253a72118a68b684f59a7d0ec"
+   },
+   "special": {
+    "source": "sprite/0082/Shoot-Anim.png",
+    "sourceSha256": "e6073d5ee35d7b789e0cf9f0cfa13d16a35857c9c8e1154abbb59e42b029baee",
+    "sha256": "b922ca876cc2ca724a0bdfa5e5a20ba1dbee4be52d7a17ee0c01c4503cf31eb5"
+   },
+   "hurt": {
+    "source": "sprite/0082/Hurt-Anim.png",
+    "sourceSha256": "cb6a300c8a964caf49e15e82f4aac1d53ea7d53246e8ab5b39e5d5a96f844399",
+    "sha256": "dcfb0720b17cb1709223e6993cae89675c694abeef8d4b9ad49da4375c7bc661"
+   }
+  },
+  "farfetchd": {
+   "physical": {
+    "source": "sprite/0083/Attack-Anim.png",
+    "sourceSha256": "8e956f38e985a5c840d29266a04db5a8888b8ea4163faa7888d2f43941d3fd6b",
+    "sha256": "405f08e7b46fc82b9173e5df46e99e790a2dd545deb407c1dd55e4d76e93823d"
+   },
+   "special": {
+    "source": "sprite/0083/Charge-Anim.png",
+    "sourceSha256": "3bc8b319b63236f7457dfc7698a9b5cbff7b5593242a49b2c1827529cbe0ce6c",
+    "sha256": "aa1fdecb8f0c7532917e65a66fbffc709882a4ba297bae4b0822f11ccc33f3ef"
+   },
+   "hurt": {
+    "source": "sprite/0083/Hurt-Anim.png",
+    "sourceSha256": "7d4b6ec079602bb93c6532b8cba1d6277108613fe2cc268c0d4905c992e85314",
+    "sha256": "60ff5c2d511eb7bd5177b840a6032993d3fabe146af4fa76187ddf67d10f390a"
+   }
+  },
+  "doduo": {
+   "physical": {
+    "source": "sprite/0084/Attack-Anim.png",
+    "sourceSha256": "618a638898bd378fad321e1edb04b6c92b74420484a921dc5c66768d2dd8a736",
+    "sha256": "9bd0fb34471658e4ea7734bd889988824560cd5e53cec96f1b2af6a100003b3f"
+   },
+   "special": {
+    "source": "sprite/0084/Charge-Anim.png",
+    "sourceSha256": "7d609c965bd87254e3ebf649f5488c4e316379e2a30f00eab052c084b573b514",
+    "sha256": "d1e412e0e2547c6d709b0769a8d8ec34854de25dc6ac0c17919230ddc5511214"
+   },
+   "hurt": {
+    "source": "sprite/0084/Hurt-Anim.png",
+    "sourceSha256": "49419fa340d1e47498ee27904b5800bceda1f15e13d2de23c28af3560118f3c8",
+    "sha256": "9015a1ec0be4fa1e8703c7086771b1f0f11a1fc88aa60dc435a3383978388559"
+   }
+  },
+  "dodrio": {
+   "physical": {
+    "source": "sprite/0085/Attack-Anim.png",
+    "sourceSha256": "72f9d94f18fe7fa6ce5bc63987277279fa1f35ac889db1a9dc5f61d23d530de1",
+    "sha256": "7d42a49638987bb268a5cc4b23add2e2a920392ed996e59cfec967f95c8d2b97"
+   },
+   "special": {
+    "source": "sprite/0085/Charge-Anim.png",
+    "sourceSha256": "89a376238d0932fe3c79e425b5fc854f259768e2f1e3d2ff8c206e94ffd7c84e",
+    "sha256": "dc1ad6c930d66d00afcab477fe0a2260241fa85625ed335457439e814c5e4983"
+   },
+   "hurt": {
+    "source": "sprite/0085/Hurt-Anim.png",
+    "sourceSha256": "82408d19bd1949da355d34e38cc8ca1f402d71b65c47bb844d326cda1190d674",
+    "sha256": "7e70449ad6ef283d07828065884e7e25740e3f89197f29b0919f2ed23a6202cc"
+   }
+  },
+  "seel": {
+   "physical": {
+    "source": "sprite/0086/Attack-Anim.png",
+    "sourceSha256": "66a073ee883f47396039e57af1364dddad4e5e9d6a67a9f7a2e179d518eeb278",
+    "sha256": "338684eeef1797cd66107d0bfe5eb17eba618bfd4fe9f73a26d194d495fdd272"
+   },
+   "special": {
+    "source": "sprite/0086/Shoot-Anim.png",
+    "sourceSha256": "baebbeddcb87b8a61a0825ae2819ef2c16a6acda68ceb8d116eb5a47faa76ef2",
+    "sha256": "1da987fcc87e81e4d8c7b89dd4c30eaf17b0aaabe20ffd52f8b86d10ace9d398"
+   },
+   "hurt": {
+    "source": "sprite/0086/Hurt-Anim.png",
+    "sourceSha256": "f017832d0b77bc8107cf661cb96a019f04706ccea099c7a599295e147ed08585",
+    "sha256": "d5a418828ae5bc56310d40756dbe906915ffa65b80b692c362c770b5473cf234"
+   }
+  },
+  "dewgong": {
+   "physical": {
+    "source": "sprite/0087/Attack-Anim.png",
+    "sourceSha256": "ba94c1b8de55bb1e433d202e3741f1825b18fe75a38df24f0bda726825d1edeb",
+    "sha256": "2cedc2d31bc658a0465aa13b61eabf7d1047236f525d295befa6804214b84522"
+   },
+   "special": {
+    "source": "sprite/0087/Shoot-Anim.png",
+    "sourceSha256": "8c1409d3d79e31058cb268115c658fffdcdb156f8c7b8b68d3be732c0e37978d",
+    "sha256": "bfa277186e4dc7caeece300c688699e85d8b267ddb1ad1b35bd0bf17db5eeccf"
+   },
+   "hurt": {
+    "source": "sprite/0087/Hurt-Anim.png",
+    "sourceSha256": "5a80de4badf14f689f5cb032a5b16aacc163439fa1b33311d8d0d09c4be076e4",
+    "sha256": "e92077003dcc8652e2f705689bc23e22a83752fae7a3364e3d4a573334a352e0"
+   }
+  },
+  "grimer": {
+   "physical": {
+    "source": "sprite/0088/Attack-Anim.png",
+    "sourceSha256": "c3ccd701ecda12ff56fd31cd93cd2af678d9fca136450c69431afe388cd3d028",
+    "sha256": "082b567ce6b68e14d3f0a09b6111bdf9acb06cbc8caf60adae6ac7bf685f8a0c"
+   },
+   "special": {
+    "source": "sprite/0088/Shoot-Anim.png",
+    "sourceSha256": "f3441b14e2787f329269c01ea2b23b70668e4cec6507370cb12723b0753c96ef",
+    "sha256": "01c958fb4885708196b3b6dd14cb1ddc4f3c7f7a324a8fb86b157d5b67fd9e4a"
+   },
+   "hurt": {
+    "source": "sprite/0088/Hurt-Anim.png",
+    "sourceSha256": "8967d258e9c0e60bf955a848d7dec7766e52cf7d904a31b49e6c71be6d4a0c7c",
+    "sha256": "90441b28e706915f536af8be2bd3f4daa3ce13930c255775ff2cdb40cdf88be0"
+   }
+  },
+  "muk": {
+   "physical": {
+    "source": "sprite/0089/Attack-Anim.png",
+    "sourceSha256": "c394bdbcd3b574d267503fc3878af73ae4827c947958a1d9abbbd913031c34f0",
+    "sha256": "a0658137fe935b8f3d4ac18fcafbf36bbb600905728a6650bc2155449680fbbf"
+   },
+   "special": {
+    "source": "sprite/0089/Shoot-Anim.png",
+    "sourceSha256": "b67e9ffe63d809857aee1df9f61f9bf3daddee6cb5ceda8ae084d75058b8504a",
+    "sha256": "317f2660227c621ce447bbf7cd6e41845a3e27254f557b41234cfc1132d27c1f"
+   },
+   "hurt": {
+    "source": "sprite/0089/Hurt-Anim.png",
+    "sourceSha256": "4e1357e4a4a83cc6a22eec7a7881bc92c91ba014100fb3e42ff5415aa882f010",
+    "sha256": "e744a234c37d94ac3a9bbe38f417bc1333b5a540fe53f0581e1da2ece7aa4b2a"
+   }
+  },
+  "shellder": {
+   "physical": {
+    "source": "sprite/0090/Attack-Anim.png",
+    "sourceSha256": "d30ed7244f8b18244bd32afd84f2e78c2d8bb1601ccb8ce83892bdf0fea1f07b",
+    "sha256": "573a56522f9145aef364d0726d9394f46ac78de7ea35cadd4d62a9b431299432"
+   },
+   "special": {
+    "source": "sprite/0090/Shoot-Anim.png",
+    "sourceSha256": "cea359bf13c842a2778df89eeb43bd4e646e051ad14c2ad5246fd26e634ce296",
+    "sha256": "be63b1e577038e8ee5ce65b12a1590fb5f1271501d1ebb4706885e926191774a"
+   },
+   "hurt": {
+    "source": "sprite/0090/Hurt-Anim.png",
+    "sourceSha256": "c697b7ed7db5f1c99b74c07d5364355695fd496ec0afed0f2570a0619f7990d9",
+    "sha256": "bbe23b25036a96bb37624dbd6acf0008e5edf2060a8996b5278079a30d2c9238"
+   }
+  },
+  "cloyster": {
+   "physical": {
+    "source": "sprite/0091/Attack-Anim.png",
+    "sourceSha256": "b40529592e43cd44a4fa31dcaaca9dd8d4ca62ec87cf0bcf7c1547fea127ef16",
+    "sha256": "d89f64140746b27223dcb4d7da7a830a66664242b79cf9499acb865c6be3d56e"
+   },
+   "special": {
+    "source": "sprite/0091/Shoot-Anim.png",
+    "sourceSha256": "00dfda03a049793a564ddb356a500bf668d4681e6d3ef76ff0d15e2323714771",
+    "sha256": "4529be4c4e3b58ec654521f1470f189337080752fbba188493926fe624ba26a3"
+   },
+   "hurt": {
+    "source": "sprite/0091/Hurt-Anim.png",
+    "sourceSha256": "d7e37657d9622952244a674a6351db3d31967082eaa36414938dd21a31b2435b",
+    "sha256": "a76ececdc4d9b70c5007e99df240451ea283a6d558a146e8608be3a32ffac5d8"
+   }
+  },
+  "gastly": {
+   "physical": {
+    "source": "sprite/0092/Attack-Anim.png",
+    "sourceSha256": "81dc99320325ec3d9fc86f625bfd221857ca78da75770107f71523e7ae39624b",
+    "sha256": "01b4ffed004c522f0049af8e47d9c414b0d7fd83c68466ac706d73662b25765f"
+   },
+   "special": {
+    "source": "sprite/0092/Shoot-Anim.png",
+    "sourceSha256": "6abab6503c80fb109d0a39f14d2ad508285aef70436d7f00e001301e4f31c108",
+    "sha256": "33b0aa171769ba79aa7e889c3bac6fde206eca83502defa53b4c21f33ea84061"
+   },
+   "hurt": {
+    "source": "sprite/0092/Hurt-Anim.png",
+    "sourceSha256": "08dd2d4e2e288beaaab5330d912a0d78759ed8c2cf217125b9d47317e17f5f8f",
+    "sha256": "bd0d76733b72e1cd724ffe475b02e5e54ef85c643db17ad142c4db9eb0a18962"
+   }
+  },
+  "haunter": {
+   "physical": {
+    "source": "sprite/0093/Attack-Anim.png",
+    "sourceSha256": "2a5604d5f7b35f03ed58f7d00ff02edff713c6d88958572f38a81a878a51a6f9",
+    "sha256": "be565243f4d3d5c80fbba936ac29c636ec8b077b37273bad7c3b2adab6bda5d8"
+   },
+   "special": {
+    "source": "sprite/0093/Shoot-Anim.png",
+    "sourceSha256": "64c6734ad5cbf77393d9afc55173dc9a2aae3a9621451299efda589b47c487fd",
+    "sha256": "7bd18138a6cac342e16185f4849a06450129ca0168283994239dc780a6ba8a73"
+   },
+   "hurt": {
+    "source": "sprite/0093/Hurt-Anim.png",
+    "sourceSha256": "1c98145fcba32f87ffb97564ee22ce14c37fe27ab324a6ba8afff45dc9ea514c",
+    "sha256": "83cfce692e380fba0d5f87d657f28dfc86713a43e8c7e0a9157d57521ceb6a8d"
+   }
+  },
+  "gengar": {
+   "physical": {
+    "source": "sprite/0094/Attack-Anim.png",
+    "sourceSha256": "b2596f947660df1ea04a2b96768d06944ec61908a12d1c42b8d2a88d307259e2",
+    "sha256": "261934fafcb42ad78dec3e10029c48242869139071672e28c47859e2ee99df31"
+   },
+   "special": {
+    "source": "sprite/0094/Shoot-Anim.png",
+    "sourceSha256": "ec5a691407e63d6f415584b5a59acd29bf4458b2ecddcf2571f3d4b1eef897bb",
+    "sha256": "c4b32d0e7afe71ccfa86d0e6046979425e92f63f2d8c4f0435f1c112fbd67026"
+   },
+   "hurt": {
+    "source": "sprite/0094/Hurt-Anim.png",
+    "sourceSha256": "74e2457a2e7429a8417fc46ff39c48fae7fa04f2a19d01533cf4f5db8969e49a",
+    "sha256": "f20f48046634037ccc02c1236e243a7d944efbdf3e53ac1a5a15aa8181edd883"
+   }
+  },
+  "onix": {
+   "physical": {
+    "source": "sprite/0095/Attack-Anim.png",
+    "sourceSha256": "e6c85899ef134fd1103d3e9a65a0aea0796761c3fbcf604a97111e4834239d08",
+    "sha256": "53808e44f5c9b7a5c1aa031d1ac3c2e071c65fb98f9adc17a0991b439200b5fa"
+   },
+   "special": {
+    "source": "sprite/0095/Shoot-Anim.png",
+    "sourceSha256": "4460befebf8872697eb992c1caf45ec772ba37fcbd029c9b45cb7e5eb7d30621",
+    "sha256": "4490b09b1f8aaeafc8aec6fba0bce1b9aa54edd02e7cc24014f5fba5a667694a"
+   },
+   "hurt": {
+    "source": "sprite/0095/Hurt-Anim.png",
+    "sourceSha256": "b8fa560fed71882b5f28ccfe5c6019ed1bfb4193a2d7f3b15e90d4a419618d32",
+    "sha256": "4dd45458ce861593512fed01a2bbe4bcdf4ca799cfa492dcabb9fd4fb897d0f7"
+   }
+  },
+  "drowzee": {
+   "physical": {
+    "source": "sprite/0096/Attack-Anim.png",
+    "sourceSha256": "f2c9ac8e7c86f4c9215eb3fcafccd4984bbc78463a76fb43f7e63535f2c7c7a0",
+    "sha256": "fb4e3f7140e38b5ca9bae4ca9e78216da1aa0ee13a26828e1f9844245fba58d3"
+   },
+   "special": {
+    "source": "sprite/0096/Shoot-Anim.png",
+    "sourceSha256": "880df0c7473856d400dbf107e66e69117ac902df06cad2552d4365c0899d2597",
+    "sha256": "5a85df6afaebac82f556f0aacf3e2747030716e28f7cc106aeb4444139ad57c8"
+   },
+   "hurt": {
+    "source": "sprite/0096/Hurt-Anim.png",
+    "sourceSha256": "116d0c4b2c4e1b9e51bc6d6dd22d8cd6be47644625ac77a72e995c06b6d0bdd4",
+    "sha256": "8c66a18b765dc9c871a3f3e5bdf7d9d2945325e2f4958fce7c3a7dfc2eb136e5"
+   }
+  },
+  "hypno": {
+   "physical": {
+    "source": "sprite/0097/Attack-Anim.png",
+    "sourceSha256": "7fc2250780b273af8ca38dcd72a4ff673904cdf5ad4a7ed349413c7c507250fd",
+    "sha256": "d45431341b02358d3d918de7a7d165475e221c91d94c410c7dc5471ee0a1a234"
+   },
+   "special": {
+    "source": "sprite/0097/Shoot-Anim.png",
+    "sourceSha256": "972263406ff7f7ae06092a4155f20c1779a887b08e9b870eb5ac8f79b4ea8242",
+    "sha256": "3d8d96267e751853ed4abb0b1910d1131d3cbdf2d1b1ac7a9237b7961e05b6de"
+   },
+   "hurt": {
+    "source": "sprite/0097/Hurt-Anim.png",
+    "sourceSha256": "9ba9fa3fef5a548d5e2519096cf7da968ceac45d270b21659156c48312ad72f1",
+    "sha256": "959db1183b742e8215d53f1b1f2828f8c102a22695846ffb8b1a70551cf62c83"
+   }
+  },
+  "krabby": {
+   "physical": {
+    "source": "sprite/0098/Attack-Anim.png",
+    "sourceSha256": "a16386a317515b7263572031c5c6a98cbdaa86ecd1a7fe681e37246952ea7b5f",
+    "sha256": "6afb0583f103887ef2fc7ed3bb682d43596f803e15536ae295e65f75bb7a21eb"
+   },
+   "special": {
+    "source": "sprite/0098/Shoot-Anim.png",
+    "sourceSha256": "cb1e9d27580830e874ade60029fd9492d14a4f6645e18c317f056a54a417832c",
+    "sha256": "428469fd998497f779603825c110583d8bbae8203ced7a5698a81a36a415e49b"
+   },
+   "hurt": {
+    "source": "sprite/0098/Hurt-Anim.png",
+    "sourceSha256": "d8cc8c772d7fa5e51e142bb30d2105839e9e10610d11f83942998bc8148f8ff2",
+    "sha256": "2a527a13d0cc818e1ee151d699d1ddee50587ff4b1f771fdf72aa81a9b2ac58b"
+   }
+  },
+  "kingler": {
+   "physical": {
+    "source": "sprite/0099/Attack-Anim.png",
+    "sourceSha256": "86bf951fcb30b752e8f6f4e4ff361f1ab459d16da818786130d0d4c73e87a284",
+    "sha256": "1116a0b311cc96f3443d9ae25b0ac9bed25741517ba4e57dbd67e325eed5260f"
+   },
+   "special": {
+    "source": "sprite/0099/Shoot-Anim.png",
+    "sourceSha256": "d1b0bd42384ec6e69c59e9eaff3711cdacb7d2eea9237407d6a3a7bdc244e8c6",
+    "sha256": "10952621edcb4dfb8a09f683bdb11c145eb51036947e092f5b3204ce15b5509e"
+   },
+   "hurt": {
+    "source": "sprite/0099/Hurt-Anim.png",
+    "sourceSha256": "07ada46db8f6fe73fab6806a7e7aad92f08a8ccf66ef8391bf7c5ceed2f0490b",
+    "sha256": "c986fae20609d6070e069ae3fa79645dcfb9c385a1351ab59f42465d20bc70ef"
+   }
+  },
+  "voltorb": {
+   "physical": {
+    "source": "sprite/0100/Attack-Anim.png",
+    "sourceSha256": "7e5e498e7207a54b7d7604537ccd835f1691ec4da2c1ecc30606a981e9cdf3d0",
+    "sha256": "060bd8cdc7fd46699e1e01927f35f0cf0bd13c488e446f8bdb3b36b47caed1b7"
+   },
+   "special": {
+    "source": "sprite/0100/Charge-Anim.png",
+    "sourceSha256": "0cdc51f2664fd92a24878dbe020b76db9c5f0173eee24f09e1888ce888824d9b",
+    "sha256": "a0284c94fd130a5a9d60f8ede4d35a0475419de67afe49fd4964a699489eece6"
+   },
+   "hurt": {
+    "source": "sprite/0100/Hurt-Anim.png",
+    "sourceSha256": "6bf6a175b7e919529db695cf39bd28e6a7a6e7482ccbdc2836afcf1b75445f68",
+    "sha256": "bb88c1fc0a18a69a67059ca71f559a55ae25b5a84509079b37defd2f3f1fdb8f"
+   }
+  },
+  "electrode": {
+   "physical": {
+    "source": "sprite/0101/Attack-Anim.png",
+    "sourceSha256": "3ae548b86e2a4ce85b64facb6480ee95d0e06d5ee9d100adcf359ab6b89b681f",
+    "sha256": "eaedec7514a8b373226d9a2caae3ec5e06abe9ffb6c4df76ebbc0ae281741f2c"
+   },
+   "special": {
+    "source": "sprite/0101/Charge-Anim.png",
+    "sourceSha256": "bbeb786d61ff92ac9dd49a2a0be5ffd0c114712ac94002cd1372e5d4f1430ce6",
+    "sha256": "ba73194c6966f3c4bb509b2ca33a8e4e9ae77a99251031cdd880e6145657786d"
+   },
+   "hurt": {
+    "source": "sprite/0101/Hurt-Anim.png",
+    "sourceSha256": "64565f81afe895b717921da361c11f272a8b42296ebc89b1cbce3cfa4fce3227",
+    "sha256": "0948b35603346364c6e4db1a1e143d7ae2f98102af58f4886636845691abddb8"
+   }
+  },
+  "exeggcute": {
+   "physical": {
+    "source": "sprite/0102/Attack-Anim.png",
+    "sourceSha256": "70828e815a024a94fbcd5d153ee7f74addbf5ac64abff884421c65f5aaf2d8c4",
+    "sha256": "951f57110c105cc69563720095445925d90ec3baeac3db11db1cb1785363741b"
+   },
+   "special": {
+    "source": "sprite/0102/Shoot-Anim.png",
+    "sourceSha256": "6563517c178c99396639e1c189b2838504b931ff6f23fff2e25ec744d309c1d1",
+    "sha256": "a460e28e69a35760ee4e522cdaee1b7f1dc6675e9244b186a6c54b7633d40f5a"
+   },
+   "hurt": {
+    "source": "sprite/0102/Hurt-Anim.png",
+    "sourceSha256": "0c1c3b69248bf6083f6c10920f80b6cdcb6a6ae6ccf95cd2c5f0957aab7b2ced",
+    "sha256": "9ec0742945de17c7d55859dcce216640d6d46686329a607c57131c86611c85a3"
+   }
+  },
+  "exeggutor": {
+   "physical": {
+    "source": "sprite/0103/Attack-Anim.png",
+    "sourceSha256": "b484bf2efdc16965a73f6c96b0a19a9610f1f9f4196069d6164e88281a9ba451",
+    "sha256": "80d91553e6ed18dfb0ccd478c345c337ef15f405555e8833f810cb7e0839bfe4"
+   },
+   "special": {
+    "source": "sprite/0103/Shoot-Anim.png",
+    "sourceSha256": "c2f183720b06b10b5abfa064f4be32005a5e3b393b5a34791d4f22e28e9fc32a",
+    "sha256": "e6fec61b6ae91fdffc3e226ead3e870cd3ed323a0fc7b19ba2fd0e5fe3f20884"
+   },
+   "hurt": {
+    "source": "sprite/0103/Hurt-Anim.png",
+    "sourceSha256": "9ee9757f5afa0015c40f94e893f450351427892690a4533ce60b79d674e9584b",
+    "sha256": "2e89c62927bda0fbd6bd2b208936be758968cf24ff70b702759417491ae70992"
+   }
+  },
+  "cubone": {
+   "physical": {
+    "source": "sprite/0104/Attack-Anim.png",
+    "sourceSha256": "7a5e6a432856b6f694edb6971837c6336f6d412a63e1b114d82370c2888d98a4",
+    "sha256": "d736159511afeede5c38eea5e683552373b887579feba1dcd892feea101bdc38"
+   },
+   "special": {
+    "source": "sprite/0104/Charge-Anim.png",
+    "sourceSha256": "7f3f87f0083bf8f6ced94871de298f88fab839edc8b8ce7bfa78728488f0b6f3",
+    "sha256": "9196739a1f56e830b5cd146d094c3bf9580b9bb1296d7040219dbdffdad1a343"
+   },
+   "hurt": {
+    "source": "sprite/0104/Hurt-Anim.png",
+    "sourceSha256": "ce9fb9cc53f4b539071e4cdd973482fd55c07191598cecfbaac49ed3cb2b66e1",
+    "sha256": "5549022248e82329123931742b72fc8721e2c55913936ae3eaa38a8e49d4d064"
+   }
+  },
+  "marowak": {
+   "physical": {
+    "source": "sprite/0105/Attack-Anim.png",
+    "sourceSha256": "a3d5eb19d78f55e95a166173fa1d7bfe65ec9d6a77819d4ee593a4aadaa8f1d1",
+    "sha256": "767c831be3739cbb394c5099edc89fd42992661ded2c13fe5c209c573a68fdd8"
+   },
+   "special": {
+    "source": "sprite/0105/Shoot-Anim.png",
+    "sourceSha256": "9ba47415326dea45c040b9e45a70897f9fc09e0030a6691279f57afdc315ea1e",
+    "sha256": "e72147b2f1162cd0367ee47ea2f7f1dc3701f315abec5887651fe7d6414d3348"
+   },
+   "hurt": {
+    "source": "sprite/0105/Hurt-Anim.png",
+    "sourceSha256": "a2b1bc0a74307f487173d5e67d393d9643e1f27bab60feebd44a27658c6c5e48",
+    "sha256": "aef3788077af67b9cdb937c6a8003fbaf6d631df9600147282d811937b595bdd"
+   }
+  },
+  "hitmonlee": {
+   "physical": {
+    "source": "sprite/0106/Attack-Anim.png",
+    "sourceSha256": "0e4c33264a1c10409776e0f577fb79fa016af97d3dad0c2ee600b942a857c35f",
+    "sha256": "2ae14862755df7c1ebd3e13fa0a9c0e2b4a08348b3cfd01c69d081d733577733"
+   },
+   "special": {
+    "source": "sprite/0106/Charge-Anim.png",
+    "sourceSha256": "507097ff85b51e47f61ca8254b911d45cf2fab6159c753cae5a150fd4afc3cc8",
+    "sha256": "cbfa725b893a1551bfb94dd7f6f933106bf1c7f143d2d068598d23e8edea3d44"
+   },
+   "hurt": {
+    "source": "sprite/0106/Hurt-Anim.png",
+    "sourceSha256": "4898bf028f624be5ddd9ac697e9186eb33549edc9306b0009979d3a0c57b0e2d",
+    "sha256": "0bd3ed27e3c6938db1f5a7d229a7ee878156ed5e45606f10733d1d8db307ae4b"
+   }
+  },
+  "hitmonchan": {
+   "physical": {
+    "source": "sprite/0107/Attack-Anim.png",
+    "sourceSha256": "b7f1461d8cbb2598c26a75535add05d68f4abbc8a1434e40c310b0e2f81b76a8",
+    "sha256": "5cfd2adeb5064c2db8a6eeead23a2adcfa450c8834b3153b977fcf5637dc78f6"
+   },
+   "special": {
+    "source": "sprite/0107/Charge-Anim.png",
+    "sourceSha256": "74d109c67313bd1f6851d910ca04a52be9fb00893124c8503341fce04d95cff3",
+    "sha256": "30d861166e12473638e5d1ab08c2f3e840c31795eaee091927466766e33016ca"
+   },
+   "hurt": {
+    "source": "sprite/0107/Hurt-Anim.png",
+    "sourceSha256": "75cf6f9c72cb9cb88acb990680a18e7bba035f722249ba9e906816640521b9b9",
+    "sha256": "76423ef152f350982f9462bb5388de108df00a9fe261811adb81ee87e5333f4d"
+   }
+  },
+  "lickitung": {
+   "physical": {
+    "source": "sprite/0108/Attack-Anim.png",
+    "sourceSha256": "1012b45f849a999a74b4281e9d1c41b0a4153c90cc9f75b2c7fe1729caedc9ce",
+    "sha256": "64bfff0f10cd8c081e0717953efed2a598f177df6bf2693a67be8a83d466fcd7"
+   },
+   "special": {
+    "source": "sprite/0108/Shoot-Anim.png",
+    "sourceSha256": "2a087660a2362e8cd259863a3405f457bd257139fa124eeed14cb62e59100835",
+    "sha256": "c45ec79d01f2e361e49b4b87773a7ea661fa796d56c12003223c70192fb797e1"
+   },
+   "hurt": {
+    "source": "sprite/0108/Hurt-Anim.png",
+    "sourceSha256": "5f80db920888492788850cb0455890cca6031f1a9510858e165d08b4f2d2278b",
+    "sha256": "2737f616ca33e273cb44e8e72ed1e8a5a303527d7e8e4376b952a86ad3687bf0"
+   }
+  },
+  "koffing": {
+   "physical": {
+    "source": "sprite/0109/Attack-Anim.png",
+    "sourceSha256": "622abd32547ca3c2f2b2c17d6773494fa0457fb8a022a60c35b06d80527b87c4",
+    "sha256": "cdcd1c1f95bd38765374ca2165c07a5df6b90c6b4539399951f49e97627419bf"
+   },
+   "special": {
+    "source": "sprite/0109/Shoot-Anim.png",
+    "sourceSha256": "aa5bc82ea263680dd236884c56ab17d106af4b85c088962d57032e81994f9b30",
+    "sha256": "7c524167117418341ce699faa5a50d18188665827dabb168460cdbea5384b77b"
+   },
+   "hurt": {
+    "source": "sprite/0109/Hurt-Anim.png",
+    "sourceSha256": "fa5272bf174b2c0dd8ca2e160d445174719d6dfe4541ce8fc62cebe4567a8d78",
+    "sha256": "6521929860582fbb12ac71fc466af2ee0fb77dca26b1dfe973f208dfe54e425a"
+   }
+  },
+  "weezing": {
+   "physical": {
+    "source": "sprite/0110/Attack-Anim.png",
+    "sourceSha256": "a26d3629a6fa54e947e4a07956ab19b43b3a42cc8f16adb2b41ef5021e526687",
+    "sha256": "8a85c330e84b68716fbdc2a8fac334865a3ecfc0b1b38eb043cb256e52e14683"
+   },
+   "special": {
+    "source": "sprite/0110/Shoot-Anim.png",
+    "sourceSha256": "41d9abb598bdd888429a4b2c96334f6843303908865802b9692d9340473ce608",
+    "sha256": "7152f6d04fa22d10ddca5896daefb68a09038e348d668f7338ff0331b24518c7"
+   },
+   "hurt": {
+    "source": "sprite/0110/Hurt-Anim.png",
+    "sourceSha256": "762e52c5796dc6c650efcef23f6d2f4f2b7ed7b7b37fd86d28211f802f909f53",
+    "sha256": "a38e2d8c894517a8eb21a26af07519a2d8dd7b3ec8e13d16a5b80d608d84ccd9"
+   }
+  },
+  "rhyhorn": {
+   "physical": {
+    "source": "sprite/0111/Attack-Anim.png",
+    "sourceSha256": "5e40454278464be865192f14343ec3cc7f34da4941d13d0b2251d95197b704a7",
+    "sha256": "5e52f2600cb1c1c4a200e28dd5d7b8caf53a2a0e4ad4b4ee7a1b437dc8f9d825"
+   },
+   "special": {
+    "source": "sprite/0111/Shoot-Anim.png",
+    "sourceSha256": "0c9bab2fe68748aa7bf52b16ff1884219b22be65ad0f2b01b5b1e64eb0511010",
+    "sha256": "2af474c4da26f8e76c7355b46ecb4cc262ea17e3609f6fbe8c1032ca849d67c8"
+   },
+   "hurt": {
+    "source": "sprite/0111/Hurt-Anim.png",
+    "sourceSha256": "0d591ca07aa6011ded029c6a88d2958942c05609a338fd996fc06f90a05be28b",
+    "sha256": "789ff9a7197fe9e465f5741dcfe85461509a8a0211d65df512f57c1444b24711"
+   }
+  },
+  "rhydon": {
+   "physical": {
+    "source": "sprite/0112/Attack-Anim.png",
+    "sourceSha256": "312f43a696358a9f3a542c7e0dd0b1c607e4a985e8e627d3909d0614d562215e",
+    "sha256": "7fa7861560d63d1f0caa4a5016b513e24f1839279988b261b98fa866a8779abb"
+   },
+   "special": {
+    "source": "sprite/0112/Shoot-Anim.png",
+    "sourceSha256": "7538a4be11f5d22feafbbb2566bf3dda90ed075ee1d47b00f02650c38040a610",
+    "sha256": "101334aa8d26e751bb41d2ee9a31682218c8552238aacbf244c4496405c3753d"
+   },
+   "hurt": {
+    "source": "sprite/0112/Hurt-Anim.png",
+    "sourceSha256": "1fd29dacf55f734242f532f56860269734eb28810d5e49bdd71f32991905e69d",
+    "sha256": "d8837a07d292ba3c01484b371e4beb845dd618b44aa261ad6dc244c632f8768e"
+   }
+  },
+  "chansey": {
+   "physical": {
+    "source": "sprite/0113/Attack-Anim.png",
+    "sourceSha256": "0e5cefa4bdc58471018a40b3d1e49257aae2ed7eb8e4c8c63809d1033898ee98",
+    "sha256": "0cf5bc2b44e1d7e29abb683c5c7e4b6b2366aa9bd1c6875b262998929fec8958"
+   },
+   "special": {
+    "source": "sprite/0113/Shoot-Anim.png",
+    "sourceSha256": "a0ea119e13054b27b1f6f434f1fa37d5b5cdde7519608cc7dc2e6240f009bbf9",
+    "sha256": "675f51c281545248a5a7861555179d2c650d078fdf9912e883bbb9628cd8f83e"
+   },
+   "hurt": {
+    "source": "sprite/0113/Hurt-Anim.png",
+    "sourceSha256": "41de45bc04692932c0e12cd85970b5fc7170bba3bbfad9c6042780bd9b9ce68f",
+    "sha256": "c732af49e032515627a62bbb1a8666a9f1951b650c0185396eca6e90b5674613"
+   }
+  },
+  "tangela": {
+   "physical": {
+    "source": "sprite/0114/Attack-Anim.png",
+    "sourceSha256": "6badd8da843fe6e8ff9bd65966c9530a6fcfc366a1db8bc87206319f82307d6a",
+    "sha256": "9735b48ec645ad530d3bb2991f0afebb18a8cfb10d84f984fd64bd3464fdde89"
+   },
+   "special": {
+    "source": "sprite/0114/Shoot-Anim.png",
+    "sourceSha256": "d28eb4e2dde7ef261b23b3a78186f38d926d9344a8f150b47c81a2faef630340",
+    "sha256": "e9a5137ac3af5ec17176a13813a2527b6a263aeaaf17819ee24c1c12683aa7e6"
+   },
+   "hurt": {
+    "source": "sprite/0114/Hurt-Anim.png",
+    "sourceSha256": "1cf3aafb7f5045fd868a5c28f46052131c1e1ba1574e3fd6eed0ccc4a34f5b72",
+    "sha256": "e7d08263ecbc77c0ae5c5a9a90dd5f9362ea8f7be06afc93fb2fd418a48a545e"
+   }
+  },
+  "kangaskhan": {
+   "physical": {
+    "source": "sprite/0115/Attack-Anim.png",
+    "sourceSha256": "bacaaa25be8a3a642e4ea273ed25ce58032e9534425ea6162e6572538e8a7dac",
+    "sha256": "b7e70e7e63eeb692797566c296e0e431b42024a1000cb73b906722e67e9c6ac8"
+   },
+   "special": {
+    "source": "sprite/0115/Shoot-Anim.png",
+    "sourceSha256": "2e131cf43a50b97f5ee24c72b20894f7d3b7cd5fd0922c9cd69c0cb157cb41af",
+    "sha256": "112f290d265074ada1a88180e724c371ee97c5d8fd2cab10a6f6ddd6e7d222fb"
+   },
+   "hurt": {
+    "source": "sprite/0115/Hurt-Anim.png",
+    "sourceSha256": "daf35cfb3fa4a2cc338613b7fa94b972b30f47ecd61af22213df16a0f3dd7ab1",
+    "sha256": "99b649455add80671746b8bc8642b7e9033a28405d6c5edb68064c4f4ab4938a"
+   }
+  },
+  "horsea": {
+   "physical": {
+    "source": "sprite/0116/Attack-Anim.png",
+    "sourceSha256": "a3e3916d4a6918d10c095a7402aca661bbd43c6dfce11b7fada1978978f3cfac",
+    "sha256": "08eb024896dc7517f07f0b6863b08181a1cab5680181fa617f11157dccab4947"
+   },
+   "special": {
+    "source": "sprite/0116/Shoot-Anim.png",
+    "sourceSha256": "c8f1e50d8e8808278c306e763e4ddfe873f976fd0f45991aa51d5375db95d448",
+    "sha256": "edc124a4a2fdad9a660fe6b6657a9ace2cc7670176f25345beb726fe7ef418a1"
+   },
+   "hurt": {
+    "source": "sprite/0116/Hurt-Anim.png",
+    "sourceSha256": "b3bc29ddb7d026edd0037f4833241b920e5ac093c7d2e464a46cad1634101fed",
+    "sha256": "4758390017058e8e63cea734f653a38bb9ad77948cecb92118478425a17e2133"
+   }
+  },
+  "seadra": {
+   "physical": {
+    "source": "sprite/0117/Attack-Anim.png",
+    "sourceSha256": "30e66cd3fb4f761a58d69e0ff2aa7c1aa1d93e71a93595135afba42adc011da0",
+    "sha256": "6d91dbaed385bbe39acb811198902a507c9b47112ecd2a2e1fad330b25363791"
+   },
+   "special": {
+    "source": "sprite/0117/Shoot-Anim.png",
+    "sourceSha256": "29cdd5942070a7876c661982d6dee55745af23a4608842ad4018331e6723f39c",
+    "sha256": "4f9ab7392c28250455a118128cef52af386f8b8fc954e026e5c668ca6c9a6934"
+   },
+   "hurt": {
+    "source": "sprite/0117/Hurt-Anim.png",
+    "sourceSha256": "24eeb0480f6e4c45cc20af863ba20e4efbe59d0a3c2bf3e20f94318057e165f2",
+    "sha256": "49d7e711cf4577efa6c7f06e9e39b99749bd68bfe9428bad755f1494e2d59feb"
+   }
+  },
+  "goldeen": {
+   "physical": {
+    "source": "sprite/0118/Attack-Anim.png",
+    "sourceSha256": "2a6c55f5753807800bfca47ac6d0dee6d4e449ce5e5f11a7bec763586f458168",
+    "sha256": "66cec39f46a5da7c88dfac423efd2fe86c2eed1919bedf2c5f76359a60c5992c"
+   },
+   "special": {
+    "source": "sprite/0118/Shoot-Anim.png",
+    "sourceSha256": "2093202cf310f676e29fdea8b173a097a9cdc2438ddd20ab8c0bce1bf3680a15",
+    "sha256": "80c69d2de7f59788505191055f514ad0981278035b930f71dd403cc653dbd5e3"
+   },
+   "hurt": {
+    "source": "sprite/0118/Hurt-Anim.png",
+    "sourceSha256": "05dbf5a21c8b2d507844f23634697309f513faa5216ba6dc7916b07edd093bea",
+    "sha256": "ee636b6294ff5ed188e2d056c2d0e2a15b71d8fd7c8c564565c1bfdb17d3ff10"
+   }
+  },
+  "seaking": {
+   "physical": {
+    "source": "sprite/0119/Attack-Anim.png",
+    "sourceSha256": "802e0a82b64b87f833261a0f9a5c7649b5bbc5af3dc4a421f0de23f7bfe5b052",
+    "sha256": "dd3b8b09e1bc0062265ff33ef1c883dd0f21a57f4a89e57d1854ac9f4db4ddc7"
+   },
+   "special": {
+    "source": "sprite/0119/Shoot-Anim.png",
+    "sourceSha256": "90c51f5ab55737b4e8f406cdf62f65db9e4a3eda1929fe77acecb41deca08eff",
+    "sha256": "6821bf724d3915b4373bafc04aff4cdf0693025fda594cc084adb66ee91576bc"
+   },
+   "hurt": {
+    "source": "sprite/0119/Hurt-Anim.png",
+    "sourceSha256": "5c58b220612e82f57709284a59f00cde82c369227652ce1f02c33a27818a8bb8",
+    "sha256": "0aa10df1bee92295aea8e53cc35b018f8b4fa7847b986204b3b8ef31a49914fc"
+   }
+  },
+  "staryu": {
+   "physical": {
+    "source": "sprite/0120/Attack-Anim.png",
+    "sourceSha256": "d8a4bb4d4d00fa7c9ba837356fda2dfd9c64ec75738467a0d7bb25511cfb85d5",
+    "sha256": "f449a99a6ded2528637c544c4a2de93a965c57dd79d6149576b19e6c1e66b5d2"
+   },
+   "special": {
+    "source": "sprite/0120/Shoot-Anim.png",
+    "sourceSha256": "b37d4401d329c671ebe59e7b37873ca2da08f24ff2a6565473793eea950a58a3",
+    "sha256": "4e22dfdef2fe935bb13e08ad018001becb282839dd3f7cfe34c4f8a8706cdc23"
+   },
+   "hurt": {
+    "source": "sprite/0120/Hurt-Anim.png",
+    "sourceSha256": "5bb38e69f07d255ff2eb6dc1503e98e5f4d0ad95b415670cd9567afced670c6f",
+    "sha256": "f033276e0e1c052177799125db10cf39491a11f94c82556cf1173bbfaad13f18"
+   }
+  },
+  "starmie": {
+   "physical": {
+    "source": "sprite/0121/Attack-Anim.png",
+    "sourceSha256": "41462cf09b9cb49745ac07527aa9ea80e187ed6795196d211b3156bba170006f",
+    "sha256": "011b54477a7af00a31a91b6c96719252c7dc3f1b5856edd84aa68d817632da47"
+   },
+   "special": {
+    "source": "sprite/0121/Shoot-Anim.png",
+    "sourceSha256": "c0308ddbf99f0baffee28d1e354128096459e81ac46f3fb861dd8ca718acb3f1",
+    "sha256": "fae7fd50e4a152d2aa138d9bae34ef9c45f60e1bbdc714b0e45bb74b38cd377b"
+   },
+   "hurt": {
+    "source": "sprite/0121/Hurt-Anim.png",
+    "sourceSha256": "ff49efaa4762e3b7d4dc4ad54f0751c0490150ee64b959cd9864884a93bd3caa",
+    "sha256": "cc558f0fee763e9f442aff7327f3ee501342e63342f34a7dc8c9fbe1bc578b6b"
+   }
+  },
+  "mrMime": {
+   "physical": {
+    "source": "sprite/0122/Attack-Anim.png",
+    "sourceSha256": "1c519b6d1df18e3ced0123e2383c4bef10d3907737c884754309301861469f0c",
+    "sha256": "6edc237438a2d2045d743ee9e4bb66c2aa4533f463fe5818a267c468c3516ec4"
+   },
+   "special": {
+    "source": "sprite/0122/Shoot-Anim.png",
+    "sourceSha256": "97b39238e34a26c0c2b1b46dfea1e66323f94024f61ddcc62040b81ffc2c9fe2",
+    "sha256": "0ef876f517f1e66d1ceb16fd884db69c93bf0d061a9b5b4eb88450f44888cacc"
+   },
+   "hurt": {
+    "source": "sprite/0122/Hurt-Anim.png",
+    "sourceSha256": "448c7dde3f24055884d93c986a7caf5fe49af7dcd0117ea143f782c4b4ec9101",
+    "sha256": "4919d538dc2dd7a198690ae2a6a2c767107be3555b6d22da970f557bd8945d73"
+   }
+  },
+  "scyther": {
+   "physical": {
+    "source": "sprite/0123/Attack-Anim.png",
+    "sourceSha256": "a510bf490ff90537f1c014726468174582d5933007a2d74200901dac814b642f",
+    "sha256": "1b6aaa548a1807a9bb86718caf6fabbee8206dce01c69deaa122069f9e38ec91"
+   },
+   "special": {
+    "source": "sprite/0123/Shoot-Anim.png",
+    "sourceSha256": "f5bb457ea22532fd81d3f2a9cb9027e06df2fb4a5d1167bc651d2bd39c36e11d",
+    "sha256": "426d6a213fc92cfad520867baf36b422a6487aebe1d8925358df3dc5069b104f"
+   },
+   "hurt": {
+    "source": "sprite/0123/Hurt-Anim.png",
+    "sourceSha256": "5da4aa285b56da702faa84648ce683b74a6b28ff5c6c7cf11aaaec61a51a513d",
+    "sha256": "8190ccc140d43d7a307ae900daeb0667c12d56a873261e2d710fc9a886cf0923"
+   }
+  },
+  "jynx": {
+   "physical": {
+    "source": "sprite/0124/Attack-Anim.png",
+    "sourceSha256": "e8fb6e3f51f805e4a16669a8422293b42bf019f8dbb81cdc43364b80159db637",
+    "sha256": "3e578d3cc3da2b5dfe7ff59e1b7a8d2bb1771e5f1a94864710ecb82efd91dd26"
+   },
+   "special": {
+    "source": "sprite/0124/Shoot-Anim.png",
+    "sourceSha256": "a7f68d7340515e5b1dba665a660081397172fd0e5897fd323a6988f52607918c",
+    "sha256": "5e091467bc00d184dcb5646e715c4a391424f44c94a843dcb6b291cc5cbf8739"
+   },
+   "hurt": {
+    "source": "sprite/0124/Hurt-Anim.png",
+    "sourceSha256": "01596a1000e3de212398fecec0289d59cf1a49267bd78dbf3cf1a941e922336a",
+    "sha256": "b4e91c58599a62fd30bc33dd10c2c6f27b8a00e7294d626e0b33cc1ba8279cc7"
+   }
+  },
+  "electabuzz": {
+   "physical": {
+    "source": "sprite/0125/Attack-Anim.png",
+    "sourceSha256": "88b11476aac79ecd6b7020d6627873889dd0a99f7926ce4bae6058eea9e835b0",
+    "sha256": "1fa7bf1c81682cb9d6a958f814a2d4d5f2d5d3078e4e10c31c27d65d22a7134a"
+   },
+   "special": {
+    "source": "sprite/0125/Shoot-Anim.png",
+    "sourceSha256": "314160b5bb79d6e7d132d87456b7dc1d440ff8df9b7be82a7ff0b183089f8ba3",
+    "sha256": "5f7cebedc6e2d21a63a019789f22c5cb80d4ce4dbae8062025f26fd9193cb742"
+   },
+   "hurt": {
+    "source": "sprite/0125/Hurt-Anim.png",
+    "sourceSha256": "9b48400605fc0c0a41be4d1404ae69ac9f2ff53dd93730258900c095fdca7707",
+    "sha256": "44cbe5f00064b29e8e8fde8bff8da80fdac01ea73ec22ce98a81c30076e6a95b"
+   }
+  },
+  "magmar": {
+   "physical": {
+    "source": "sprite/0126/Attack-Anim.png",
+    "sourceSha256": "0ed801c462736849d1f8059f32f951a506cbefefa02cee2cd2318e45a12da9c6",
+    "sha256": "7f7ee550b9e273dcbf5ce66651982e32256da09608fa21ac042ba9fe60bee816"
+   },
+   "special": {
+    "source": "sprite/0126/Shoot-Anim.png",
+    "sourceSha256": "e42a11da9aa837fafd3783ea7c3dfd8f095ffc7f28a962afa7def16385321967",
+    "sha256": "86ab0fd68d37177b092e7373311f9466d4bdcf397030c9cbace9ebd632b6b247"
+   },
+   "hurt": {
+    "source": "sprite/0126/Hurt-Anim.png",
+    "sourceSha256": "3c5f7623f62f583fa9ba998ccb7fe270784a422632ffc3b8302e8ec7fbabac2f",
+    "sha256": "21840dd9b6204db472c48580821c9091ea1797fc46e3ebb9506c71124e99f83c"
+   }
+  },
+  "pinsir": {
+   "physical": {
+    "source": "sprite/0127/Attack-Anim.png",
+    "sourceSha256": "771e6a9ccb9852c8457f9f91d120e344a920af2b53e8fc2cc34883015bce47ad",
+    "sha256": "82d6e8d41b03cf5ad32f38433bce826950a6b04c113977c63cd2bae08070f225"
+   },
+   "special": {
+    "source": "sprite/0127/Charge-Anim.png",
+    "sourceSha256": "9e43c3a0b812fd11e3c344766056dabce4e0d02ecb66577cb973acd08b754cd1",
+    "sha256": "692670370962cf3b0401f17b425a05f6eeb809607220ce5a2bd4e6e4ec460c45"
+   },
+   "hurt": {
+    "source": "sprite/0127/Hurt-Anim.png",
+    "sourceSha256": "f6347562c2601d96097e1edeb1115d05114917a4754205c95382323233ab6a37",
+    "sha256": "13bc3aaf8f4bef8083a2226f9f6ba15b90566bd61828ca33b703fb7d9051f81d"
+   }
+  },
+  "tauros": {
+   "physical": {
+    "source": "sprite/0128/Attack-Anim.png",
+    "sourceSha256": "e30dfad0c4dafd9a22a5e359c45b51129ff21adb5580f92f369ab394bfdb47f6",
+    "sha256": "06cf5791ead92e2a8d5625816bcbf6ead0ce43028a3dfbe1589b87b935b6aea1"
+   },
+   "special": {
+    "source": "sprite/0128/Charge-Anim.png",
+    "sourceSha256": "7c9d30eca4aff7fd79f34948bb92fd788c74b2d8a50d23d013975b5c7f04b4a3",
+    "sha256": "d6dab17d66d68dba186c81a663f1ab0c9985b62506a2982d1b1545b9aa5f9eba"
+   },
+   "hurt": {
+    "source": "sprite/0128/Hurt-Anim.png",
+    "sourceSha256": "ff72ef7b0f585e2e63f1ae3d1dc2a9c51dafbdd0f293bfd0681f6e8bda7ae93d",
+    "sha256": "f21b4bd59efc40508b54892166d03036ffba5e0ad7b28a126a7479f60f800f96"
+   }
+  },
+  "magikarp": {
+   "physical": {
+    "source": "sprite/0129/Attack-Anim.png",
+    "sourceSha256": "f474e53b4be5abe0c725613b222fb08ad0061b374db4cdb0e76d8f6423bebb76",
+    "sha256": "93a97d86424856aa3fc5bfbd183130ff615f552ef947e2faa404f5474eb85dec"
+   },
+   "special": {
+    "source": "sprite/0129/Shoot-Anim.png",
+    "sourceSha256": "39f4de27894ecfaacc3b6fd68ff7d934f630a70c2c2afd0c99e0ff871452495f",
+    "sha256": "bd350d2b71890c3f301005f64f33adb5b212b54ba98bdb271c579ff43b3ce569"
+   },
+   "hurt": {
+    "source": "sprite/0129/Hurt-Anim.png",
+    "sourceSha256": "731ef22e8c30f7f8e8489f3049544b469f62ec61626125f038c74d9c149f35a6",
+    "sha256": "159da0940b1271cb67247f09694b14a489afcacdd3dd2d5b216a8a48bc9ddd64"
+   }
+  },
+  "gyarados": {
+   "physical": {
+    "source": "sprite/0130/Attack-Anim.png",
+    "sourceSha256": "a64d5fda1bfc092f3b72a632cfaed083128af8fd39ceab5261dd5e5781720fc7",
+    "sha256": "29c0b39af60d430794b1d38125bceb6872337068140d80a531d2c1faebf540e9"
+   },
+   "special": {
+    "source": "sprite/0130/Shoot-Anim.png",
+    "sourceSha256": "8575c8ed7051d048ac915382008bf972b9715b1dc94155711a23c6e030968330",
+    "sha256": "65152a50ab7ed4231f8cc56ae15633ae6c0e7832dfca52d66dfa1fe891f638b3"
+   },
+   "hurt": {
+    "source": "sprite/0130/Hurt-Anim.png",
+    "sourceSha256": "eab04636b3ffbb29028c4e5c6a8a847e3d5afa6e0ae0a581ad29e148f50ad6c7",
+    "sha256": "950ea39be171c6378a4dcee086f197d8249f7f69ed87ff49eb72569c9136d0b5"
+   }
+  },
+  "lapras": {
+   "physical": {
+    "source": "sprite/0131/Attack-Anim.png",
+    "sourceSha256": "2f079bd77737aeab62734b081c839c985eda48e298b07224e4a32ce340ccb7d1",
+    "sha256": "73e7b7e3bb1c3b025eb10d5e799b0a74d0df129518913db0b966ef937f2b564c"
+   },
+   "special": {
+    "source": "sprite/0131/Shoot-Anim.png",
+    "sourceSha256": "42502e865e92bb99f07c0b799c6887a8bf18729d7e55f10cadc1d3993060b5f1",
+    "sha256": "efad7b255993a6274e31891419bad0c3defe9bab12a6b57482bf276d3fe1068c"
+   },
+   "hurt": {
+    "source": "sprite/0131/Hurt-Anim.png",
+    "sourceSha256": "26deafaf3bf4e451bd3ed1b8d8c5ab565a1b601e44a63cbdf89248c052bdb5a1",
+    "sha256": "cf070250d73471ea91ec90d7f5de8096619d43f6cf895db47d892b814b105cd9"
+   }
+  },
+  "ditto": {
+   "physical": {
+    "source": "sprite/0132/Attack-Anim.png",
+    "sourceSha256": "17bda206e5bdb3b4d567fac60baad2e538a968682b189f9e640c605fa20a6658",
+    "sha256": "73deb289a69ce6852cacec018056271afebeaf359ea945a7ce35bf7d58a33908"
+   },
+   "special": {
+    "source": "sprite/0132/Charge-Anim.png",
+    "sourceSha256": "0d550ee55691ebfce1f9ec794085f7c2ad2ae91e4c7fb86b43ec9017a51d6cc7",
+    "sha256": "3eb9f5029de2e95af8b5ea2bc071cffedb3d1b5eeb9767dec7aaea5e7102cd3f"
+   },
+   "hurt": {
+    "source": "sprite/0132/Hurt-Anim.png",
+    "sourceSha256": "58cc065dc16f2bc4a993c7dc264f7ff354fc284b5e548d11cbe085e3e4e03f18",
+    "sha256": "52b49c7f1ba460fe9ed8ac190e1de5d13a244830ecefa4862b05223d0d87a02c"
+   }
+  },
+  "eevee": {
+   "physical": {
+    "source": "sprite/0133/Attack-Anim.png",
+    "sourceSha256": "bbb12fdef01b8c5ab3e50a036a3f2c53813691c131f4720058823338712ff0d6",
+    "sha256": "7a8284a5a13baa16f9c2eed9e29d8b6a444effcbd5fb74872772f30ec1309e28"
+   },
+   "special": {
+    "source": "sprite/0133/Shoot-Anim.png",
+    "sourceSha256": "93a52e6f95ea4ecd9e5656af5a86ed6699e5911968a713f54215526d2a4f2ead",
+    "sha256": "005ef63c491d1a95e18567e16fd5671dc30dd26b7f01c5f830332c12666a1480"
+   },
+   "hurt": {
+    "source": "sprite/0133/Hurt-Anim.png",
+    "sourceSha256": "88acd2fcdb83a00dd529c10b350e29eecc24af9c79ae96ba2e8d5430b720ca48",
+    "sha256": "64e477db88635d918a40b745d1901c0216122893f092066e80733151dda49d30"
+   }
+  },
+  "vaporeon": {
+   "physical": {
+    "source": "sprite/0134/Attack-Anim.png",
+    "sourceSha256": "83de5d0017a276ea2b458cbfb874635e52f219af0888ce2042673407ad432543",
+    "sha256": "0be503d778bdae976aa41a6b4ed5e0e15bd1e7a9e51afc6e48cabddbb05e5cee"
+   },
+   "special": {
+    "source": "sprite/0134/Shoot-Anim.png",
+    "sourceSha256": "a0002fcd417147e40f8529d3104a1a5a8f75e83fb88cc73d665077d6fc8bc09b",
+    "sha256": "e429a458677c7e1be158ddc848514cca09ae49fa2bafd8d1b771ddde7656db43"
+   },
+   "hurt": {
+    "source": "sprite/0134/Hurt-Anim.png",
+    "sourceSha256": "72dcffa21f2fdf944f0f6d9b6db1950add2c9584f00837e2e3c9db2aa09dd1f7",
+    "sha256": "cf32c39f5b6ab89c5cacebd914e257f03367a956cf7c5bff8751fa6963d10d7b"
+   }
+  },
+  "jolteon": {
+   "physical": {
+    "source": "sprite/0135/Attack-Anim.png",
+    "sourceSha256": "83ebeebb6f360c729710cb65bcda677a761a6c37a62914557884a956c35c1f26",
+    "sha256": "73710e32b0f7ba49a9a74636710b61f06e25a7f8e5cf377485215ebdc255edac"
+   },
+   "special": {
+    "source": "sprite/0135/Shoot-Anim.png",
+    "sourceSha256": "c7d15170d8f0ad305edb436f3d1e89af1ac601bf458ff4b47cfeb30e7e9209a3",
+    "sha256": "b38cd09f62384b4fea94d7eeabdc59a4c0bbf84f0dc55577269ae4ff3398f6ff"
+   },
+   "hurt": {
+    "source": "sprite/0135/Hurt-Anim.png",
+    "sourceSha256": "c5084b501c5ae2ca602d326313650062d5121526b6d177397f3b73902a69e1b0",
+    "sha256": "3d2aa5c027266a3011e886ec538d9dcad313bc994802d4b66e44342418ed75ec"
+   }
+  },
+  "flareon": {
+   "physical": {
+    "source": "sprite/0136/Attack-Anim.png",
+    "sourceSha256": "082bab4807d320babb8b3876aaf4ced4bf2bd16bbb4779c27f1dcc393ba21564",
+    "sha256": "8c3ee15e1b9074252d53a083f60ebc94b9804011378b39dcd70e83291166819c"
+   },
+   "special": {
+    "source": "sprite/0136/Shoot-Anim.png",
+    "sourceSha256": "cd1c60c3882ee86f2007c3d7d18fc0cf6fdd1b72cbc1146c449995a82dec89ac",
+    "sha256": "13568dcc3e01bb3885880f0d97287cf370de4b8a470f0fb1d83bfe8188f3cfe4"
+   },
+   "hurt": {
+    "source": "sprite/0136/Hurt-Anim.png",
+    "sourceSha256": "56b5034513e1739d2d49c086c60d3229b7fbcebd3572f51802b29874e22eda5f",
+    "sha256": "5acfe8f32d2e92b77d849a1a92b0a68b3bc355b575a9f28c8fb4d5890bc6f308"
+   }
+  },
+  "porygon": {
+   "physical": {
+    "source": "sprite/0137/Attack-Anim.png",
+    "sourceSha256": "5fa05e29a0956dde185fa5bea9e29b033a1412a2d2b4b42e495e59084c46b3c2",
+    "sha256": "0bf6805b83b45304a6459c249b3357c39ac7fdf2af930a7b9c390b3d683302b3"
+   },
+   "special": {
+    "source": "sprite/0137/Shoot-Anim.png",
+    "sourceSha256": "d0a0b7342830053a6d4a718e04934eaded86fcead892b0e4258f7aa353f03654",
+    "sha256": "47a11d177f948ad6ac059821382092df648788986259117932aab9939891fe75"
+   },
+   "hurt": {
+    "source": "sprite/0137/Hurt-Anim.png",
+    "sourceSha256": "ce07bc7719488e3e5bef6240ca31078ed686e69a6c418a2a19cdeb7cc0bb536f",
+    "sha256": "ed09afd1284e8090572a7ad0337a56a36943720566df72bcf8506f28113a19ab"
+   }
+  },
+  "omanyte": {
+   "physical": {
+    "source": "sprite/0138/Attack-Anim.png",
+    "sourceSha256": "889b86b0ce624f4eb11e97dab58034b96560c25d56bd11dba30a734e99674e65",
+    "sha256": "29b50ee63fc3524aa21104681b7f96e6575cc22cdad3eaf85d9efdb14077026f"
+   },
+   "special": {
+    "source": "sprite/0138/Shoot-Anim.png",
+    "sourceSha256": "6d10fd8c11872ae7c224f4c6cc0c4c2fa0ff0ffe6379a84dfa9fc5544358c2f4",
+    "sha256": "2632acebfd4fdaf8dcbba8359b3115afe3950e80f498a603760fbee9330a7c05"
+   },
+   "hurt": {
+    "source": "sprite/0138/Hurt-Anim.png",
+    "sourceSha256": "b930eb32bb4f1c7f95d7ee192360c6d8f29e84bd12759297d87e7820398913f5",
+    "sha256": "e163243d9dcd49d883fd63d6ad03b91d142b0066e40a677ebf93d1b943b92c80"
+   }
+  },
+  "omastar": {
+   "physical": {
+    "source": "sprite/0139/Attack-Anim.png",
+    "sourceSha256": "19d9a76806afe66ca56cd347f2a0f08825dc6c2b89e2fe423356fb3643ada2ce",
+    "sha256": "eb6f6746d42574a83e04de22487f80247772cfc51f0c34f57df15018dcf3840b"
+   },
+   "special": {
+    "source": "sprite/0139/Shoot-Anim.png",
+    "sourceSha256": "b0793889327b7059118ccae075903eb84ab4b20904771c5cedce218435057d29",
+    "sha256": "21859227a3c373baa81d8c4495b370fbe0607f21b17e972860cf737e1f2a2dff"
+   },
+   "hurt": {
+    "source": "sprite/0139/Hurt-Anim.png",
+    "sourceSha256": "c9c8d65aa3e2ff8c300af3e54f58c9ec2208e6aa332051bf87b000fd9ab670fe",
+    "sha256": "c6a6b6cf6f14522cf863adac8e69d9cde8481eb53b0443f4469253ca49c1b3fe"
+   }
+  },
+  "kabuto": {
+   "physical": {
+    "source": "sprite/0140/Attack-Anim.png",
+    "sourceSha256": "3611a8c32a9151139cc75a351d51a1c9edec9e2b06613e45f9d90c4a23c9af71",
+    "sha256": "debd2d24a3e68b95c74f852a6fa2efaf6c13adb599995ac37aecd24157dc7984"
+   },
+   "special": {
+    "source": "sprite/0140/Shoot-Anim.png",
+    "sourceSha256": "911cc3ff8fac85ba74f4ab10acc94cb7c01ac172cce81d4a3d33c88a289f43fa",
+    "sha256": "0594e3abc2a1d52f4bfd74a85b377606e0a28639012469b08de730d6bc97ab2b"
+   },
+   "hurt": {
+    "source": "sprite/0140/Hurt-Anim.png",
+    "sourceSha256": "b3af36039e04530d563b673175bed444b2e74691ace5ccbd0858051538cab5b5",
+    "sha256": "a4970bb99ee96d10e5dab54f30011975ed54740438434d3ecab45fcdffca375f"
+   }
+  },
+  "kabutops": {
+   "physical": {
+    "source": "sprite/0141/Attack-Anim.png",
+    "sourceSha256": "f977a1c2ca8a4262d69b5d4d890853e3760f7b51864008974419a5e916d5d815",
+    "sha256": "f597c580e31b19e679ad3113fbb46f5d7986870875a3b15a76816d64e4a19f5f"
+   },
+   "special": {
+    "source": "sprite/0141/Shoot-Anim.png",
+    "sourceSha256": "cd54a937a3f5876bd63015f7e0649aac34602abc4b4d6487e248f4f803a431d2",
+    "sha256": "f8738317c731f047f33210da0768119de8aa2c003892cd85d80d41cd74ea5420"
+   },
+   "hurt": {
+    "source": "sprite/0141/Hurt-Anim.png",
+    "sourceSha256": "64f1317bf5237cd43e40fa79b2008a1f45ff7086142a341a295e119d50e97f27",
+    "sha256": "6d340c8e1c2571259f3cdb70e101e60d531b31c7c5c94b93ea15c0213c3821c7"
+   }
+  },
+  "aerodactyl": {
+   "physical": {
+    "source": "sprite/0142/Attack-Anim.png",
+    "sourceSha256": "4e37d06e8a4bf2556e491473a96f1922bcd5ebee1423c6400f74e6ff7a4ef7d4",
+    "sha256": "99d7cc386b4b8d094086a4572dd9e46238d685b3ab95eefe0a9b3dd1590a8afe"
+   },
+   "special": {
+    "source": "sprite/0142/Shoot-Anim.png",
+    "sourceSha256": "21d7d8a3e8f480b6b08278c54ee28be7edd38ee610ca091b2dd8d22bda16d904",
+    "sha256": "6b2cce17e084faf32939da8dbd60d2898d2983122fa1f5bfca7164ef1c159ba9"
+   },
+   "hurt": {
+    "source": "sprite/0142/Hurt-Anim.png",
+    "sourceSha256": "fd73a01b2eea792b1d0af1c042d744f214afa034e3d6fcd22782d552060fe883",
+    "sha256": "c8e68cdfc0b71831a30fa932e941ea708c0df9fa1bc7dbddca5e9829dbef4a07"
+   }
+  },
+  "snorlax": {
+   "physical": {
+    "source": "sprite/0143/Attack-Anim.png",
+    "sourceSha256": "ee1f27acf84e66dd8d0cce5bca2f62d1492363f92f63d30381b3e6c097961d93",
+    "sha256": "3c1cc5e67ea35c4968559d2cdea57d370e6a37c0b2d94b3b53437bb13d61f9ae"
+   },
+   "special": {
+    "source": "sprite/0143/Shoot-Anim.png",
+    "sourceSha256": "3aa11f474ec70d4bc187b6a6494e96674c6ba6a15dfb13ef40531ba03402455f",
+    "sha256": "9b0b86618121d7ad08207cbc9bd80ce270c92f79f6125da405169fba1e6fa584"
+   },
+   "hurt": {
+    "source": "sprite/0143/Hurt-Anim.png",
+    "sourceSha256": "6a50b495198219fcf599a864527a6a8f56bc7fdaece0891632f406d3de70fb29",
+    "sha256": "71791ede23eb8ef2145f87b099309fbf138624230c489642f9a3d6b7a9f7f664"
+   }
+  },
+  "articuno": {
+   "physical": {
+    "source": "sprite/0144/Attack-Anim.png",
+    "sourceSha256": "b293e46c8a98e88a3b04ed52dd39687251f2f6177f6518202539e71d53a01703",
+    "sha256": "5dbbacedd00ce03196bea9808890426bb56b236a51f0b684a7535057a7feff88"
+   },
+   "special": {
+    "source": "sprite/0144/Shoot-Anim.png",
+    "sourceSha256": "216af7270836fb384509a8f7d06d3eddab69b1371e0b1acdfba35651e7ab8bac",
+    "sha256": "b92957e134d61a513d597a3dff61dea345f440877c27d6579b23e835d2ac8766"
+   },
+   "hurt": {
+    "source": "sprite/0144/Hurt-Anim.png",
+    "sourceSha256": "d6a91e7b652d6394e168af33e0f1ef6ee6a5c146720b442d28e1e1c82e0dc10d",
+    "sha256": "8f5a0eac6af17b7a1987007a4f0eabad36c7815004d499efb63a2b8afdc0dec2"
+   }
+  },
+  "zapdos": {
+   "physical": {
+    "source": "sprite/0145/Attack-Anim.png",
+    "sourceSha256": "259c1bfd19d57a1355680eaaeb7e01ed3d0182e0f791986642c8af3b72023d77",
+    "sha256": "534d6cacf163be2ae859c29a471c164a2fab7ef29d45e1d44c42c50e19b4a444"
+   },
+   "special": {
+    "source": "sprite/0145/Shoot-Anim.png",
+    "sourceSha256": "865a1c2fd8c4cd05ff12bc9642e2d3470c711e4078ce0c9422984a08e7d02e90",
+    "sha256": "435c4c855dc1a9fb5315d61808584c473ff6d0571fcf64bf9ae6d07578354b34"
+   },
+   "hurt": {
+    "source": "sprite/0145/Hurt-Anim.png",
+    "sourceSha256": "01d5fcb33222022642713cad3acf91a91b66c352dda1589385d4fb52fe42f1c8",
+    "sha256": "a0f8c57384e0430abf187d3cb2df066613ebac8392525282cbd6631116c68580"
+   }
+  },
+  "moltres": {
+   "physical": {
+    "source": "sprite/0146/Attack-Anim.png",
+    "sourceSha256": "406afebeea21a5740dc1c649035461093715f5c732addb7b44bea1597877ba93",
+    "sha256": "acfb211f2c3b0dbfa2aaeaeb24569feb5d7f172585762c4704ef987ae0a67fb8"
+   },
+   "special": {
+    "source": "sprite/0146/Shoot-Anim.png",
+    "sourceSha256": "53358d3d01b9f89b6079c391f75d6c5fd66c0af485bada0d1033ea80fd32ed58",
+    "sha256": "9ebb9783b8f0529d6fd3ee18c0c6dfdc6cc230c5a0504b4a42123cadc9b546ef"
+   },
+   "hurt": {
+    "source": "sprite/0146/Hurt-Anim.png",
+    "sourceSha256": "06bcae65c0bc051c9cf40158a693c69658782fb279f736cbd277a03d6225c5fe",
+    "sha256": "aeb3835219c53f29daa1ea0b3e039389d421669ba353ce883a16831b5da7b68d"
+   }
+  },
+  "dratini": {
+   "physical": {
+    "source": "sprite/0147/Attack-Anim.png",
+    "sourceSha256": "b185d026673baf3d31243dd44e4324b0b6ee426d7a6d1dfd64d932a8f82544ee",
+    "sha256": "eae697707b3dcffd06c7c48ba30eea35e578ee941473a39e0c08934afcd9e1be"
+   },
+   "special": {
+    "source": "sprite/0147/Shoot-Anim.png",
+    "sourceSha256": "1875e78f0f4b7a213827072ed129b9c22a0b92787acc99667f906dcbd0c54199",
+    "sha256": "daa295b1ed234f275878e2fe11bb0d084022ac1cdc1d3781750a2d959ece4d02"
+   },
+   "hurt": {
+    "source": "sprite/0147/Hurt-Anim.png",
+    "sourceSha256": "a9b9f42ce9266e772544e3cd001e6fa911464085b68870581d60a8878e7d472e",
+    "sha256": "8a6f9b05acdd6f1334ad80cfc9037d3537fe96258e86f6d2a71a4e50c58f812f"
+   }
+  },
+  "dragonair": {
+   "physical": {
+    "source": "sprite/0148/Attack-Anim.png",
+    "sourceSha256": "c7cb6dc2da79de8704e8ae19676b1a0daf09b17d68434e7f59109ff5b45b76fb",
+    "sha256": "b8d3ab9d73c215876383a16aeb92e2ab29a83a1e34f95d03303ec23c3b18e471"
+   },
+   "special": {
+    "source": "sprite/0148/Shoot-Anim.png",
+    "sourceSha256": "ebbd1e7d61718044037377c44a5ff14b39e69c4d26b0b8fa147318bc6c100c3a",
+    "sha256": "997c58714b763726fa2717ec7fa579c572753adca8faa66bfc114a01b19c8ede"
+   },
+   "hurt": {
+    "source": "sprite/0148/Hurt-Anim.png",
+    "sourceSha256": "beef2ad227bb90adba4fe02eeda752524a047c419375c8e309bb5c501f33941a",
+    "sha256": "6516cabd1ff582466d6dfe74b171068c7a004e84b680456451451b143c77c189"
+   }
+  },
+  "dragonite": {
+   "physical": {
+    "source": "sprite/0149/Attack-Anim.png",
+    "sourceSha256": "c3b2b04ae5e83faae34eb08dc2ee83a44286cbfd491b7ee9b820816ee64b002f",
+    "sha256": "e146615cf7c59a5dab300f4d81ea1728ef6ec81c7f4fb15c992184981749d777"
+   },
+   "special": {
+    "source": "sprite/0149/Shoot-Anim.png",
+    "sourceSha256": "fc5356fda5761c959d2b425f510e9088de3362283783897d7c8c68c83a454d85",
+    "sha256": "bce95f4d8ad042eb2cb27f3082813b960f8462a4badda41a7c2549838946f457"
+   },
+   "hurt": {
+    "source": "sprite/0149/Hurt-Anim.png",
+    "sourceSha256": "ee8e8a9a4a737d4e33347486d4677a0e23880fde92c043480dcbf734f1dd6054",
+    "sha256": "a4bf60251fdc95f62c00533de61062968a6a72cf5821e61c7b85d8e5cdd8634e"
+   }
+  },
+  "mewtwo": {
+   "physical": {
+    "source": "sprite/0150/Attack-Anim.png",
+    "sourceSha256": "cb8e0e74f200bdfd001b3c82c08062128fa19ce3fcfb441868bd1a9bacfd66ce",
+    "sha256": "9904db198f02260c7f5c590bd6697b86b2710f5c8c62d0984caf9b2a7f7e78d0"
+   },
+   "special": {
+    "source": "sprite/0150/Shoot-Anim.png",
+    "sourceSha256": "852c91998d8074e78eb4361a502cab5f92bcbcf68846843cc1b94c03d238ab2d",
+    "sha256": "1a4a6739eb1c36872ce4b8e1c4549258b71798abf26ab083493dce10b21fe064"
+   },
+   "hurt": {
+    "source": "sprite/0150/Hurt-Anim.png",
+    "sourceSha256": "0b5e5705b1d8db9752727e6094418096e793c7f5a57dc92018f0cb91cf5a6d97",
+    "sha256": "40a5fe478864e905b9819f3626a1ffad91047b5deee34c64313f01d46373fd43"
+   }
+  },
+  "mew": {
+   "physical": {
+    "source": "sprite/0151/Attack-Anim.png",
+    "sourceSha256": "b03d046b5f81502c38301632e752e728dee135808ce1b967b1246c7510c9083d",
+    "sha256": "3f83e6537317aad2233d77be9878720dc33b80b0b7b5e6086177aef030180f43"
+   },
+   "special": {
+    "source": "sprite/0151/Shoot-Anim.png",
+    "sourceSha256": "f90a30fa2162b3de13c98f46b585657253053fdfffd22475d4113fd04094d627",
+    "sha256": "f68e02a2a088016c714d99b04b6dfd6ede32c7cb409dcfaa35e6cc545de0fd9f"
+   },
+   "hurt": {
+    "source": "sprite/0151/Hurt-Anim.png",
+    "sourceSha256": "bdd7789bbe537607b5440e7451c9ab4b5c3185daae8c207ede91835751de94e0",
+    "sha256": "a31959dd44d710de08459ee3795e32b412da9791f63422f4b2066b460752748f"
+   }
+  }
+ }
+}

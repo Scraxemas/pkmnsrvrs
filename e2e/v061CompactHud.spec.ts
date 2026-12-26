@@ -53,12 +53,20 @@ for(const viewport of [{width:1280,height:720},{width:1920,height:1080},{width:3
 test('numeric keyboard inspection opens details and Escape dismisses them',async({page})=>{
  await boot(page,{width:1280,height:720});
  await page.evaluate(()=>document.querySelector('canvas')?.focus());
- await page.keyboard.press('1');
- expect(await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').moveHud['tooltip'].visible)).toBe(true);
+ const paused=page.getByRole('dialog',{name:'Paused game'});
+ for(const [key,name] of [['1','move-tooltip'],['6','item-tooltip']]){
+  const visible=()=>page.evaluate(id=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').children.getByName(id).visible,name);
+  await page.keyboard.press(key);
+  await expect.poll(visible).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect.poll(visible).toBe(false);
+  await expect(paused).toBeHidden();
+ }
+ // Escape returns to its pause/resume role once the last detail is closed.
  await page.keyboard.press('Escape');
- expect(await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').moveHud['tooltip'].visible)).toBe(false);
- await page.keyboard.press('6');
- expect(await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').itemHud['tooltip'].visible)).toBe(true);
+ await expect(paused).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(paused).toBeHidden();
 });
 test('Beedrill uses centered boss bar instead of permanent forest objective',async({page})=>{
  await boot(page,{width:1280,height:720});

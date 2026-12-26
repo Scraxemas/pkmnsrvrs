@@ -75,8 +75,17 @@ test('consumable silhouettes shrink to 25–30px while candies, balls and collec
 
 test('evolved attacks use their real combat events, types, damage and distinctive visuals',async({page})=>{
   const results=[];for(const [pokemon,id,type] of [['charmeleon','metalClaw','Steel'],['charizard','dragonClaw','Dragon'],['venusaur','razorLeaf','Grass'],['blastoise','hydroPump','Water']]){
-    await boot(page,pokemon);const attack=await page.evaluate(async id=>{const path='/src/simulation.ts',sim=await import(path),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.enemies=[];s.state.moveSlots=[{id,rank:4,starter:true}];for(const [index,distance] of [40,75,105].entries()){sim.spawnSpecies(s.state,'caterpie');Object.assign(s.state.enemies[index],{x:s.state.player.x+distance,y:s.state.player.y,hp:1000,maxHp:1000,baseSpeed:0,speed:0});}s.state.time=sim.moveCooldown(s.state,s.state.moveSlots[0])-.01;s.step();s.syncViews(1);s.renderMoveHud();s.scene.manager.pause(s);return s.state.attacks[0];},id);
-    expect(attack.moveId).toBe(id);expect(attack.type).toBe(type);expect(attack.damage).toBeGreaterThan(0);expect(attack.hits.length).toBeGreaterThan(1);await page.screenshot({path:`${folder}/attack-${id}.png`});results.push(attack);
+    await boot(page,pokemon);const result=await page.evaluate(async id=>{
+      const path='/src/simulation.ts',sim=await import(path),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.enemies=[];s.state.moveSlots=[{id,rank:4,starter:true}];
+      for(const [index,distance] of [40,75,105].entries()){sim.spawnSpecies(s.state,'caterpie');Object.assign(s.state.enemies[index],{x:s.state.player.x+distance,y:s.state.player.y,hp:1000,maxHp:1000,baseSpeed:0,speed:0});}
+      s.state.time=sim.moveCooldown(s.state,s.state.moveSlots[0])-.01;s.step();const launch=s.state.attacks[0],impacts:any[]=[];s.state.moveSlots[0].nextAttackAt=Infinity;
+      for(let step=0;step<90&&s.state.playerProjectiles.length;step++){s.step();impacts.push(...s.state.attacks.filter((attack:any)=>attack.phase==='impact'));}
+      s.syncViews(1);s.renderMoveHud();s.scene.manager.pause(s);return{launch,impacts,remaining:s.state.playerProjectiles.length};
+    },id);
+    expect(result.launch.moveId).toBe(id);expect(result.launch.type).toBe(type);expect(result.remaining).toBe(0);
+    if(id==='razorLeaf'){expect(result.launch).toMatchObject({phase:'fire',damage:0,hits:[],animationEligible:true});expect(result.impacts.every((attack:any)=>attack.animationEligible===false)).toBe(true);}
+    const contacts=result.impacts.length?result.impacts:[result.launch];expect(contacts.reduce((damage:number,attack:any)=>damage+attack.damage,0)).toBeGreaterThan(0);expect(new Set(contacts.flatMap((attack:any)=>attack.hits)).size).toBeGreaterThan(1);
+    await page.screenshot({path:`${folder}/attack-${id}.png`});results.push(result);
   }writeFileSync(`${folder}/attack-diagnostics.json`,JSON.stringify(results,null,2));
 });
 

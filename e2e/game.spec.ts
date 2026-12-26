@@ -2,6 +2,34 @@ import {test,expect} from '@playwright/test';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {choosePartner} from './helpers/menu';
+import {startCavern,approachBoundary} from './helpers/terrain';
+import {buildForest,FOREST_TEMPLATES,generateForestChunk,regionalMotif} from '../src/forestWorld';
+import {FOREST_CHUNK_SIZE} from '../src/worldConstants';
+
+// Search the deterministic world, rather than assuming a rare site exists in
+// the nine chunks resident at spawn. No browser-side world mutation is needed.
+function forestRegions(seed:number){
+  const regions=new Map<string,{x:number;y:number}>();
+  for(let cy=-16;cy<=16;cy++)for(let cx=-16;cx<=16;cx++){
+    const motif=regionalMotif(seed,cx,cy);
+    const x=(cx+.5)*FOREST_CHUNK_SIZE,y=(cy+.5)*FOREST_CHUNK_SIZE;
+    const old=regions.get(motif);
+    if(!old||Math.hypot(x,y)<Math.hypot(old.x,old.y))regions.set(motif,{x,y});
+  }
+  expect([...regions.keys()].sort()).toEqual(FOREST_TEMPLATES.map(t=>t.motif).sort());
+  return regions;
+}
+
+function ancientTree(seed:number){
+  const {features}=buildForest(seed);
+  for(let cy=-8;cy<=8;cy++)for(let cx=-8;cx<=8;cx++){
+    const chunk=generateForestChunk(seed,cx,cy,features);
+    const tree=chunk.landmarks.find(l=>l.id.startsWith('ancient-tree:'));
+    if(tree)return tree;
+  }
+  throw new Error('No ancient tree in seeded survey');
+}
+
 test('menu to deterministic Viridian Forest run with visual checkpoints',async({page})=>{
   await page.goto('/?fast=1&debug=1&seed=1337');
   const canvas=page.locator('#app canvas');await expect(canvas).toBeVisible();await page.waitForTimeout(500);
@@ -10,9 +38,12 @@ test('menu to deterministic Viridian Forest run with visual checkpoints',async({
   await page.screenshot({path:'test-results/screenshots/02-pokemon-selection.png'});
   await choosePartner(page);await page.waitForTimeout(300);
   await page.screenshot({path:'test-results/screenshots/03-stage-selection.png'});
-  await page.getByRole('button',{name:'Enter Forest',exact:true}).click();await page.waitForTimeout(1000);
+  await page.getByRole('button',{name:'Enter Forest',exact:true}).click();
+  // Wait on simulated progress, not wall-clock time: parallel workers can starve the game loop.
+  await page.waitForFunction(min=>{const s=(window as any).__POKEMON_SURVIVORS__?.scene.getScene('game');return !!s?.scene.isActive()&&!!s.hpLayout&&!!s.player&&s.state?.time>=min;},1);
   await expect(canvas).toBeVisible();await page.screenshot({path:'test-results/screenshots/04-viridian-early.png'});
-  await page.keyboard.down('d');await page.waitForTimeout(500);await page.keyboard.up('d');
+  const startX=await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.player.x);
+  await page.keyboard.down('d');await page.waitForFunction(x=>{const p=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.player;return p.facing==='east'&&p.x>x+20;},startX);await page.keyboard.up('d');
   const state=await page.evaluate(()=>{const g=(window as any).__POKEMON_SURVIVORS__;const s=g.scene.getScene('game');return{level:s.state.level,enemies:s.state.enemies.length,hash:s.state.seed,player:s.state.player};});
   expect(state.enemies).toBeGreaterThan(0);expect(state.player.x).toBeGreaterThan(0);expect(state.player.facing).toBe('east');
   await page.screenshot({path:'test-results/screenshots/04b-east-facing.png'});
@@ -31,18 +62,24 @@ test('menu to deterministic Viridian Forest run with visual checkpoints',async({
 
 test('Pokédex and Research screens render',async({page})=>{await page.goto('/?seed=1337');const canvas=page.locator('#app canvas');await expect(canvas).toBeVisible();await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('dex');});await page.waitForTimeout(250);await page.screenshot({path:'test-results/screenshots/10-pokedex.png'});await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('research');});await page.waitForTimeout(250);await page.screenshot({path:'test-results/screenshots/11-research.png'});});
 
-test('grounding, terrain transitions, pond boundary, and responsive HP HUD',async({page})=>{
+test('grounding, terrain transitions, cavern pool boundary, and responsive HP HUD',async({page})=>{
   await page.setViewportSize({width:1280,height:720});await page.goto('/?fast=1&seed=1337');const canvas=page.locator('#app canvas');await expect(canvas).toBeVisible();
-  await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',fast:true});});await page.waitForTimeout(700);
+  await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',fast:true});});await page.waitForFunction(min=>{const s=(window as any).__POKEMON_SURVIVORS__?.scene.getScene('game');return !!s?.scene.isActive()&&!!s.hpLayout&&!!s.player&&s.state?.time>=min;},.5);
   await page.screenshot({path:'test-results/screenshots/12-grounding-idle-1280.png'});
-  await page.keyboard.down('d');await page.waitForTimeout(220);await page.screenshot({path:'test-results/screenshots/13-grounding-walk-east-1280.png'});await page.keyboard.up('d');
-  const metrics=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{bar:s.hpLayout.player,originY:s.player.originY,spriteY:s.player.y,renderY:s.renderPlayer.y,shadowY:s.playerShadow.y};});
+  await page.keyboard.down('d');await page.waitForFunction(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').playerAnimation.state==='walk');await page.screenshot({path:'test-results/screenshots/13-grounding-walk-east-1280.png'});await page.keyboard.up('d');
+  const metrics=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{bar:s.hpLayout.experience,originY:s.player.originY,spriteY:s.player.y,renderY:s.renderPlayer.y,shadowY:s.playerShadow.y};});
   expect(metrics.bar.width/1280).toBeGreaterThan(.93);expect(metrics.originY).toBe(1);expect(metrics.spriteY).toBeGreaterThan(metrics.renderY);expect(metrics.shadowY-metrics.renderY).toBeCloseTo(2,1);
   await page.screenshot({path:'test-results/screenshots/14-terrain-intersection-1280.png'});
   await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.hp=s.state.maxHp*.18;});await page.waitForTimeout(100);
   await page.screenshot({path:'test-results/screenshots/15-critical-hp-1280.png'});
-  await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');const pond=s.state.world.landmarks.find((l:any)=>l.id==='pond');s.cameras.main.stopFollow();s.cameras.main.centerOn(pond.x,pond.y);});await page.waitForTimeout(150);
-  await page.screenshot({path:'test-results/screenshots/16-pond-boundary-1280.png'});
+  const hp=await page.evaluate(()=>{
+    const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+    return {visible:s.playerHpGraphics.visible,ratio:s.playerHpBounds.fillWidth/s.playerHpBounds.width};
+  });
+  expect(hp.visible).toBe(true);expect(hp.ratio).toBeCloseTo(.18);
+  await startCavern(page);
+  await approachBoundary(page,'water');
+  await page.screenshot({path:'test-results/screenshots/16-pool-boundary-1280.png'});
   await page.setViewportSize({width:2560,height:1440});await page.waitForTimeout(250);
   const canvasBox=await canvas.boundingBox();expect(canvasBox?.width).toBeGreaterThan(2500);
   await page.screenshot({path:'test-results/screenshots/17-hud-2560x1440.png'});
@@ -50,7 +87,7 @@ test('grounding, terrain transitions, pond boundary, and responsive HP HUD',asyn
 
 test('interpolated movement states and streamed forest motifs',async({page})=>{
   await page.setViewportSize({width:1280,height:720});await page.goto('/?fast=1&seed=1337');const canvas=page.locator('#app canvas');await expect(canvas).toBeVisible();
-  await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',fast:true});});await page.waitForTimeout(900);
+  await page.evaluate(()=>{(window as any).__POKEMON_SURVIVORS__.scene.start('game',{pokemon:'bulbasaur',fast:true});});await page.waitForFunction(min=>{const s=(window as any).__POKEMON_SURVIVORS__?.scene.getScene('game');return !!s?.scene.isActive()&&!!s.hpLayout&&!!s.player&&s.state?.time>=min;},.5);
   await page.waitForFunction(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state?.encounterPhase==='opening');
   const opening=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{ranged:s.state.enemies.filter((e:any)=>e.behavior==='ranged').length,shots:s.state.projectiles.length,phase:s.state.encounterPhase};});expect(opening).toEqual({ranged:0,shots:0,phase:'opening'});
   await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.enemies=[];s.state.projectiles=[];s.state.pickups=[];s.nextSpawn=Infinity;s.miniIndex=99;});
@@ -60,7 +97,19 @@ test('interpolated movement states and streamed forest motifs',async({page})=>{
   await page.keyboard.down('d');await page.waitForFunction(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').playerAnimation.state==='walk');
   const samples=await page.evaluate(async()=>{const result=[];for(let i=0;i<12;i++){await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');result.push({sim:s.state.player.x,render:s.renderPlayer.x,camera:s.cameraTarget.x,state:s.playerAnimation.state});}return result;});await page.keyboard.up('d');
   expect(samples.every(sample=>sample.state==='walk'||sample.state==='attack')).toBe(true);expect(new Set(samples.map(sample=>sample.render.toFixed(2))).size).toBeGreaterThan(6);expect(samples.every(sample=>Math.abs(sample.camera-sample.render)<.01)).toBe(true);
-  for(const motif of ['clearing','forest-wall','tall-grass','pond','rocky','corridor'] as const){await page.evaluate(async(wanted)=>{const {motifForChunk}=await import('/src/worldgen.ts'),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');let chunk:{cx:number;cy:number}|undefined;for(let cy=-5;cy<5&&!chunk;cy++)for(let cx=-5;cx<5;cx++)if(motifForChunk(s.state.world.seed,cx,cy)===wanted){chunk={cx,cy};break;}if(!chunk)throw new Error(`Missing template ${wanted}`);s.state.enemies=[];s.state.projectiles=[];s.state.player.x=(chunk.cx+.5)*s.state.world.chunkSize;s.state.player.y=(chunk.cy+.5)*s.state.world.chunkSize;s.previousPlayer={x:s.state.player.x,y:s.state.player.y};},motif);await page.waitForTimeout(220);await page.screenshot({path:`test-results/screenshots/motif-${motif}.png`});}
+  for(const [motif,point] of forestRegions(1337)){
+    await page.evaluate(({x,y})=>{
+      const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+      s.state.enemies=[];s.state.projectiles=[];Object.assign(s.state.player,{x,y});
+      s.previousPlayer={x,y};s.cameraTarget.setPosition(x,y);s.cameras.main.centerOn(x,y);
+    },point);
+    await page.waitForFunction(({motif,x,y})=>{
+      const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),map=s.state.world;
+      const key=`${Math.floor(x/map.chunkSize)},${Math.floor(y/map.chunkSize)}`;
+      return map.chunks[key]?.motif===motif&&s.cameras.main.worldView.contains(x,y)&&s.chunkViews.size>0;
+    },{motif,...point});
+    await page.screenshot({path:`test-results/screenshots/motif-${motif}.png`});
+  }
   await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.state.player.x+=1600;s.state.player.y+=900;s.previousPlayer={x:s.state.player.x,y:s.state.player.y};});await page.waitForTimeout(300);await page.screenshot({path:'test-results/screenshots/long-travel-streamed-world.png'});
   const streaming=await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');return{loaded:s.chunkViews.size,total:Object.keys(s.state.world.chunks).length,cache:s.state.world.stream.cache.size,chunk:s.activeChunk};});expect(streaming.total).toBe(9);expect(streaming.loaded).toBeLessThanOrEqual(25);expect(streaming.loaded).toBeGreaterThan(0);expect(streaming.cache).toBeLessThanOrEqual(18);
 });
@@ -111,33 +160,38 @@ test('complete trees and clean foliage survive chunk transitions',async({page})=
   });
   for(const tile of foliage)expect(tile.treeCapPixels,`${tile.name} includes a fragment of the neighbouring tree`).toBe(0);
 
-  const position=async(destination:'forest-wall'|'landmark'|'seam-left'|'seam-right')=>{
-    await page.evaluate(wanted=>{
+  const landmark=ancientTree(1337),woodland=forestRegions(1337).get('old-woodland')!;
+  const position=async(destination:'woodland'|'landmark'|'seam-left'|'seam-right')=>{
+    await page.evaluate(({wanted,landmark,woodland})=>{
       const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),map=s.state.world;
-      const chunk=Object.values(map.chunks).filter((c:any)=>c.motif==='forest-wall').sort((a:any,b:any)=>Math.hypot(a.cx-8,a.cy-8)-Math.hypot(b.cx-8,b.cy-8))[0] as any;
-      const landmark=map.landmarks.find((l:any)=>l.id==='ancient-tree');
-      if(wanted==='seam-left'){const tree=map.decorations.find((d:any)=>d.id==='tree');(window as any).__TREE_SEAM_POINT__={x:Math.round(tree.x/512)*512,y:tree.y};}
+      if(wanted==='seam-left'){
+        const tree=map.decorations.find((d:any)=>d.id==='tree');
+        const pageSize=16*map.terrain.tileSize;
+        (window as any).__TREE_SEAM_POINT__={x:Math.round(tree.x/pageSize)*pageSize,y:tree.y};
+      }
       const seam=(window as any).__TREE_SEAM_POINT__;
-      const x=wanted==='landmark'?landmark.x:wanted.startsWith('seam')?seam.x+(wanted==='seam-left'?-4:4):(chunk.cx+.5)*map.chunkSize;
-      const y=wanted==='landmark'?landmark.y-50:wanted.startsWith('seam')?seam.y:(chunk.cy+.5)*map.chunkSize;
+      const x=wanted==='landmark'?landmark.x:wanted.startsWith('seam')?seam.x+(wanted==='seam-left'?-4:4):woodland.x;
+      const y=wanted==='landmark'?landmark.y-50:wanted.startsWith('seam')?seam.y:woodland.y;
       s.overlay??=s.add.container(0,0);s.state.enemies=[];s.state.projectiles=[];s.syncViews(1);
       s.state.player.x=x;s.state.player.y=y;s.previousPlayer={x,y};
       s.applyPokemonAnimation(s.player,s.playerAnimation,s.state.pokemonId,'south',0,{x,y});
       s.playerShadow.setPosition(x,y+2);s.cameras.main.stopFollow();s.cameras.main.centerOn(x,y);s.syncWorldChunks(true);
-    },destination);
+    },{wanted:destination,landmark,woodland});
     await page.waitForTimeout(100);
   };
-  await position('forest-wall');
-  await page.screenshot({path:'test-results/screenshots/trees-forest-wall.png'});
+  await position('woodland');
+  await page.screenshot({path:'test-results/screenshots/trees-old-woodland.png'});
   await position('landmark');
   const layering=await page.evaluate(()=>{
     const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
     const images=[...s.chunkViews.values()].flat() as any[];
-    const trees=images.filter(image=>image.getData?.('forestTree'));
-    const ground=images.filter(image=>['viridian-frlg/tall_grass','viridian-frlg/grass_flowers'].includes(image.texture?.key));
-    return{groundCount:ground.length,belowTrees:ground.every(image=>trees.every(tree=>image.depth<tree.depth))};
+    const trees=images.filter(image=>image.getData?.('landmarkArt')?.startsWith('ancient-tree:')&&image.texture?.key==='viridian-frlg/tree_cluster');
+    const ground=images.filter(image=>image.getData?.('groundPage'));
+    // Local object depth can be negative. Compare display layers across the terrain/world boundary.
+    return {trees:trees.length,groundCount:ground.length,belowTrees:ground.every(image=>image.displayList===s.groundLayer)&&
+      trees.every(tree=>tree.displayList===s.worldLayer)&&s.groundLayer.depth<s.worldLayer.depth};
   });
-  expect(layering.groundCount).toBeGreaterThan(0);expect(layering.belowTrees).toBe(true);
+  expect(layering.trees).toBeGreaterThan(0);expect(layering.groundCount).toBeGreaterThan(0);expect(layering.belowTrees).toBe(true);
   await page.screenshot({path:'test-results/screenshots/trees-landmark.png'});
   await position('seam-left');
   await page.evaluate(()=>{
@@ -165,14 +219,20 @@ test('streamed forest survey covers authored props and distant wilderness with b
     const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),map=s.state.world,errors:string[]=[],seen=new Set<string>();
     s.overlay=s.add.container(0,0);s.cameras.main.stopFollow();
     let visited=0;
-    const destinations=[...map.features.camps,...map.features.ponds.slice(0,3),...map.decorations.filter((d:any)=>['tree','landRock','waterRock','bush','sapling'].includes(d.id)).slice(0,20),{x:-24000,y:-24000},{x:32000,y:32000}];
+    const props=['tree','landRock','bush','sapling','reeds'];
+    const destinations=[...map.features.camps,...props.map(id=>map.decorations.find((d:any)=>d.id===id)),
+      ...map.decorations.filter((d:any)=>props.includes(d.id)).slice(0,20),{x:-24000,y:-24000},{x:32000,y:32000}];
     for(const {x,y} of destinations){
       Object.assign(s.state.player,{x,y});syncWorldChunks(map,x,y);
       s.cameras.main.centerOn(x,y);s.syncWorldChunks(true);visited++;
       if(!s.chunkViews.size)errors.push('missing render pages');
       if(Object.keys(map.chunks).length!==9||map.stream.cache.size>18||s.chunkViews.size>25)errors.push('unbounded residency');
       for(const objects of s.chunkViews.values())for(const image of objects){
-        if(image.type==='Image'&&!image.texture.key.startsWith('viridian-frlg/')&&!image.texture.key.startsWith('viridian-original/')&&image.texture.key!=='viridian-grass-opaque-blades')errors.push(`legacy texture ${image.texture?.key}`);
+        if(image.type==='Image'){
+          const key=image.texture.key;
+          const canopy=key.startsWith('forest-canopy-field:')&&image.getData('canopyPage')&&image.displayList===s.canopyRenderer.layer;
+          if(!key.startsWith('viridian-frlg/')&&!key.startsWith('viridian-original/')&&!canopy)errors.push(`unrecognized texture ${key}`);
+        }
         if(image.getData?.('mapProp')||image.getData?.('forestTree')||image.getData?.('grass')){
           seen.add(image.getData('mapProp')??(image.getData('grass')?'grass':'ancient-tree'));
           const b=image.getBounds();
@@ -184,17 +244,16 @@ test('streamed forest survey covers authored props and distant wilderness with b
     return{visited,errors:[...new Set(errors)],seen:[...seen]};
   });
   expect(survey.visited).toBeGreaterThanOrEqual(20);expect(survey.errors).toEqual([]);
-  for(const kind of ['tree','landRock','waterRock','tent','bush','sapling'])expect(survey.seen).toContain(kind);
-  for(const destination of ['pond','rocky','forest-wall','corridor','tall-grass','northwest','northeast','southwest','southeast']){
-    await page.evaluate(async(wanted)=>{
-      const {motifForChunk}=await import('/src/worldgen.ts');
-      const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),map=s.state.world;
-      const corners:Record<string,[number,number]>={northwest:[-16000,-16000],northeast:[16000,-16000],southwest:[-16000,16000],southeast:[16000,16000]};
-      let chunk:{cx:number;cy:number}|undefined;for(let cy=-5;cy<5&&!chunk;cy++)for(let cx=-5;cx<5;cx++)if(motifForChunk(map.seed,cx,cy)===wanted){chunk={cx,cy};break;}
-      const [x,y]=corners[wanted]??[(chunk!.cx+.25)*map.chunkSize,(chunk!.cy+.25)*map.chunkSize];
-      Object.assign(s.state.player,{x,y});
-      s.cameras.main.centerOn(x,y);s.syncWorldChunks(true);
-    },destination);
+  for(const kind of ['tree','landRock','reeds','tent','bush','sapling'])expect(survey.seen).toContain(kind);
+  const destinations=forestRegions(1337);
+  for(const [name,x,y] of [['northwest',-16000,-16000],['northeast',16000,-16000],['southwest',-16000,16000],['southeast',16000,16000]] as const){
+    destinations.set(name,{x,y});
+  }
+  for(const [destination,point] of destinations){
+    await page.evaluate(({x,y})=>{
+      const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');
+      Object.assign(s.state.player,{x,y});s.cameras.main.centerOn(x,y);s.syncWorldChunks(true);
+    },point);
     await page.waitForTimeout(60);await page.screenshot({path:`test-results/screenshots/map-pass-${destination}.png`});
   }
 });
@@ -304,10 +363,10 @@ test('foreground grass preserves complete player and NPC bodies in every directi
       }
       results.push({species,facing,masked:!!sprite.mask,cropped:sprite.isCropped,alpha:sprite.alpha,coverage:sprite.getData('grassCoverage'),visibleLegPixels});
     }
-    return{results,layers:[...s.grassViews.values()].map((v:any)=>({alpha:v.front.alpha,opaque:v.blades.alpha,back:v.back.depth,front:v.front.depth,blades:v.blades.depth}))};
+    return{results,layers:[...s.grassViews.values()].map((v:any)=>({alpha:v.front.alpha,opaque:v.blades.alpha,backLayer:v.back.displayList.depth,frontLayer:v.front.displayList.depth,bladesLayer:v.blades.displayList.depth,front:v.front.depth,blades:v.blades.depth}))};
   });
   expect(audit.results).toHaveLength(16);
   for(const result of audit.results){expect(result.masked,`${result.species} ${result.facing}`).toBe(false);expect(result.cropped).toBe(false);expect(result.alpha).toBe(1);expect(result.coverage).toBe(1);expect(result.visibleLegPixels).toBeGreaterThan(0);}
-  for(const layer of audit.layers){expect(layer.alpha).toBeCloseTo(.58);expect(layer.opaque).toBe(1);expect(layer.front).toBeGreaterThan(layer.back);expect(layer.blades).toBeGreaterThan(layer.front);}
+  for(const layer of audit.layers){expect(layer.alpha).toBeCloseTo(.58);expect(layer.opaque).toBe(1);expect(layer.frontLayer).toBeGreaterThan(layer.backLayer);expect(layer.bladesLayer).toBe(layer.frontLayer);expect(layer.blades).toBeGreaterThan(layer.front);}
   await page.screenshot({path:'test-results/screenshots/grass-translucent-player-npc.png'});
 });
