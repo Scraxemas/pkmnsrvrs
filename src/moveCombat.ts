@@ -1,5 +1,6 @@
 import {MOVES,MoveDef,POKEMON} from './content';
 import {KANTO_COMBAT_PROFILES,METRONOME_POOL} from './data/kantoMoves';
+import {NATIONAL_COMBAT_PROFILES} from './national/moves';
 import type {AttackEvent,Entity,MoveSlot,SimState,Status} from './simulation';
 import {ItemModifiers} from './items';
 import {moveDamage,restoreHp,staggerEnemy,successfulMove} from './itemCombat';
@@ -12,11 +13,18 @@ import {isPlayerProjectileMove,launchPlayerProjectiles,type PlayerProjectile} fr
 
 export type CombatPattern='single'|'line'|'radial'|'multishot'|'homing'|'explosion'|'cyclone'|'columns'|'charge'|'drain'|'cloud'|'beam'|'support'|'chain'|'cone';
 export type EnemyDebuffKind=Status['kind'];
-export interface MoveCombatProfile {pattern:CombatPattern;effect?:EnemyDebuffKind;duration?:number;targets?:number;radius?:number;healRatio?:number;healFlat?:number;poisonBonus?:number;sizeBonus?:number;recoil?:number;chargeSeconds?:number;recoverySeconds?:number;support?:BuffKind;strength?:number;terrain?:'poison'|'grass'|'roots'|'petals'|'hazard'|'storm';strikes?:number;advance?:number;}
+export interface MoveCombatProfile {
+ pattern:CombatPattern;effect?:EnemyDebuffKind;duration?:number;targets?:number;radius?:number;
+ healRatio?:number;healFlat?:number;poisonBonus?:number;sizeBonus?:number;recoil?:number;
+ chargeSeconds?:number;recoverySeconds?:number;support?:BuffKind;strength?:number;
+ terrain?:'poison'|'grass'|'roots'|'petals'|'hazard'|'storm';strikes?:number;advance?:number;
+ cleanse?:boolean;clearShots?:boolean;call?:'foe'|'equipped';desperation?:boolean;attractXp?:boolean;
+}
 
 /** Composable mechanics, independent of species/learnsets and of the visual registry. */
 export const MOVE_COMBAT_PROFILES:Readonly<Record<string,MoveCombatProfile>>={
  ...KANTO_COMBAT_PROFILES,
+ ...NATIONAL_COMBAT_PROFILES,
  vineWhip:{pattern:'line',radius:24},powerWhip:{pattern:'line',targets:3,radius:34,healFlat:1},
  magicalLeaf:{pattern:'homing',targets:3},leafStorm:{pattern:'cyclone',targets:20,recoverySeconds:2},
  bulletSeed:{pattern:'multishot',targets:3,strikes:3},seedBomb:{pattern:'explosion',radius:56,targets:12},
@@ -132,11 +140,14 @@ function resolveProfileHits(state:SimState,slot:MoveSlot,move:MoveDef,profile:Mo
    const hit=moveDamage(state,damageMove,target,slot.rank,mods),strikes=multishot&&profile.pattern==='multishot'?Math.max(profile.strikes??1,fx.count)/Math.max(1,targets.length):profile.pattern!=='multishot'?profile.strikes??1:1;
    const synergy=profile.poisonBonus&&poisoned(target)?profile.poisonBonus:1;
    const size=profile.sizeBonus?1+Math.min(profile.sizeBonus,target.boss?1:target.elite?.6:target.maxHp/2000):1;
-   const amount=Math.max(0,Math.round(hit.amount*Math.max(1,strikes)*damageScale*synergy*size));target.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,target,mods);
+   const desperation=profile.desperation?1+Math.max(0,1-state.hp/state.maxHp):1;
+   const amount=Math.max(0,Math.round(hit.amount*Math.max(1,strikes)*damageScale*synergy*size*desperation));target.hp-=amount;dealt+=amount;critical||=hit.critical;if(amount>0)staggerEnemy(state,target,mods);
   }
   const effect=profile.effect??move.status;
   if(effect){
-   const guaranteed=['toxic','weaken','sleep','exposed','worried','defenseBreak','rooted'].includes(effect);
+   // The original Kanto profiles guarantee selected effects. Additional moves carry
+   // their own on-hit odds in the rank data, including guaranteed status casts.
+   const guaranteed=NATIONAL_COMBAT_PROFILES[move.id]?fx.statusChance>=1:['toxic','weaken','sleep','exposed','worried','defenseBreak','rooted'].includes(effect);
    if(guaranteed||seededRoll(state)<fx.statusChance){
     const power=move.damageClass==='Status'&&move.power===0?(8+slot.rank*2)*(1+(mods.typeDamage[move.type]??0))*(1+mods.damage):moveDamage(state,{...move,damageClass:'Special'},target,slot.rank,mods,true).amount;
     const seconds=(profile.duration?profile.duration*fx.duration:fx.statusSeconds)*(1+mods.duration);
@@ -210,6 +221,19 @@ export function resolveLegacyProjectileImpact(state:SimState,p:PlayerProjectile,
 /** Called only by a real ready activation, never by the visual renderer. */
 export function activateProfileMove(state:SimState,slot:MoveSlot,move:MoveDef,mods:ItemModifiers,releasing=false,aim?:{x:number;y:number},copiedBy?:string):AttackEvent|undefined{
  const profile=MOVE_COMBAT_PROFILES[move.id];if(!profile)return;
+ if(profile.call){
+  // Only copy direct attacks. This prevents cycles with Transform, Mimic and
+  // other caller moves, even with a support-only custom loadout.
+  const nearest=state.enemies.filter(e=>e.hp>0).sort((a,b)=>distance(a,state.player)-distance(b,state.player)||a.id-b.id)[0];
+  if(!nearest)return;
+  const candidate=profile.call==='foe'?POKEMON[nearest.species]?.startingMove:
+   state.moveSlots.find(s=>MOVES[s.id]?.damageClass!=='Status')?.id;
+  const selected=candidate?MOVES[candidate]:undefined;
+  const attack=selected&&selected.damageClass!=='Status'?selected:MOVES.tackle;
+  const proxy:MoveSlot={...slot,id:attack.id};
+  if(MOVE_COMBAT_PROFILES[attack.id])return activateProfileMove(state,proxy,attack,mods,false,aim,move.id);
+  return activate(state,proxy,attack,mods);
+ }
  if(move.id==='metronome'||move.id==='transform'){
   // Both call another registered move at this slot's rank. The choice uses the simulation RNG, so replays match.
   const nearest=state.enemies.filter(enemy=>enemy.hp>0).sort((a,b)=>distance(a,state.player)-distance(b,state.player)||a.id-b.id)[0];
@@ -223,12 +247,22 @@ export function activateProfileMove(state:SimState,slot:MoveSlot,move:MoveDef,mo
  const origin={x:state.player.x,y:state.player.y};
  const fx=moveRankStats(move,slot.rank),range=fx.rangeUnits*state.rangeBonus*(1+(state.masteries.expansion??0)*.12);
  const targets=targetsFor(state,profile,move,slot.rank,range,mods,aim);
- if(profile.pattern!=='support'&&!targets.length){if(releasing&&aim){const event=eventFor(state,slot,move,range,[]);event.tx=aim.x;event.ty=aim.y;event.animationEligible=false;return event;}return;}
+ if(profile.pattern!=='support'&&!targets.length){
+  if(releasing&&aim){const event=eventFor(state,slot,move,range,[]);event.tx=aim.x;event.ty=aim.y;event.animationEligible=false;return event;}
+  if(!profile.clearShots||!state.projectiles.some(shot=>distance(state.player,shot)<=range))return;
+ }
  if(profile.chargeSeconds&&!releasing){
   if(state.combatRuntime.charges.some(charge=>charge.moveId===move.id&&charge.copiedBy===copiedBy))return;
   if(state.combatRuntime.charges.length>=5)return;
   const target=targets[0];state.combatRuntime.charges.push({moveId:move.id,rank:slot.rank,fireAt:state.time+profile.chargeSeconds*(1-buffStrength(state,'sunlight')),tx:target.x,ty:target.y,signature:!!slot.starter,copiedBy});
   const event=eventFor(state,slot,move,range,targets,0,'charge');event.hits=[];event.animationEligible=true;return event;
+ }
+ if(profile.clearShots)state.projectiles=state.projectiles.filter(shot=>distance(state.player,shot)>range);
+ if(profile.cleanse)state.playerStatuses=[];
+ if(profile.attractXp)for(const pickup of state.pickups){
+  if(pickup.kind==='xp'&&!pickup.attracted&&distance(state.player,pickup)<=range){
+   pickup.attracted=true;pickup.attractionSpeed=30;pickup.attractedAt=state.time;
+  }
  }
  if(profile.support)grantMoveBuff(state,profile.support,move.id,(profile.strength??.1)+slot.rank*.015,(profile.duration??3)*fx.duration);
  if(profile.terrain)createTerrain(state,slot,move,profile,range,mods);

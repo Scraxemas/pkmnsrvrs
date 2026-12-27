@@ -25,13 +25,19 @@ export function hasLineageConflict(state:Pick<SimState,'pokemonId'|'moveSlots'>,
 export function moveUnlockRequirements(id:string,species:string){
   return [...new Set([id,...moveAncestors(id,species)].map(move=>MOVE_UNLOCKS[move]?.tm).filter((tm):tm is string=>!!tm))];
 }
-export function hasMoveUnlock(state:Pick<SimState,'pokemonId'|'discoveredTms'>,id:string){
+export function hasMoveUnlock(state:Pick<SimState,'pokemonId'|'discoveredTms'>&Partial<Pick<SimState,'pokemon'>>,id:string){
+  if(state.pokemon?.national)return Object.hasOwn(MOVES,id);
   const rule=MOVE_UNLOCKS[id];
   // A species restriction only binds the family it was written for (Venusaur within the Bulbasaur line).
   const bound=!!rule?.species&&rule.species.some(member=>kantoFamilyOf(member)===kantoFamilyOf(state.pokemonId)||BULBASAUR_FAMILY.includes(member as typeof BULBASAUR_FAMILY[number])&&BULBASAUR_FAMILY.includes(state.pokemonId as typeof BULBASAUR_FAMILY[number]));
   return(!bound||rule!.species!.includes(state.pokemonId))&&moveUnlockRequirements(id,state.pokemonId).every(tm=>(state.discoveredTms??[]).includes(tm));
 }
 export function canLearnMove(state:SimState,id:string){
+  if(state.pokemon.national){
+    if(!MOVES[id]||!state.pokemon.learnset.includes(id))return false;
+    const current=state.moveSlots.find(slot=>slot.id===id);
+    return current?current.rank<5:state.moveSlots.length<moveCapacity(state.pokemon,state.level);
+  }
   if(!MOVES[id]||!hasMoveUnlock(state,id)||hasLineageConflict(state,id))return false;
   const equipped=state.moveSlots.find(slot=>slot.id===id);if(equipped)return equipped.rank<5;
   if(!state.pokemon.learnset.includes(id))return false;

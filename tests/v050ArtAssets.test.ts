@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {MOVES} from '../src/content';
+import {CAMPAIGN_MOVES as MOVES} from '../src/content';
 import {VFX_ASSETS} from '../src/data/vfxAssets';
 import {NATIVE_ACTIONS} from '../src/data/nativeActions';
 import {decodeRgba} from './helpers/png';

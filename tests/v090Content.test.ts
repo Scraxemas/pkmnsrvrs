@@ -1,4 +1,5 @@
 import {describe,expect,it} from 'vitest';
+import {MOVE_ASSETS} from '../src/moveAssets';
 import {existsSync} from 'node:fs';
 import {ENEMIES,MOVES,POKEMON,SPRITE_FRAMES,TYPES,VIRIDIAN_BOSS} from '../src/content';
 import {KANTO_SPECIES} from '../src/data/kantoSpecies';
@@ -81,7 +82,7 @@ describe('v0.9.0 shared move registry',()=>{
    const move=KANTO_MOVES[id];expect(move.ranks).toHaveLength(5);expect(move.cooldown).toBeGreaterThan(0);expect(move.range).toBeGreaterThan(0);expect(move.description.length).toBeGreaterThan(12);
    if(move.damageClass!=='Status')expect(move.power,id).toBeGreaterThan(0);
   }
-  for(const id of Object.keys(MOVES))expect(existsSync(`public/assets/moves/${id}.png`),`${id} icon`).toBe(true);
+  for(const id of Object.keys(MOVES))expect(existsSync(`public/${MOVE_ASSETS[id].path}`),`${id} icon`).toBe(true);
   expect(METRONOME_POOL.length).toBeGreaterThan(80);
  });
  it('resolves every family reference: signatures, pools, gains, chains and fusions',()=>{

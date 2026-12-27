@@ -1,5 +1,6 @@
 import {test,expect,Page} from '@playwright/test';
 import {mkdirSync,writeFileSync} from 'node:fs';
+import {loadMoveGallery} from './helpers/moveGallery';
 const folder='test-results/v041-visual';
 async function boot(page:Page,pokemon='charmander'){
   await page.setViewportSize({width:1280,height:720});await page.goto('/?seed=1337');await page.waitForFunction(()=>(window as any).__POKEMON_SURVIVORS__);
@@ -49,8 +50,9 @@ test('duplicate move investment is refunded as selectable move rewards without u
   }await page.waitForFunction(()=>!(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').overlay);expect(await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.getScene('game').state.moveUpgradeCredits)).toBe(0);
 });
 
+
 test('compact cards fit all moves, forty items, vitamins and mastery without text overlap or clipping',async({page})=>{
-  await boot(page);const diagnostics=await page.evaluate(async()=>{
+  await boot(page);await loadMoveGallery(page);const diagnostics=await page.evaluate(async()=>{
     const contentPath='/src/content.ts',content=await import(contentPath),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),g=s.game;
     s.state.enemies=[];s.cancelChoices();g.scene.pause('game');const options=[...Object.keys(content.MOVES).map(id=>({kind:'move',id,label:id})),...Object.keys(content.ITEMS).map(id=>({kind:'item',id,label:id})),...Object.keys(s.state.vitamins).map(id=>({kind:'vitamin',id,label:id})),...['overcharge','multicast','expansion','sustain','efficiency'].map(id=>({kind:'mastery',id,label:id}))];
     g.scene.start('upgrade',{title:'CARD CONTENT AUDIT',state:s.state,options,onSelect:()=>{}});await new Promise<void>(r=>requestAnimationFrame(()=>r()));const u=g.scene.getScene('upgrade'),results=[];

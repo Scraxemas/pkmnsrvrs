@@ -16,7 +16,13 @@ import {UpgradeScene} from './upgradeScene';
 import {RunResultsScene} from './ui/runResultsScene';
 import {RunControls} from './ui/runControls';
 import {earnedBadges} from './data/kantoRewards';
-import {beginSaveRun,endSaveRun,isFastMode, discover, discoverTm, loadSave, recordEvolution, recordForestDiscoveries,recordStageDiscovery, recordRun, recordSessionEvents } from './save';
+import {nationalPartner} from './national/roster';
+import {CAMPAIGN_MOVES} from './content';
+import {COURSES,TRIAL_SECONDS,type TrialCourse,type TrialEntry} from './trials/data';
+import {startTrial,scheduleTrial,stepTrial,type TrialState} from './trials/game';
+import {TrialVisuals} from './trials/visuals';
+import {stageScaleAt} from './stages/bossKits';
+import {recordTrialScore,beginSaveRun,endSaveRun,isFastMode, discover, discoverTm, loadSave, recordEvolution, recordForestDiscoveries,recordStageDiscovery, recordRun, recordSessionEvents } from './save';
 import {adjacencyMask,TERRAIN,terrainAt} from './terrain';
 import {PokemonAnimationController} from './animationState';
 import {encounterPhaseAt} from './encounters';
@@ -37,7 +43,7 @@ import {enemyShotArt,enemyShotTexture} from './enemyProjectileArt';
 import {forestResearchHud} from './forestResearch';
 import {playGameCue,installGameAudioUnlock} from './gameAudio';
 import {fusionForResult} from './data/moveFusions';
-import {MenuScene,PokemonScene,StageScene,DexScene,ResearchScene,SettingsScene,stopFrontendScenes} from './menuScenes';
+import {MenuScene,PokemonScene,NationalScene,FreePlayScene,TrialScene,StageScene,DexScene,ResearchScene,SettingsScene,stopFrontendScenes} from './menuScenes';
 import {motionReduced,PlayerSettings} from './preferences';
 import {preloadItemArt} from './itemAssets';
 import {hasMoveArt,moveTexture,preloadMoveArt} from './moveAssets';
@@ -49,7 +55,7 @@ import {MobileCombatHud} from './ui/mobileCombatHud';
 import {MoveHud} from './ui/moveHud';
 import {progressionNoticeText} from './upgrades';
 import {MoveVfxRenderer,preloadMoveVfx} from './moveVfx';
-import {nativeActionFor,nativeAnimationKey,nativeTexture,preloadNativeActions,registerNativeAnimations} from './nativeAnimation';
+import {nativeActionFor,nativeAnimationKey,nativeOrigin,nativeTexture,preloadNativeActions,registerNativeAnimations} from './nativeAnimation';
 import {TM_RESEARCH_REWARDS,tmLabel} from './data/moveUnlocks';
 import {PointerMovementController} from './pointerMovement';
 import {combineMovement,readGamepadMovement,type MovementVector} from './movementVector';
@@ -87,11 +93,29 @@ class GameScene extends Phaser.Scene {
  readonly fixedStep=1/30;readonly miniProgress=[5/30,8/30,11/30,15/30,19/30,23/30,27/30];
 
  constructor(){super('game')}
- init(d:{pokemon:string;fast?:boolean;seed?:number;stage?:string}){
+ trial?:{run:TrialState;course:TrialCourse;entry:TrialEntry;partner:string};
+ private trialVisuals?:TrialVisuals;
+ private nationalMoves?:string[];
+ init(d:{pokemon:string;fast?:boolean;seed?:number;stage?:string;trial?:TrialEntry;moves?:string[]}){
+  this.nationalMoves=d.moves;
+  const partner=d.moves?nationalPartner(d.pokemon,d.moves):POKEMON[d.pokemon]??POKEMON.bulbasaur;
+  this.trial=undefined;this.trialVisuals=undefined;
+  const course=COURSES.find(candidate=>candidate.id===d.trial?.course);
   const saved=beginSaveRun();
   this.events.once('shutdown',()=>endSaveRun());
-  this.runStartPokemon=[...saved.unlockedPokemon];this.knownDiscoveries=new Set(saved.discoveredLocations??[]);this.preferences=saved.settings;this.researchBase={...saved.research};this.fast=isFastMode();this.startBadges=earnedBadges(saved);this.nextCheckpoint=15;this.countedDefeats=0;this.debug=import.meta.env.DEV&&new URLSearchParams(location.search).has('debug');const seed=seedForRun(location.search,d.seed);this.stage=stageDef(d.stage??'');this.stageGround=undefined;this.introShown=false;
-  this.state=makeState(POKEMON[d.pokemon]??POKEMON.bulbasaur,seed,this.stage?buildStageMap(seed,this.stage.id,this.stage.theme,this.stage.layout):undefined,{discoveredTms:saved.discoveredTms});if(this.stage)enterStage(this.state,this.stage.id);this.duration=this.fast?90:this.stage?.duration??1800;if(this.state.stage)this.state.stage.duration=this.duration;this.ended=false;this.overlay=undefined;this.acc=0;this.nextSpawn=0;this.miniIndex=0;this.sessionDefeats={};this.sessionBalls=0;this.sessionUnlockedTms=[];this.expDisplay=0;this.expLevel=1;this.expFlash=0;this.inspectMove=0;this.inspectItem=0;
+  this.runStartPokemon=[...saved.unlockedPokemon];this.knownDiscoveries=new Set(saved.discoveredLocations??[]);this.preferences=saved.settings;this.researchBase={...saved.research};this.fast=isFastMode();this.startBadges=earnedBadges(saved);this.nextCheckpoint=15;this.countedDefeats=0;this.debug=import.meta.env.DEV&&new URLSearchParams(location.search).has('debug');const seed=seedForRun(location.search,d.trial?.seed??d.seed);this.stage=stageDef(course?.id??d.stage??'');this.stageGround=undefined;this.introShown=false;
+  this.state=makeState(partner,seed,this.stage?buildStageMap(seed,this.stage.id,this.stage.theme,this.stage.layout):undefined,{discoveredTms:partner.national?[]:saved.discoveredTms});if(this.stage)enterStage(this.state,this.stage.id);this.duration=this.fast?90:this.stage?.duration??1800;if(this.state.stage)this.state.stage.duration=this.duration;this.ended=false;this.overlay=undefined;this.acc=0;this.nextSpawn=0;this.miniIndex=0;this.sessionDefeats={};this.sessionBalls=0;this.sessionUnlockedTms=[];this.expDisplay=0;this.expLevel=1;this.expFlash=0;this.inspectMove=0;this.inspectItem=0;
+  if(d.moves){
+   this.state.moveSlots=d.moves.map((id,index)=>({id,rank:1,starter:index===0}));
+   this.state.moveHistory=[...d.moves];
+  }
+  if(course&&d.trial&&this.state.stage){
+   this.duration=TRIAL_SECONDS;
+   const scale=stageScaleAt(1,0);
+   this.state.stage={id:course.id,tier:1,duration:this.duration,queue:[],steps:0,hpScale:scale.hp,damageScale:scale.damage};
+   const run=startTrial(this.state,course,d.trial.perk);
+   this.trial={run,course,entry:d.trial,partner:d.pokemon};
+  }
   this.enemyViews.clear();this.enemyShadows.clear();this.enemyAnimations.clear();this.pickupViews.clear();this.projectileViews.clear();this.previousEnemies.clear();this.previousProjectiles.clear();this.chunkViews.clear();this.chunkRangeKey='';this.activeChunk={cx:Number.NaN,cy:Number.NaN};this.previousPlayer={x:this.state.player.x,y:this.state.player.y};
   this.grassViews.clear();this.grassBrush.clear();this.grassParticles.clear();this.grassBrushCount=0;
   this.previousPickups.clear();
@@ -109,7 +133,9 @@ class GameScene extends Phaser.Scene {
   if(import.meta.env.DEV)for(const id of DEV_TOOL_SPECIES){ids.add(id);partners.add(id);}
   const icons=new Set([...partners].flatMap(id=>[POKEMON[id].startingMove,...POKEMON[id].learnset]));
   for(const slot of this.state.moveSlots)icons.add(slot.id);
-  preloadMoveArt(this,import.meta.env.DEV?undefined:icons);
+  if(this.nationalMoves)for(const id of this.state.pokemon.learnset)icons.add(id);
+  if(import.meta.env.DEV)for(const id of Object.keys(CAMPAIGN_MOVES))icons.add(id);
+  preloadMoveArt(this,icons);
   preloadNativeActions(this,partners);
   for(const id of ids){
    const f=SPRITE_FRAMES[id];
@@ -130,7 +156,7 @@ class GameScene extends Phaser.Scene {
   this.cameras.main.centerOn(this.state.player.x,this.state.player.y);this.drawForest();
   // Prepare one likely next chunk between crossings, never the whole world.
   this.time.addEvent({delay:175,loop:true,callback:()=>prewarmWorldChunk(this.state.world,this.state.player.x,this.state.player.y)});
-  for(const id of Object.keys(SPRITE_FRAMES)){const f=SPRITE_FRAMES[id];if(!this.textures.exists(`${id}-sprite`))continue;for(const facing of FACINGS){const row=facingRow(facing),key=`${id}-walk-${facing}`;if(!this.anims.exists(key))this.anims.create({key,frames:this.anims.generateFrameNumbers(`${id}-sprite`,{start:row*f.frames,end:row*f.frames+f.frames-1}),frameRate:Math.max(6,Math.min(10,f.frames*1.5)),repeat:-1});}}
+  for(const id of Object.keys(SPRITE_FRAMES)){const f=SPRITE_FRAMES[id];if(f.portraitOnly||!this.textures.exists(`${id}-sprite`))continue;for(const facing of FACINGS){const row=facingRow(facing),key=`${id}-walk-${facing}`;if(!this.anims.exists(key))this.anims.create({key,frames:this.anims.generateFrameNumbers(`${id}-sprite`,{start:row*f.frames,end:row*f.frames+f.frames-1}),frameRate:Math.max(6,Math.min(10,f.frames*1.5)),repeat:-1});}}
   registerNativeAnimations(this);this.moveVfx=new MoveVfxRenderer(this,this.worldLayer);this.feedback=new CombatFeedback(this,this.worldLayer,this.effectsLayer);this.lastHurtAt=Number.NEGATIVE_INFINITY;this.evolveFlashUntil=Number.NEGATIVE_INFINITY;
   this.keys=this.input.keyboard!.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,ESC') as Record<string,Phaser.Input.Keyboard.Key>;
   const profile=renderProfile(this.state.pokemonId);this.playerAnimation=new PokemonAnimationController(this.state.pokemonId);
@@ -166,6 +192,7 @@ class GameScene extends Phaser.Scene {
    this.input.keyboard?.on('keydown',inspectKeyboard);
    this.events.once('shutdown',()=>this.input.keyboard?.off('keydown',inspectKeyboard));
    this.controls=new RunControls(this,{
+    trial:!!this.trial,practice:!!this.nationalMoves&&!this.trial,
     ready:()=>this.scene.isActive()&&!this.overlay&&!this.ended,
     dismissDetail:()=>{
      if(!this.moveHud.detailVisible&&!this.itemHud.detailVisible)return false;
@@ -174,7 +201,7 @@ class GameScene extends Phaser.Scene {
     pause:()=>{this.mobileHud.setVisible(false);this.scene.manager.pause(this);},
     checkpoint:()=>{if(!this.ended)this.checkpoint();},
     resume:()=>{this.mobileHud.setVisible(true);this.input.keyboard?.resetKeys();this.scene.manager.resume(this);},
-    leave:()=>{this.ended=true;this.scene.start('menu');},
+    leave:()=>{this.ended=true;if(this.trial)this.returnToTrials();else if(this.nationalMoves)this.returnToPractice();else this.scene.start('menu');},
     inspect:button=>{
      if(button===4){this.itemHud.hideDetail();this.moveHud.showDetail(this.inspectMove++%5);}
      else if(button===5){this.moveHud.hideDetail();this.itemHud.showDetail(this.inspectItem++%4);}
@@ -184,6 +211,7 @@ class GameScene extends Phaser.Scene {
   this.statusHud=this.add.text(layout.status.x+330,layout.status.y,'',{fontFamily:FONT,fontSize:'11px',color:'#cce8d5',backgroundColor:'#102019b8',padding:{x:7,y:5},wordWrap:{width:330}}).setOrigin(1,0).setName('combat-status-hud').setDepth(20000).setScrollFactor(0);
   if(import.meta.env.DEV)void import('./devMoveTools').then(({installMoveDevelopmentTools})=>installMoveDevelopmentTools(this));
   spawnOpening(this.state,this.stage);this.renderHealthBars();
+  if(this.trial)this.trialVisuals=new TrialVisuals(this,this.trial.course);
   // This unregistered pointer is used only for hit testing at native event coordinates.
   this.controlPointer=new Phaser.Input.Pointer(this.input.manager,-1);
   this.pointerMovement=new PointerMovementController(this.game.canvas,{
@@ -195,16 +223,17 @@ class GameScene extends Phaser.Scene {
   this.events.once(Phaser.Scenes.Events.DESTROY,this.destroyMovement);
  }
  applyPokemonAnimation(sprite:Phaser.GameObjects.Sprite,controller:PokemonAnimationController,species:string,facing:Facing,speed:number,ground:Position,multiplier=1){
-  const f=SPRITE_FRAMES[species],profile=renderProfile(species);if(!f)return 0;controller.setSpecies(species);const decision=controller.update(this.state.time,facing,speed),row=facingRow(facing),walkKey=`${species}-walk-${facing}`,actionKind=decision.state==='hit'?'hurt':controller.actionKind,action=nativeActionFor(species,decision.state,actionKind);
+  const f=SPRITE_FRAMES[species],profile=renderProfile(species);if(!f)return 0;controller.setSpecies(species);const decision=controller.update(this.state.time,facing,speed),row=f.portraitOnly?0:facingRow(facing),walkKey=`${species}-walk-${facing}`,actionKind=decision.state==='hit'?'hurt':controller.actionKind,action=nativeActionFor(species,decision.state,actionKind);
   if(action&&sprite===this.player){
    const actionFacing=decision.state==='attack'?controller.actionFacing:facing,key=nativeAnimationKey(species,actionKind,actionFacing);
    if(sprite.texture.key!==nativeTexture(species,actionKind)||sprite.anims.currentAnim?.key!==key||(decision.state==='attack'&&sprite.getData('nativeActionStartedAt')!==controller.startedAt)){sprite.play(key);sprite.setData('nativeActionStarts',(sprite.getData('nativeActionStarts')??0)+1).setData('nativeActionStartedAt',controller.startedAt);}
-   sprite.setOrigin(action.anchorX/action.frameWidth,action.anchorY/action.frameHeight).setScale(profile.scale*multiplier).setPosition(ground.x,ground.y+profile.elevation).setDepth(ground.y+20).setData('nativeAction',action.action).setData('nativeActionKind',actionKind);
+   const origin=nativeOrigin(action,Number(sprite.frame.name));
+   sprite.setOrigin(origin.x,origin.y).setScale(profile.scale*multiplier).setPosition(ground.x,ground.y+profile.elevation).setDepth(ground.y+20).setData('nativeAction',action.action).setData('nativeActionKind',actionKind);
    this.applyGrassOcclusion(sprite,species,ground);return profile.elevation;
   }
   if(sprite.texture.key!==`${species}-sprite`){sprite.anims.stop();sprite.setTexture(`${species}-sprite`,row*f.frames);}
   sprite.setData('nativeAction',null).setData('nativeActionKind',null);
-  if(decision.moving&&decision.state!=='stun'&&decision.state!=='evolution'&&decision.state!=='defeat'){
+  if(!f.portraitOnly&&decision.moving&&decision.state!=='stun'&&decision.state!=='evolution'&&decision.state!=='defeat'){
    if(sprite.anims.currentAnim?.key!==walkKey||!sprite.anims.isPlaying){const progress=sprite.anims.isPlaying?sprite.anims.getProgress():0;sprite.play(walkKey,true);if(progress>0)sprite.anims.setProgress(progress);}
   }else if(sprite.anims.isPlaying||Number(sprite.frame.name)!==row*f.frames){sprite.anims.stop();sprite.setFrame(row*f.frames);}
   sprite.setOrigin(.5,1).setScale(profile.scale*multiplier);const frame=Number(sprite.frame.name)||0,offset=frameGroundOffset(species,frame)*profile.scale*multiplier+profile.elevation;
@@ -406,6 +435,10 @@ class GameScene extends Phaser.Scene {
   this.moveHud.update(this.state);
   const summary='LV '+this.state.level+'  ·  KO '+this.state.defeated;
   if(this.hud.text!==summary)this.hud.setText(summary);
+  if(this.trial){
+   this.timerText.setVisible(false);this.researchHud.setVisible(false);this.objectiveHud.setVisible(false);
+   return;
+  }
   const timer=formatSurvivalTimer(Math.min(this.state.time,this.duration));
   if(this.timerText.text!==timer)this.timerText.setText(timer);
   const warning=this.state.time>=this.duration-60&&!this.state.bossSpawned;
@@ -414,7 +447,7 @@ class GameScene extends Phaser.Scene {
   const objective=forestObjectiveText(this.state.world,this.state.player,this.state.bossSpawned);
   if(this.objectiveHud.text!==objective)this.objectiveHud.setText(objective);
   this.objectiveHud.setVisible(!!objective);
-  const research=this.state.bossSpawned?'':forestResearchHud(this.researchBase,this.sessionDefeats,this.state.discoveredTms,1);
+  const research=this.nationalMoves||this.state.bossSpawned?'':forestResearchHud(this.researchBase,this.sessionDefeats,this.state.discoveredTms,1);
   if(this.researchHud.text!==research)this.researchHud.setText(research);
   this.researchHud.setVisible(!!research);
  }
@@ -435,7 +468,7 @@ class GameScene extends Phaser.Scene {
   if(!motionReduced(this.preferences))this.tweens.add({targets:notice,alpha:0,duration:220,delay:Math.max(0,duration-220)});
   this.time.delayedCall(duration,()=>{if(notice.active)notice.destroy();});
  }
- showEvolution(id:string){const p=POKEMON[id],profile=renderProfile(id);recordEvolution(id);playGameCue('evolution',this.preferences);this.evolveFlashUntil=this.state.time+.28;this.feedback.celebrate(this.state.player.x,this.state.player.y,0xffe9a1,this.state.time,{sparks:14,rings:3,reduced:motionReduced(this.preferences)});this.player.anims.stop();this.player.setTexture(`${id}-sprite`,0);this.playerAnimation.setSpecies(id);this.playerAnimation.trigger('evolution',this.state.time,1.8);this.playerShadow.setSize(profile.shadowWidth,profile.shadowHeight);this.portrait.setTexture(`${id}-portrait`);const text=this.add.text(W/2,H/2,`Congratulations!\nYour Pokémon evolved into ${p.name}!`,{fontFamily:FONT,fontSize:'30px',color:'#ffe26b',align:'center',stroke:'#102019',strokeThickness:3}).setName('evolution-notice').setOrigin(.5).setDepth(21000).setScrollFactor(0).setData('gameplayNotice',true).setVisible(!this.overlay);attachPixelFrame(this,text,{padX:30,padY:22,accent:0xffe26b});this.time.delayedCall(1800,()=>text.destroy());}
+ showEvolution(id:string){const p=POKEMON[id],profile=renderProfile(id);if(!this.trial&&!this.nationalMoves)recordEvolution(id);playGameCue('evolution',this.preferences);this.evolveFlashUntil=this.state.time+.28;this.feedback.celebrate(this.state.player.x,this.state.player.y,0xffe9a1,this.state.time,{sparks:14,rings:3,reduced:motionReduced(this.preferences)});this.player.anims.stop();this.player.setTexture(`${id}-sprite`,0);this.playerAnimation.setSpecies(id);this.playerAnimation.trigger('evolution',this.state.time,1.8);this.playerShadow.setSize(profile.shadowWidth,profile.shadowHeight);this.portrait.setTexture(`${id}-portrait`);const text=this.add.text(W/2,H/2,`Congratulations!\nYour Pokémon evolved into ${p.name}!`,{fontFamily:FONT,fontSize:'30px',color:'#ffe26b',align:'center',stroke:'#102019',strokeThickness:3}).setName('evolution-notice').setOrigin(.5).setDepth(21000).setScrollFactor(0).setData('gameplayNotice',true).setVisible(!this.overlay);attachPixelFrame(this,text,{padX:30,padY:22,accent:0xffe26b});this.time.delayedCall(1800,()=>text.destroy());}
  showReward(tier:1|2|3){playGameCue('reward',this.preferences);const options=rewardRoll(this.state,tier);this.showChoices(`${tier===3?'ULTRA':tier===2?'GREAT':'POKÉ'} BALL OPENED!`,options);}
  renderAttack(a:AttackEvent){
   this.moveVfx.emit(a,this.state.time,motionReduced(this.preferences));if(a.damage>=55||fusionForResult(a.moveId))playGameCue('major-attack',this.preferences);
@@ -451,6 +484,8 @@ class GameScene extends Phaser.Scene {
   ))this.checkpoint();
  }
  private checkpoint(){
+  if(this.nationalMoves)return;
+  if(this.trial)return;
   this.nextCheckpoint=this.state.time+15;
   if(!this.sessionBalls&&!Object.keys(this.sessionDefeats).length)return;
   const old=new Set(this.state.discoveredTms);
@@ -470,7 +505,7 @@ class GameScene extends Phaser.Scene {
  }
  syncViews(alpha:number){
   const reduced=motionReduced(this.preferences),alive=new Set<number>();for(const e of this.state.enemies){alive.add(e.id);let v=this.enemyViews.get(e.id),shadow=this.enemyShadows.get(e.id),controller=this.enemyAnimations.get(e.id);const multiplier=presentationScale(e),profile=renderProfile(e.species),position=interpolatePosition(this.previousEnemies.get(e.id),e,alpha);
-   if(!v){shadow=this.add.ellipse(position.x,position.y+profile.shadowOffsetY,profile.shadowWidth*multiplier,profile.shadowHeight*multiplier,0x08130d,.38).setVisible(RENDER_SETTINGS.entityShadows);v=this.add.sprite(position.x,position.y,`${e.species}-sprite`,0).setOrigin(.5,1);this.worldLayer.add([shadow,v]);controller=new PokemonAnimationController(e.species);this.enemyViews.set(e.id,v);this.enemyShadows.set(e.id,shadow);this.enemyAnimations.set(e.id,controller);discover(e.species);}
+   if(!v){shadow=this.add.ellipse(position.x,position.y+profile.shadowOffsetY,profile.shadowWidth*multiplier,profile.shadowHeight*multiplier,0x08130d,.38).setVisible(RENDER_SETTINGS.entityShadows);v=this.add.sprite(position.x,position.y,`${e.species}-sprite`,0).setOrigin(.5,1);this.worldLayer.add([shadow,v]);controller=new PokemonAnimationController(e.species);this.enemyViews.set(e.id,v);this.enemyShadows.set(e.id,shadow);this.enemyAnimations.set(e.id,controller);if(!this.trial&&!this.nationalMoves)discover(e.species);}
    const flashing=(v.getData('hitFlashUntil')??0)>this.state.time,reducedFlash=reduced;v.setAlpha(flashing&&reducedFlash?.6:1);shadow!.setPosition(position.x,position.y+profile.shadowOffsetY).setDepth(position.y-2);this.applyPokemonAnimation(v,controller!,e.species,e.facing,Math.hypot(e.vx,e.vy),position,multiplier);v.setTint((e.staggerUntil??0)>this.state.time?0xffd577:e.attackWindup>0?0xffe58a:e.statuses.some(s=>s.kind==='toxic')?0xa653c7:e.statuses.some(s=>s.kind==='poison')?0xc86fea:e.statuses.some(s=>s.kind==='burn')?0xff7651:e.statuses.some(s=>s.kind==='sleep')?0xa6bfe7:e.statuses.some(s=>s.kind==='defenseBreak'||s.kind==='exposed')?0xe7cb81:e.statuses.some(s=>s.kind==='weaken'||s.kind==='worried')?0xafd4a1:0xffffff);if(flashing&&!reducedFlash){v.setTintFill(0xffffff);v.setScale(v.scaleX*1.1,v.scaleY*.9);}
   }
   for(const [id,v] of this.enemyViews)if(!alive.has(id)){v.destroy();this.enemyShadows.get(id)?.destroy();this.enemyViews.delete(id);this.enemyShadows.delete(id);this.enemyAnimations.delete(id);}
@@ -493,6 +528,7 @@ class GameScene extends Phaser.Scene {
    this.knownDiscoveries.add(key);recordStageDiscovery(def.id,id);this.showEventBanner('DISCOVERED · '+(def.landmarkNames[id]??id),'#f1e9b1',2600,146);playGameCue('reward',this.preferences);this.feedback.celebrate(landmark.x,landmark.y,0xfff3c4,this.state.time,{reduced:motionReduced(this.preferences)});}
  }
  schedule(){
+  if(this.trial)return scheduleTrial(this.state,this.trial.run);
   if(this.stage)return this.scheduleStage(this.stage);
   const phase=encounterPhaseAt(this.state.time,this.duration);this.state.encounterPhase=phase.id;this.state.maxRangedEnemies=phase.maxRanged;this.state.maxEnemyProjectiles=phase.projectileCap;
   if(this.state.time>=this.nextSpawn&&this.state.enemies.length<phase.maxAlive){
@@ -506,12 +542,36 @@ class GameScene extends Phaser.Scene {
    this.previousPlayer={x:this.state.player.x,y:this.state.player.y};this.previousEnemies.clear();this.cameraTarget.setPosition(this.state.player.x,this.state.player.y);this.cameras.main.centerOn(this.state.player.x,this.state.player.y);this.syncWorldChunks(true);this.cameras.main.fadeIn(400,0,0,0);
   }
  }
+ private returnToPractice(){
+  this.scene.start('freePlay',{pokemon:this.state.pokemonId,moves:this.nationalMoves});
+ }
+ private returnToTrials(){
+  if(!this.trial)return;
+  const {entry,partner}=this.trial;
+  this.scene.start('trials',{pokemon:partner,moves:this.nationalMoves,course:entry.course,perk:entry.perk});
+ }
  finish(result:'victory'|'defeat'){
   if(this.ended)return;
   this.ended=true;playGameCue(result,this.preferences);this.cancelChoices(false);
   if(!this.scene.isPaused('game'))this.scene.manager.pause(this);
   // A completed forest run is a victory, not the player's defeat animation.
   if(result==='defeat')this.playerAnimation.trigger('defeat',this.state.time);
+  if(this.trial){
+   const {course,entry,run,partner}=this.trial;
+   const record=recordTrialScore(this.nationalMoves?'national:'+course.id:course.id,run.score);
+   this.scene.launch('results',{
+    result,stageName:course.name,level:this.state.level,defeated:this.state.defeated,time:this.state.time,seed:entry.seed,
+    trial:{course,run,record,perk:entry.perk,onRetry:()=>this.scene.restart({pokemon:partner,trial:entry,moves:this.nationalMoves})},
+    onReturn:()=>this.returnToTrials(),
+   });
+   return;
+  }
+  if(this.nationalMoves){
+   this.scene.launch('results',{result,stageName:this.stage?.name??'Viridian Forest',level:this.state.level,
+    defeated:this.state.defeated,time:this.state.time,seed:this.state.world.seed,
+    unlocks:['Free Play · Campaign records unchanged'],practice:true,onReturn:()=>this.returnToPractice()});
+   return;
+  }
   const prior=loadSave();
   this.checkpoint();
   const saved=recordRun({
@@ -531,15 +591,25 @@ class GameScene extends Phaser.Scene {
   if(this.overlay||this.ended)return;
   this.previousPlayer={x:this.state.player.x,y:this.state.player.y};this.previousEnemies=new Map(this.state.enemies.map(e=>[e.id,{x:e.x,y:e.y}]));this.previousProjectiles=new Map(this.state.projectiles.map(p=>[p.id,{x:p.x,y:p.y}]));this.previousPickups.clear();for(const p of this.state.pickups)this.previousPickups.set(p.id,{x:p.x,y:p.y});const previousHp=this.state.hp;
   const previousLevel=this.state.level;this.schedule();const events=tick(this.state,this.fixedStep,this.moveInput());
+  if(this.trial){
+   stepTrial(this.state,this.trial.run,events,this.fixedStep);
+   if(events.includes('trial-target'))playGameCue('reward',this.preferences);
+   if(events.includes('trial-phase'))playGameCue('fusion',this.preferences);
+   if(events.includes('trial-elite'))this.showEventBanner('ELITE INBOUND   +100 KO BONUS','#ffdf99',1600,152);
+   if(this.state.hp<=0||this.state.time>=this.duration){
+    this.finish(this.state.hp>0?'victory':'defeat');
+    return;
+   }
+  }
   // A body that leaves the simulation while on screen was defeated on this step (streaming only
   // retires enemies far outside the view). Its view still exists here, so the puff matches its size.
   if(this.previousEnemies.size>this.state.enemies.length||events.some(e=>e.startsWith('defeated:'))){const alive=new Set(this.state.enemies.map(e=>e.id)),view=this.cameras.main.worldView;for(const [id,position] of this.previousEnemies){if(alive.has(id)||!view.contains(position.x,position.y))continue;const body=this.enemyViews.get(id);this.feedback.defeat(position.x,position.y,Math.max(12,(body?.displayWidth??30)*.42),0xfff3c4,this.state.time,motionReduced(this.preferences));}}const fired=this.state.attacks.filter(attack=>attack.animationEligible),primary=fired.find(attack=>attack.signature)??fired[0];if(primary){const kind=MOVES[primary.moveId].damageClass==='Special'?'special':'physical',action=nativeActionFor(this.state.pokemonId,'attack',kind);this.playerAnimation.attack(this.state.time,kind,facingFromVector(primary.tx-primary.x,primary.ty-primary.y,this.state.player.facing),action?.durationSeconds??.24,!!primary.signature);}if(this.state.hp<previousHp){this.lastHurtAt=this.state.time;if(this.state.time-this.lastHitReaction>=.45&&this.playerAnimation.trigger('hit',this.state.time,nativeActionFor(this.state.pokemonId,'hit')?.durationSeconds??.12))this.lastHitReaction=this.state.time;if(this.preferences.screenShake&&!motionReduced(this.preferences))this.cameras.main.shake(80,.002);}
-  const discoveries=this.state.world.stream?.persistent.discoveries??[];if(discoveries.length!==this.forestDiscoveryCount){this.forestDiscoveryCount=discoveries.length;recordForestDiscoveries(discoveries);}
+  const discoveries=this.state.world.stream?.persistent.discoveries??[];if(discoveries.length!==this.forestDiscoveryCount){this.forestDiscoveryCount=discoveries.length;if(!this.nationalMoves)recordForestDiscoveries(discoveries);}
   this.pickupRenderer.onStep(this.state);for(const pickup of this.state.collectedPickups)this.feedback.collect(pickup.x,pickup.y,pickup.kind==='xp'?0xd4f8ff:pickup.kind==='ball'?0xffe9a0:0x9af5a8,this.state.time,pickup.kind!=='xp',motionReduced(this.preferences));for(const a of this.state.attacks){this.renderAttack(a);for(const id of a.hits)this.enemyAnimations.get(id)?.trigger('hit',this.state.time,.1);}
   this.moveVfx.syncProjectiles(this.state.playerProjectiles,1,this.state.time,motionReduced(this.preferences));
   for(const event of events)if(event.startsWith('evolution:'))this.showEvolution(event.split(':')[1]);this.showProgressionNotices();let earnedLevel=previousLevel;for(const e of events){if(e==='level-up'||e==='mastery-up'){playGameCue('level',this.preferences);this.feedback.celebrate(this.state.player.x,this.state.player.y,0x9fe8ff,this.state.time,{reduced:motionReduced(this.preferences)});this.queueLevelChoice(e==='mastery-up'?'mastery':'level',++earnedLevel);}else if(e.startsWith('ball-collected:')){this.sessionBalls++;this.showReward(Number(e.split(':')[1]) as 1|2|3);}else if(e.startsWith('defeated:')){const id=e.split(':')[1];this.sessionDefeats[id]=(this.sessionDefeats[id]??0)+1;}else if(e.startsWith('forest-discovery:tm-cache:')){
    const tm='sv:020'; // Trailblaze: a permanent optional wilderness discovery.
-   if(discoverTm(tm,undefined,'overworld')){
+   if(!this.nationalMoves&&!this.trial&&discoverTm(tm,undefined,'overworld')){
     if(!this.state.discoveredTms.includes(tm))this.state.discoveredTms.push(tm);
     if(!this.sessionUnlockedTms.includes(tm))this.sessionUnlockedTms.push(tm);
     this.showEventBanner('HIDDEN TM CACHE · '+tmLabel(tm),'#ffefb0',3300);playGameCue('tm',this.preferences);
@@ -552,10 +622,11 @@ class GameScene extends Phaser.Scene {
     this.showEventBanner('DISCOVERED · '+label,'#f1e9b1',2500,146);
    }
   }else if(e==='xp-collected')playGameCue('xp',this.preferences);else if(e==='boss-windup')playGameCue('boss-windup',this.preferences);else if(e==='boss-attack')playGameCue('boss-attack',this.preferences);else if(e.startsWith('boss-phase:')){const phase=Number(e.split(':')[1]);if(!this.stage)this.showEventBanner(phase===2?'BEEDRILL · POISON LANES':'BEEDRILL · HIVE SWARM','#ffafb7');playGameCue('boss-phase',this.preferences);}}
+  if(this.trial)return;
   // Commit research once before ending the run. The old flow finalized
   // victory mid-loop, then wrote the same pending defeats a second time here.
-  if(this.stage){this.checkStageLandmarks(this.stage);if(events.includes('boss-arrive'))this.announceBosses();else if(events.includes('boss-step-defeated')&&this.state.stage?.queue.length)this.showEventBanner('The next challenger steps forward...','#ffe0a0',2000);}
-  this.syncTmResearch();
+  if(this.stage){if(!this.nationalMoves)this.checkStageLandmarks(this.stage);if(events.includes('boss-arrive'))this.announceBosses();else if(events.includes('boss-step-defeated')&&this.state.stage?.queue.length)this.showEventBanner('The next challenger steps forward...','#ffe0a0',2000);}
+  if(!this.nationalMoves)this.syncTmResearch();
   if(events.includes('boss-defeated'))this.finish('victory');
   else if(this.state.hp<=0)this.finish('defeat');
  }
@@ -569,6 +640,7 @@ class GameScene extends Phaser.Scene {
   if(this.overlay||this.ended)return;this.acc+=Math.min(delta/1000,.1);while(this.acc>=this.fixedStep&&!this.overlay&&!this.ended){this.acc-=this.fixedStep;this.step();}if(this.overlay||this.ended)return;const alpha=interpolationAlpha(this.acc,this.fixedStep),profile=renderProfile(this.state.pokemonId);this.renderPlayer=interpolatePosition(this.previousPlayer,this.state.player,alpha);const playerOffset=this.applyPokemonAnimation(this.player,this.playerAnimation,this.state.pokemonId,this.state.player.facing,Math.hypot(this.state.player.vx,this.state.player.vy),this.renderPlayer);this.playerShadow.setPosition(this.renderPlayer.x,this.renderPlayer.y+profile.shadowOffsetY).setDepth(this.renderPlayer.y-2);
   // Presentation-only reactions: a white silhouette while evolving, a brief warm tint when hurt.
   if(this.state.time<this.evolveFlashUntil&&!motionReduced(this.preferences))this.player.setTintFill(0xffffff);else if(this.state.time-this.lastHurtAt<.12&&!motionReduced(this.preferences))this.player.setTint(0xff9c8c);else this.player.clearTint();this.cameraTarget.setPosition(this.renderPlayer.x,this.renderPlayer.y);this.syncViews(alpha);this.syncWorldChunks();this.drawDebug();this.renderHealthBars(0);
+  if(this.trial)this.trialVisuals?.update(this.state,this.trial.run,motionReduced(this.preferences));
   this.updateGrass();
   // Ambient life: an occasional glint on an unopened TM cache in view. Cosmetic and reduced-motion aware.
   const glintBeat=Math.floor(this.state.time/1.7);if(glintBeat!==this.lastGlintBeat){this.lastGlintBeat=glintBeat;if(!motionReduced(this.preferences)){const view=this.cameras.main.worldView;for(const site of this.state.world.landmarks)if(site.id.startsWith('tm-cache:')&&view.contains(site.x,site.y))this.feedback.glint(site.x+6,site.y-22,this.state.time);}}
@@ -581,7 +653,7 @@ installGameAudioUnlock(()=>loadSave().settings);
 document.fonts.load(`16px ${PRIMARY_FONT_FAMILY}`)
  .catch(error=>console.warn('Could not load the primary font; using monospace.',error))
  .then(()=>{
-  const game=new Phaser.Game({type:Phaser.AUTO,width:W,height:H,parent:'app',scene:[MenuScene,PokemonScene,StageScene,DexScene,ResearchScene,SettingsScene,GameScene,UpgradeScene,RunResultsScene],input:{activePointers:3},render:{pixelArt:true,antialias:false},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH}});
+  const game=new Phaser.Game({type:Phaser.AUTO,width:W,height:H,parent:'app',scene:[MenuScene,PokemonScene,NationalScene,FreePlayScene,TrialScene,StageScene,DexScene,ResearchScene,SettingsScene,GameScene,UpgradeScene,RunResultsScene],input:{activePointers:3},render:{pixelArt:true,antialias:false},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH}});
   (window as unknown as {__POKEMON_SURVIVORS__:Phaser.Game}).__POKEMON_SURVIVORS__=game;
   if(import.meta.env.DEV)void import('./devStageTools').then(({installStageDevelopmentTools})=>installStageDevelopmentTools(game));
  });

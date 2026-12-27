@@ -2,6 +2,7 @@ import {test,expect,Page} from '@playwright/test';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {loadMoveGallery} from './helpers/moveGallery';
 const folder='docs/qa/v043';
 
 async function boot(page:Page,viewport={width:1280,height:720}){
@@ -28,6 +29,7 @@ for(const viewport of [{width:1280,height:720},{width:1920,height:1080}]){
     page.on('response',response=>{if(response.url().includes('/assets/moves/')&&!response.ok())failures.push(`${response.status()} ${response.url()}`);});
     page.on('console',message=>{if(message.text().includes('[move-art]'))failures.push(message.text());});
     await boot(page,viewport);
+    await loadMoveGallery(page);
     const audit=await page.evaluate(async()=>{
       const path='/src/content.ts',content=await import(path),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),g=s.game;
       s.cancelChoices();g.scene.pause('game');

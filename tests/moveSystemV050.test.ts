@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {MOVES,POKEMON,TYPES} from '../src/content';
+import {CAMPAIGN_MOVES,MOVES,POKEMON,TYPES} from '../src/content';
 import {BULBASAUR_MOVE_CATALOG,BULBASAUR_FAMILY} from '../src/data/bulbasaurMoves';
 import {MOVE_CHAINS,ordinaryPredecessor} from '../src/data/moveChains';
 import {MOVE_FUSIONS} from '../src/data/moveFusions';
@@ -43,7 +43,7 @@ function memoryStorage(){
 describe('approved v0.5.0 family data',()=>{
  it('contains exactly the approved 43 unique family moves while retaining all existing global moves',()=>{
   expect([...BULBASAUR_MOVE_CATALOG].sort()).toEqual(expectedCatalog.sort());expect(new Set(BULBASAUR_MOVE_CATALOG).size).toBe(43);
-  /* v0.9.0 adds the shared Kanto library; the 52 pre-existing moves are exactly those not recorded in the v0.9.0 art manifest. */expect(Object.keys(MOVES).filter(id=>!v090Moves.has(id))).toHaveLength(52);
+  /* v0.9.0 adds the shared Kanto library; the 52 pre-existing moves are exactly those not recorded in the v0.9.0 art manifest. */expect(Object.keys(CAMPAIGN_MOVES).filter(id=>!v090Moves.has(id))).toHaveLength(52);
   for(const species of BULBASAUR_FAMILY)expect(new Set(POKEMON[species].learnset)).toEqual(new Set(expectedCatalog));
   for(const id of ['scratch','ember','dragonRage','metalClaw','dragonClaw','hydroPump','waterGun','bubble','rapidSpin'])expect(MOVES[id]).toBeDefined();
  });

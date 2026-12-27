@@ -13,13 +13,19 @@ import {arcadeButton} from './ui/arcadeButton';
 import {MenuBackgroundController} from './ui/menuBackgroundController';
 import {CharacterSelection,RosterFilter,RosterSort} from './ui/characterRoster';
 import {CharacterRosterView} from './ui/characterRosterView';
+import {nationalBoard} from './ui/nationalBoard';
+import {KANTO_CAMPAIGN} from './campaign/data';
+import {campaignArtwork} from './ui/campaignArt';
+import './ui/freePlay.css';
+import {trialBoard} from './ui/trialBoard';
+import {trialRotation,type TrialPerk} from './trials/data';
 import './menu.css';
 import './ui/titleMenu.css';
 import './ui/characterRoster.css';
 
 const buildLabel=()=>isFastMode()?FRONTEND_VERSION+' · TEST MODE · Separate save':FRONTEND_VERSION;
 
-export function stopFrontendScenes(scene:Phaser.Scene){for(const key of ['menu','pokemon','stage','dex','research','settings'])if(key!==scene.scene.key&&scene.scene.isActive(key))scene.scene.stop(key);}
+export function stopFrontendScenes(scene:Phaser.Scene){for(const key of ['menu','pokemon','national','freePlay','trials','stage','dex','research','settings'])if(key!==scene.scene.key&&scene.scene.isActive(key))scene.scene.stop(key);}
 
 abstract class FrontendScene extends Phaser.Scene {
   root!:HTMLElement;shell!:HTMLElement;content!:HTMLElement;footer!:HTMLElement;navigation?:MenuInput;
@@ -70,9 +76,12 @@ export class MenuScene extends FrontendScene {
     const secondary=element('div','title-secondary');secondary.append(arcadeButton('Pokédex',()=>this.scene.start('dex'),'pokedex'),arcadeButton('Research',()=>this.scene.start('research'),'research'));
     this.links.append(secondary,arcadeButton('Settings',()=>this.scene.start('settings'),'settings'));
     this.modes=element('section','mode-panel');this.modes.id='play-modes';this.modes.setAttribute('aria-label','Choose play mode');
-    this.single=arcadeButton('Single Player',()=>this.scene.start('pokemon'),'single');
+    this.single=arcadeButton('Single Player',()=>this.scene.start('pokemon',{trials:false}),'single');
     const multi=arcadeButton('Multiplayer',()=>{},'multi');multi.disabled=!PLAY_MODES.multiplayer.available;multi.dataset.targetPlayers=String(PLAY_MODES.multiplayer.targetMaxPlayers);multi.setAttribute('aria-label','Multiplayer — Coming soon');multi.querySelector('.arcade-button__label')!.append(element('span','coming-soon','COMING SOON'));
-    this.modes.append(this.single,multi,arcadeButton('Back',()=>this.setMode(false),'back'));area.append(this.links,this.modes);nav.append(area);stack.append(title,nav);stage.append(stack);this.content.append(stage);this.footer.append(element('span','title-build',buildLabel()));
+    const trials=arcadeButton('Field Trials',()=>this.scene.start('pokemon',{trials:true}),'trials');
+    const national=arcadeButton('National Dex',()=>this.scene.start('national',{}),'pokedex');
+    national.classList.add('arcade-button--national');
+    this.modes.append(this.single,trials,national,multi,arcadeButton('Back',()=>this.setMode(false),'back'));area.append(this.links,this.modes);nav.append(area);stack.append(title,nav);stage.append(stack);this.content.append(stage);this.footer.append(element('span','title-build',buildLabel()));
     this.animateBackground();
     this.navigation=new MenuInput(this.root,()=>{if(this.modeOpen)this.setMode(false);});this.setMode(initialMode);
   }
@@ -84,14 +93,70 @@ export class MenuScene extends FrontendScene {
 
 export class PokemonScene extends FrontendScene {
   selection=new CharacterSelection('local');roster?:CharacterRosterView;sort:RosterSort='dex';filter:RosterFilter='all';
+  private trials=false;
   constructor(){super('pokemon');}
-  init(data?:{pokemon?:string}){if(data?.pokemon&&POKEMON[data.pokemon])this.selection.preview(POKEMON[data.pokemon].dex);}
+  init(data?:{pokemon?:string;trials?:boolean}){this.trials=!!data?.trials;if(data?.pokemon&&POKEMON[data.pokemon])this.selection.preview(POKEMON[data.pokemon].dex);}
   create(){
-    this.mount('pokemon','Select Pokémon');this.selection.preview(this.selection.dex);
+    this.mount('pokemon',this.trials?'Field Trials · Select Pokémon':'Select Pokémon');this.selection.preview(this.selection.dex);
     const back=()=>this.scene.start('menu',{mode:true});
-    this.roster=new CharacterRosterView(this.root,this.content,this.footer,loadSave(),this.selection,this.sort,this.filter,back,id=>this.scene.start('stage',{pokemon:id}),(sort,filter)=>{this.sort=sort;this.filter=filter;});
+    this.roster=new CharacterRosterView(this.root,this.content,this.footer,loadSave(),this.selection,this.sort,this.filter,back,id=>this.scene.start(this.trials?'trials':'stage',{pokemon:id}),(sort,filter)=>{this.sort=sort;this.filter=filter;});
     this.navigation=new MenuInput(this.root,back,{focusOnHover:false,initialFocus:()=>{const tile=this.roster?.selectedTile();tile?.scrollIntoView({block:'nearest',inline:'nearest'});return tile;},move:direction=>this.roster?.move(direction)??false});
     this.animateBackground();this.events.once('shutdown',()=>this.roster?.destroy());
+  }
+}
+
+interface NationalConfig {pokemon:string;moves:string[];}
+export class NationalScene extends FrontendScene {
+  constructor(){super('national');}
+  create(data:Partial<NationalConfig>&{fromDex?:boolean}={}){
+    this.mount('national');
+    const board=nationalBoard(this.content,this.footer,{
+      pokemon:data.pokemon,moves:data.moves,
+      onBack:()=>data.fromDex?this.scene.start('dex'):this.scene.start('menu',{mode:true}),
+      onConfirm:(pokemon,moves)=>this.scene.start('trials',{pokemon,moves}),
+      onFreePlay:(pokemon,moves)=>this.scene.start('freePlay',{pokemon,moves}),
+    });
+    this.navigation=new MenuInput(this.root,board.back,{initialFocus:board.initialFocus,move:board.move,focusOnHover:false});
+  }
+}
+
+export class FreePlayScene extends FrontendScene {
+  constructor(){super('freePlay');}
+  create({pokemon,moves}:NationalConfig){
+    this.mount('freePlay');
+    const title=element('header','free-heading');
+    title.append(element('h1','','Free Play'),element('span','',POKEMON[pokemon].name+'  ·  Practice only. Campaign progress stays separate.'));
+    const list=element('section','free-destinations');
+    list.ariaLabel='Pick a destination';
+    for(const stage of KANTO_CAMPAIGN.nodes){
+      if(stage.implementation!=='ready')continue;
+      const button=actionButton(stage.name,()=>this.scene.start('game',{pokemon,moves,stage:stage.id==='viridian'?undefined:stage.id}),'free-stage');
+      button.dataset.stage=stage.id;
+      button.prepend(campaignArtwork(stage,{lazy:true}));
+      button.append(element('small','',stage.boss+'  ·  '+(isFastMode()?'90 sec':Number(stage.duration)/60+' min')));
+      list.append(button);
+    }
+    this.content.append(title,list);
+    const back=()=>this.scene.start('national',{pokemon,moves});
+    this.footer.append(actionButton('Edit build',back,'ui-button ui-button--back','back'),element('span','',list.childElementCount+' destinations'));
+    this.navigation=new MenuInput(this.root,back,{focusOnHover:false});
+  }
+}
+
+export class TrialScene extends FrontendScene {
+  constructor(){super('trials');}
+  create({pokemon,course,perk,moves}:{pokemon:string;course?:string;perk?:TrialPerk;moves?:string[]}){
+    const scores=loadSave().trialBests??{};
+    const bests=moves?Object.fromEntries(Object.entries(scores).filter(([id])=>id.startsWith('national:')).map(([id,n])=>[id.slice(9),n])):scores;
+    this.mount('trials');
+    const {featured,seedFor}=trialRotation();
+    const back=()=>moves?this.scene.start('national',{pokemon,moves}):this.scene.start('pokemon',{pokemon,trials:true});
+    const initial=trialBoard(this.content,this.footer,{
+      partner:POKEMON[pokemon].name,course:course??featured,perk:perk??'swift',
+      bests,featured,onBack:back,national:!!moves,
+      onPlay:(course,perk)=>this.scene.start('game',{pokemon,moves,trial:{course,perk,seed:seedFor(course)}}),
+    });
+    this.navigation=new MenuInput(this.root,back,{focusOnHover:false,initialFocus:()=>initial});
   }
 }
 
@@ -117,6 +182,7 @@ export class DexScene extends FrontendScene {
   create(){
     this.mount('dex','Pokédex');const back=()=>this.scene.start('menu');
     this.roster=new CharacterRosterView(this.root,this.content,this.footer,loadSave(),this.selection,this.sort,this.filter,back,()=>{},(sort,filter)=>{this.sort=sort;this.filter=filter;},'pokedex');
+    this.footer.append(actionButton('National Dex',()=>this.scene.start('national',{fromDex:true}),'ui-button ui-button--gold dex-national','play'));
     this.navigation=new MenuInput(this.root,back,{focusOnHover:false,initialFocus:()=>this.roster?.selectedTile(),move:direction=>this.roster?.move(direction)??false});this.animateBackground();this.events.once('shutdown',()=>this.roster?.destroy());
   }
 }

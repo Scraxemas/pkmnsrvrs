@@ -1,4 +1,4 @@
-import {assetFor,ENEMIES,POKEMON,PokemonDef,PokemonType} from '../content';
+import {assetFor,ENEMIES,CAMPAIGN_POKEMON as POKEMON,PokemonDef,PokemonType} from '../content';
 import {startingStats} from '../playerStats';
 import type {SaveData} from '../save';
 import {STARTERS} from './menuData';

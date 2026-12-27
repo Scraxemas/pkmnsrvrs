@@ -1,6 +1,6 @@
 import {KANTO_COMBAT_PROFILES} from '../src/data/kantoMoves';
 import {describe,it,expect} from 'vitest';
-import {MOVES,POKEMON} from '../src/content';
+import {CAMPAIGN_MOVES,MOVES,POKEMON} from '../src/content';
 import {BULBASAUR_MOVE_CATALOG} from '../src/data/bulbasaurMoves';
 import {makeState,spawnSpecies,tick,stateHash,playerMovementFactor,type AttackEvent} from '../src/simulation';
 import {activateProfileMove,applyEnemyStatus,combatTargetLimit,MOVE_COMBAT_PROFILES,resolveProfileProjectileImpact,stepEnemyMoveStatuses,stepMoveRuntime} from '../src/moveCombat';
@@ -32,7 +32,7 @@ function settleProjectiles(s:ReturnType<typeof state>){
 
 describe('v0.5.0 composable combat catalog',()=>{
  it('provides explicit mechanics for the complete exact approved catalog',()=>{
-  /* v0.9.0: the Kanto library adds its own profiles; outside it the catalog is still exactly the approved one, and every catalog move keeps its hand-written profile. */expect(Object.keys(MOVE_COMBAT_PROFILES).filter(id=>!(id in KANTO_COMBAT_PROFILES)||(BULBASAUR_MOVE_CATALOG as readonly string[]).includes(id)).sort()).toEqual([...BULBASAUR_MOVE_CATALOG].sort());for(const id of BULBASAUR_MOVE_CATALOG)expect(MOVE_COMBAT_PROFILES[id],id).not.toBe(KANTO_COMBAT_PROFILES[id]);
+  /* v0.9.0: the Kanto library adds its own profiles; outside it the catalog is still exactly the approved one, and every catalog move keeps its hand-written profile. */expect(Object.keys(MOVE_COMBAT_PROFILES).filter(id=>id in CAMPAIGN_MOVES).filter(id=>!(id in KANTO_COMBAT_PROFILES)||(BULBASAUR_MOVE_CATALOG as readonly string[]).includes(id)).sort()).toEqual([...BULBASAUR_MOVE_CATALOG].sort());for(const id of BULBASAUR_MOVE_CATALOG)expect(MOVE_COMBAT_PROFILES[id],id).not.toBe(KANTO_COMBAT_PROFILES[id]);
   expect(new Set(Object.values(MOVE_COMBAT_PROFILES).map(profile=>profile.pattern)).size).toBeGreaterThanOrEqual(11);
  });
  it.each(BULBASAUR_MOVE_CATALOG)('%s produces its actual damage, status, buff, terrain or recovery effect',id=>{
