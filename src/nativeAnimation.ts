@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import {NEAREST_PIXEL_FILTER} from './pixelFiltering';
+import {detailSpriteSheet} from './spriteDetail';
 import {FACINGS,Facing,facingRow} from './direction';
 import {NATIVE_ACTIONS as STARTER_ACTIONS,NativeAction} from './data/nativeActions';
 import {KANTO_NATIVE_ACTIONS} from './data/kantoNativeActions';
@@ -29,6 +29,18 @@ export function nativeOrigin(action:Action,frame:number){
 }
 /** Load only the partner family. The optional no-filter path is the legacy Kanto gallery. */
 export function preloadNativeActions(scene:Phaser.Scene,only:ReadonlySet<string>=new Set(Object.keys(NATIVE_ACTIONS))){
+ // A new partner may have large action sheets. Release poses from the
+ // previous run when the incoming family will not use them.
+ for(const species of requested.get(scene)??[]){
+  if(only.has(species))continue;
+  for(const kind of ['physical','special','hurt'] as const){
+   const key=nativeTexture(species,kind);
+   if(!scene.textures.exists(key))continue;
+   for(const direction of FACINGS)scene.anims.remove(nativeAnimationKey(species,kind,direction));
+   scene.textures.remove(key);
+  }
+  loaded.delete(species);
+ }
  requested.set(scene,only);
  for(const species of only){
   const queue=(actions:Actions)=>{
@@ -58,7 +70,7 @@ export function registerNativeAnimations(scene:Phaser.Scene){
    }
   // Attack and hurt sheets must use NEAREST: setFilter(0) means LINEAR and blurs scaled pixel art.
   // Set it once per shared texture, rather than touching GPU state every frame.
-   scene.textures.get(texture).setFilter(NEAREST_PIXEL_FILTER);
+   detailSpriteSheet(scene,texture,action.frameWidth,action.frameHeight);
    for(const facing of FACINGS){const key=nativeAnimationKey(species,kind,facing);if(scene.anims.exists(key))continue;
    // Phaser adds per-frame duration to the default frame time; upstream ticks are60Hz.
     scene.anims.create({key,frames:action.durations.map((ticks,index)=>({key:texture,frame:facingRow(facing)*action.frames+index,duration:(ticks-1)*1000/60})),frameRate:60,repeat:0});

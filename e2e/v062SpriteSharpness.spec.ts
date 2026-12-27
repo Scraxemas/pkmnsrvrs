@@ -26,7 +26,9 @@ test('native Pokémon attack sheets stay pixel-sharp when swapping away from wal
   controller.state='idle';controller.lockUntil=0;
   s.applyPokemonAnimation(s.player,controller,s.state.pokemonId,'south',0,s.state.player);
   actual.push({kind:'idle',texture:s.player.texture.key,filter:s.player.texture.source[0].scaleMode,frame:s.player.frame.name});
-  return{sheets,actual};
+  const walk=g.textures.get('charmander-sprite');
+  const widths=[walk.get(0).width,walk.getSourceImage().width];
+  return{sheets,actual,widths};
  });
  // Phaser 3 FilterMode.NEAREST=1; zero is the blurry LINEAR filter.
  // Only the partner can use native actions. Production loads its full evolution line.
@@ -35,6 +37,8 @@ test('native Pokémon attack sheets stay pixel-sharp when swapping away from wal
   ['physical','special','hurt'].map(kind=>`pokemon-action:${id}:${kind}`)).sort();
  expect(actions).toEqual(expect.arrayContaining(required));
  if(test.info().project.metadata.production||process.env.PROD_TEST)expect(actions).toEqual(required);
+ // The supplied 32px walk frames still have their original four columns.
+ expect(samples.widths).toEqual([64,256]);
  expect(samples.sheets.filter((x:any)=>x.filter!==1)).toEqual([]);
  expect(samples.actual).toEqual([
   expect.objectContaining({kind:'physical',texture:'pokemon-action:charmander:physical',filter:1}),

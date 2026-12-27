@@ -1,5 +1,6 @@
 import {assetFor,MOVES,POKEMON,TYPES,type MoveDef,type PokemonDef,type PokemonType} from '../content';
 import {moveArtUrl} from '../moveAssets';
+import {detailPortrait} from '../spriteDetail';
 import {legalLoadout,nativeMoves,recommendedMoves} from '../national/roster';
 import {TYPE_COLORS} from '../upgrades';
 import {actionButton,element} from './dom';
@@ -123,7 +124,9 @@ export function nationalBoard(content:HTMLElement,footer:HTMLElement,opts:BoardO
   const name=element('div','national-name');
   const region=generation(partner.dex);
   name.append(element('p','national-number',number(partner.dex)+'  ·  '+generations[region]+'  ·  '+regions[region]),element('h2','',partner.name),tags);
-  identity.replaceChildren(thumbnail(assetFor(partner.id,'portrait')),name);
+  const portrait=thumbnail(assetFor(partner.id,'portrait'));
+  detailPortrait(portrait);
+  identity.replaceChildren(portrait,name);
   if(choosingMoves){updateLoadout();return;}
   const graph=element('dl','national-stats');
   for(const [label,k] of stats){

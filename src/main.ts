@@ -5,11 +5,13 @@ import { FACINGS, Facing, facingRow, facingFromVector } from './direction';
 import { ENVIRONMENT_ASSETS, ENVIRONMENT_ATLASES, environmentKey, environmentUrl, safeEnvironmentTexture } from './environmentAssets';
 import {cliffFrame,decorationVisual,visibleChunkRange} from './worldPresentation';
 import {GrassBrushField} from './grassBrush';
-import {GRASS_FOREGROUND_ALPHA,grassFootCoverage,measureVisibleRows,opaqueGrassBladeColumn,VisibleRows} from './grassOcclusion';
+import {GRASS_FOREGROUND_ALPHA,grassFootCoverage,measureVisibleRows,VisibleRows} from './grassOcclusion';
+import {grassImages} from './meadowGrass';
 import {gameplayHudLayout, GameplayHudLayout, hpBarColor,experienceProgress,formatSurvivalTimer} from './hudLayout';
 import {seedForRun} from './runSeed';
 import {RENDER_SETTINGS} from './renderSettings';
 import {renderProfile} from './renderProfiles';
+import {detailSpriteSheet,spriteDensity} from './spriteDetail';
 import {bodyRadius,presentationScale} from './hitboxes';
 import { applyUpgrade, AttackEvent, beginBossEncounter, enterStage, isUpgradeAvailable, makeState, masteryOptions, rewardRoll, SimState, spawnSpecies, stateHash, tick, Upgrade, upgradeOptions, canSpendMoveCredit } from './simulation';
 import {UpgradeScene} from './upgradeScene';
@@ -77,6 +79,7 @@ class GameScene extends Phaser.Scene {
  chunkViews=new Map<string,Phaser.GameObjects.GameObject[]>();chunkRangeKey='';activeChunk={cx:Number.NaN,cy:Number.NaN};sessionDefeats:Record<string,number>={};sessionBalls=0;sessionUnlockedTms:string[]=[];runStartPokemon:string[]=[];acc=0;overlay?:Phaser.GameObjects.Container;fast=false;debug=false;duration=1800;nextSpawn=0;miniIndex=0;bossWarningShown=false;ended=false;
  grassViews=new Map<string,GrassView>();grassBrush=new GrassBrushField();grassParticles=new Set<Phaser.GameObjects.Rectangle>();grassBrushCount=0;
  pokemonVisibleRows=new Map<string,VisibleRows[]>();
+ private runSprites=new Set<string>();
  moveVfx!:MoveVfxRenderer;feedback!:CombatFeedback;lastHurtAt=Number.NEGATIVE_INFINITY;evolveFlashUntil=Number.NEGATIVE_INFINITY;lastGlintBeat=-1;statusHud!:Phaser.GameObjects.Text;researchBase:Record<string,number>={};lastHitReaction=Number.NEGATIVE_INFINITY;
  objectiveHud!:Phaser.GameObjects.Text;inspectMove=0;inspectItem=0;
  pendingChoices:ChoiceRequest[]=[];activeChoice?:{request:ChoiceRequest;options:Upgrade[]};choiceSerial=0;
@@ -131,6 +134,15 @@ class GameScene extends Phaser.Scene {
   // The development move lab swaps starters mid-run. Production only needs
   // the selected family's move icons, portraits and native action sheets.
   if(import.meta.env.DEV)for(const id of DEV_TOOL_SPECIES){ids.add(id);partners.add(id);}
+  // Retain shared sheets across retries. Drop obsolete frames and their
+  // animation references before switching regions or National partners.
+  for(const id of this.runSprites){
+   if(ids.has(id))continue;
+   for(const facing of FACINGS)this.anims.remove(id+'-walk-'+facing);
+   if(this.textures.exists(id+'-sprite'))this.textures.remove(id+'-sprite');
+  }
+  this.runSprites=ids;
+  this.pokemonVisibleRows.clear();
   const icons=new Set([...partners].flatMap(id=>[POKEMON[id].startingMove,...POKEMON[id].learnset]));
   for(const slot of this.state.moveSlots)icons.add(slot.id);
   if(this.nationalMoves)for(const id of this.state.pokemon.learnset)icons.add(id);
@@ -156,12 +168,25 @@ class GameScene extends Phaser.Scene {
   this.cameras.main.centerOn(this.state.player.x,this.state.player.y);this.drawForest();
   // Prepare one likely next chunk between crossings, never the whole world.
   this.time.addEvent({delay:175,loop:true,callback:()=>prewarmWorldChunk(this.state.world,this.state.player.x,this.state.player.y)});
-  for(const id of Object.keys(SPRITE_FRAMES)){const f=SPRITE_FRAMES[id];if(f.portraitOnly||!this.textures.exists(`${id}-sprite`))continue;for(const facing of FACINGS){const row=facingRow(facing),key=`${id}-walk-${facing}`;if(!this.anims.exists(key))this.anims.create({key,frames:this.anims.generateFrameNumbers(`${id}-sprite`,{start:row*f.frames,end:row*f.frames+f.frames-1}),frameRate:Math.max(6,Math.min(10,f.frames*1.5)),repeat:-1});}}
+  for(const id of this.runSprites){
+   const f=SPRITE_FRAMES[id];
+   if(!f)continue;
+   detailSpriteSheet(this,id+'-sprite',f.width,f.height);
+   if(f.portraitOnly||!this.textures.exists(`${id}-sprite`))continue;
+   for(const facing of FACINGS){
+    const start=facingRow(facing)*f.frames,key=`${id}-walk-${facing}`;
+    if(!this.anims.exists(key))this.anims.create({
+     key,frames:this.anims.generateFrameNumbers(`${id}-sprite`,{start,end:start+f.frames-1}),
+     frameRate:Math.max(6,Math.min(10,f.frames*1.5)),repeat:-1
+    });
+   }
+  }
   registerNativeAnimations(this);this.moveVfx=new MoveVfxRenderer(this,this.worldLayer);this.feedback=new CombatFeedback(this,this.worldLayer,this.effectsLayer);this.lastHurtAt=Number.NEGATIVE_INFINITY;this.evolveFlashUntil=Number.NEGATIVE_INFINITY;
   this.keys=this.input.keyboard!.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,ESC') as Record<string,Phaser.Input.Keyboard.Key>;
   const profile=renderProfile(this.state.pokemonId);this.playerAnimation=new PokemonAnimationController(this.state.pokemonId);
   this.playerShadow=this.add.ellipse(this.state.player.x,this.state.player.y+profile.shadowOffsetY,profile.shadowWidth,profile.shadowHeight,0x0a1710,.42).setDepth(this.state.player.y-2).setVisible(RENDER_SETTINGS.entityShadows);
-  this.player=this.add.sprite(this.state.player.x,this.state.player.y,`${this.state.pokemonId}-sprite`,0).setOrigin(.5,1).setScale(profile.scale).setDepth(this.state.player.y+20);
+  this.player=this.add.sprite(this.state.player.x,this.state.player.y,`${this.state.pokemonId}-sprite`,0).setOrigin(.5,1).setDepth(this.state.player.y+20);
+  this.applyPokemonAnimation(this.player,this.playerAnimation,this.state.pokemonId,this.state.player.facing,0,this.state.player);
   this.worldLayer.add([this.playerShadow,this.player]);
   this.cameraTarget=this.add.zone(this.state.player.x,this.state.player.y,1,1);if(!this.state.world.stream)this.cameras.main.setBounds(0,0,this.state.world.width,this.state.world.height);else this.cameras.main.removeBounds();this.cameras.main.roundPixels=true;this.cameras.main.startFollow(this.cameraTarget,true,1,1);
   this.hpLayout=gameplayHudLayout(W,H);
@@ -224,11 +249,13 @@ class GameScene extends Phaser.Scene {
  }
  applyPokemonAnimation(sprite:Phaser.GameObjects.Sprite,controller:PokemonAnimationController,species:string,facing:Facing,speed:number,ground:Position,multiplier=1){
   const f=SPRITE_FRAMES[species],profile=renderProfile(species);if(!f)return 0;controller.setSpecies(species);const decision=controller.update(this.state.time,facing,speed),row=f.portraitOnly?0:facingRow(facing),walkKey=`${species}-walk-${facing}`,actionKind=decision.state==='hit'?'hurt':controller.actionKind,action=nativeActionFor(species,decision.state,actionKind);
+  // Keep the simulation footprint and the frame's foot anchor in world units.
+  const scale=profile.scale*multiplier*(sprite===this.player?1.2:1);
   if(action&&sprite===this.player){
    const actionFacing=decision.state==='attack'?controller.actionFacing:facing,key=nativeAnimationKey(species,actionKind,actionFacing);
    if(sprite.texture.key!==nativeTexture(species,actionKind)||sprite.anims.currentAnim?.key!==key||(decision.state==='attack'&&sprite.getData('nativeActionStartedAt')!==controller.startedAt)){sprite.play(key);sprite.setData('nativeActionStarts',(sprite.getData('nativeActionStarts')??0)+1).setData('nativeActionStartedAt',controller.startedAt);}
    const origin=nativeOrigin(action,Number(sprite.frame.name));
-   sprite.setOrigin(origin.x,origin.y).setScale(profile.scale*multiplier).setPosition(ground.x,ground.y+profile.elevation).setDepth(ground.y+20).setData('nativeAction',action.action).setData('nativeActionKind',actionKind);
+   sprite.setOrigin(origin.x,origin.y).setScale(scale/spriteDensity(sprite.texture)).setPosition(ground.x,ground.y+profile.elevation).setDepth(ground.y+20).setData('nativeAction',action.action).setData('nativeActionKind',actionKind);
    this.applyGrassOcclusion(sprite,species,ground);return profile.elevation;
   }
   if(sprite.texture.key!==`${species}-sprite`){sprite.anims.stop();sprite.setTexture(`${species}-sprite`,row*f.frames);}
@@ -236,7 +263,7 @@ class GameScene extends Phaser.Scene {
   if(!f.portraitOnly&&decision.moving&&decision.state!=='stun'&&decision.state!=='evolution'&&decision.state!=='defeat'){
    if(sprite.anims.currentAnim?.key!==walkKey||!sprite.anims.isPlaying){const progress=sprite.anims.isPlaying?sprite.anims.getProgress():0;sprite.play(walkKey,true);if(progress>0)sprite.anims.setProgress(progress);}
   }else if(sprite.anims.isPlaying||Number(sprite.frame.name)!==row*f.frames){sprite.anims.stop();sprite.setFrame(row*f.frames);}
-  sprite.setOrigin(.5,1).setScale(profile.scale*multiplier);const frame=Number(sprite.frame.name)||0,offset=frameGroundOffset(species,frame)*profile.scale*multiplier+profile.elevation;
+  sprite.setOrigin(.5,1).setScale(scale/spriteDensity(sprite.texture));const frame=Number(sprite.frame.name)||0,offset=frameGroundOffset(species,frame)*scale+profile.elevation;
   sprite.setPosition(ground.x,ground.y+offset).setDepth(ground.y+20);this.applyGrassOcclusion(sprite,species,ground);return offset;
  }
  applyGrassOcclusion(sprite:Phaser.GameObjects.Sprite,species:string,ground:Position){
@@ -247,7 +274,15 @@ class GameScene extends Phaser.Scene {
  }
  visibleRows(sprite:Phaser.GameObjects.Sprite,species:string){
   const cacheKey=sprite.texture.key;let rows=this.pokemonVisibleRows.get(cacheKey);const f={width:sprite.frame.width,height:sprite.frame.height};
-  if(!rows){const source=sprite.texture.getSourceImage() as HTMLImageElement,canvas=document.createElement('canvas');canvas.width=source.width;canvas.height=source.height;const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(source,0,0);rows=measureVisibleRows(context.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,f.width,f.height);this.pokemonVisibleRows.set(cacheKey,rows);}
+  if(!rows){
+   const source=sprite.texture.getSourceImage() as HTMLImageElement|HTMLCanvasElement;
+   const canvas=source instanceof HTMLCanvasElement?source:document.createElement('canvas');
+   if(canvas!==source){canvas.width=source.width;canvas.height=source.height;}
+   const context=canvas.getContext('2d',{willReadFrequently:true})!;
+   if(canvas!==source)context.drawImage(source,0,0);
+   rows=measureVisibleRows(context.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,f.width,f.height);
+   this.pokemonVisibleRows.set(cacheKey,rows);
+  }
   return rows[Number(sprite.frame.name)]??{top:0,bottom:f.height};
  }
  renderHealthBars(delta=16.67){
@@ -286,20 +321,11 @@ class GameScene extends Phaser.Scene {
  addGrass(x:number,y:number,cellX:number,cellY:number){
   // Preserve the complete silhouette, including its sway, at world borders.
   if(!this.state.world.stream){x=Math.max(32,Math.min(this.state.world.width-32,x));y=Math.max(40,Math.min(this.state.world.height-12,y));}
-  const bladeKey=environmentKey('frlg/tall_grass_opaque_blades');
-  if(!this.textures.exists(bladeKey)){
-   const source=this.textures.get(environmentKey(ENVIRONMENT_ASSETS.grassFront)).getSourceImage() as HTMLImageElement;
-   const texture=this.textures.createCanvas(bladeKey,source.width,source.height)!;
-   // Reuse thin strips from the original leaf artwork. This changes foliage
-   // only; Pokémon textures, alpha, frame rectangles and masks stay untouched.
-   for(let column=0;column<source.width;column++)if(opaqueGrassBladeColumn(column,source.width))texture.context.drawImage(source,column,0,1,source.height,column,0,1,source.height);
-   texture.refresh().setFilter(Phaser.Textures.FilterMode.NEAREST);
-  }
-  const key=chunkKey(cellX,cellY),back=this.add.image(x,y,environmentKey(ENVIRONMENT_ASSETS.tallGrass)),front=this.add.image(x,y,environmentKey(ENVIRONMENT_ASSETS.grassFront)),blades=this.add.image(x,y,bladeKey);
-  for(const image of [back,front,blades])image.setOrigin(.5,(image.height-2)/image.height).setScale(2).setData('grass',true);
+  const key=chunkKey(cellX,cellY);
+  const {back,front,blades}=grassImages(this,this.state.world.seed,x,y,cellX,cellY);
   back.setDepth(2);front.setDepth(y+24).setAlpha(GRASS_FOREGROUND_ALPHA);blades.setDepth(y+24.01);
   this.groundLayer.add(back);this.worldLayer.add([front,blades]);
-  this.grassViews.set(key,{back,front,blades,x,y});
+  this.grassViews.set(key,{back,front,blades,x:back.x,y:back.y});
   back.once('destroy',()=>{this.grassViews.delete(key);this.grassBrush.forget(key);});
   return[back,front,blades];
  }
@@ -330,7 +356,7 @@ class GameScene extends Phaser.Scene {
   for(const key of this.grassBrush.impulses.keys()){
    const view=this.grassViews.get(key);if(!view){this.grassBrush.forget(key);continue;}
    const bend=this.grassBrush.sample(key,time);
-   for(const image of [view.back,view.front,view.blades])image.setRotation(bend?.rotation??0).setScale(2*(bend?.scaleX??1),2*(bend?.scaleY??1));
+   for(const image of [view.back,view.front,view.blades])image.setRotation(bend?.rotation??0).setScale(bend?.scaleX??1,bend?.scaleY??1);
   }
  }
  renderWorldChunk(cx:number,cy:number){
