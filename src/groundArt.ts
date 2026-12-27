@@ -12,13 +12,13 @@ export const GROUND_TEXEL=2;
 export const TILE_TEXELS=16;
 export type Rgb=readonly [number,number,number];
 
-/** Five grass tones around the original FRLG grass (band 0). Each is [base, highlight, dark]. */
+/** Five grass tones, from cool fern beds to warm meadow. Each is [base, highlight, dark]. */
 export const GRASS_BANDS:readonly (readonly [Rgb,Rgb,Rgb])[]=[
- [[96,184,152],[118,202,172],[56,160,128]],   // -2 deep moss, under the densest canopy
- [[104,192,156],[128,210,178],[60,168,132]],  // -1
- [[112,200,160],[136,216,184],[64,176,136]],  //  0 the shipped FRLG grass
- [[122,204,156],[146,220,178],[76,180,130]],  // +1
- [[134,208,150],[160,224,170],[90,184,122]],  // +2 dry, sun-fed meadow
+ [[53,142,122],[92,176,129],[35,120,112]],
+ [[71,164,122],[114,194,131],[48,142,111]],
+ [[94,183,119],[140,210,129],[62,162,110]],
+ [[122,198,113],[165,222,127],[85,178,102]],
+ [[151,210,108],[194,230,122],[118,192,100]],
 ];
 export const BAND_MIN=-2,BAND_MAX=2;
 
@@ -41,7 +41,7 @@ export function groundToneField(seed:number,x:number,y:number):number{
  * pixel-art colour with a short ordered-dither transition instead of a gradient or a hard edge.
  */
 export function toneBand(tone:number,tx:number,ty:number):number{
- const q=Math.floor(tone),frac=tone-q,threshold=.5+(bayer(tx,ty)-.5)*.34;
+ const q=Math.floor(tone),frac=tone-q,threshold=.5+(bayer(tx,ty)-.5)*.24;
  return Math.max(BAND_MIN,Math.min(BAND_MAX,frac>threshold?q+1:q));
 }
 export const bandPalette=(band:number)=>GRASS_BANDS[band-BAND_MIN];
@@ -97,7 +97,7 @@ export function groundCellDetails(seed:number,cellX:number,cellY:number):GroundD
 /** Which of four mirrored variants of the grass tile a cell uses, and whether it keeps its tufts. */
 export function grassCellVariant(seed:number,cellX:number,cellY:number){
  const h=forestHash(seed,cellX,cellY,0x17e3);
- return{flipX:!!(h&1),flipY:!!(h&2),tufts:(h>>>4)%100<62};
+ return{flipX:!!(h&1),flipY:!!(h&2),tufts:(h>>>4)%100<36};
 }
 
 /**

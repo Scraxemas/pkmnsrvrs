@@ -6,7 +6,7 @@ import {KANTO_SPECIES} from './data/kantoSpecies';
 export type TmDiscoverySource='overworld'|'trainer'|'research'|'quest'|'stage';
 export interface TmDiscovery {id:string;source:TmDiscoverySource;}
 export interface RunRecord { result:'victory'|'defeat'; pokemon:string; stage:string; level:number; time:number; defeated:number; }
-export interface SaveData { version:2; lastRun?:RunRecord; unlockedPokemon:string[]; unlockedStages:string[]; unlockedItems:string[]; pokedex:string[]; achievements:string[]; claimedResearch:string[]; research:Record<string,number>; best:Record<string,{time:number;level:number;defeated:number}>; settings:PlayerSettings; favoritePokemon?:number[];completedStages?:string[];discoveredLocations?:string[];discoveredTms:string[];tmDiscoveries:TmDiscovery[]; }
+export interface SaveData { version:2; trialBests?:Record<string,number>; lastRun?:RunRecord; unlockedPokemon:string[]; unlockedStages:string[]; unlockedItems:string[]; pokedex:string[]; achievements:string[]; claimedResearch:string[]; research:Record<string,number>; best:Record<string,{time:number;level:number;defeated:number}>; settings:PlayerSettings; favoritePokemon?:number[];completedStages?:string[];discoveredLocations?:string[];discoveredTms:string[];tmDiscoveries:TmDiscovery[]; }
 export const SAVE_KEY='pokemon-survivors-save';
 export const FAST_SAVE_KEY=SAVE_KEY+'-fast';
 /** The test profile never shares a key with ordinary play, including on menu screens. */
@@ -71,7 +71,7 @@ function migrate(raw:unknown):SaveData {
  const save=freshSave();
  // Preserve safe extra fields from earlier tools without importing storage metadata.
  for(const [key,value] of Object.entries(raw)){
-  if(identifier(key)&&key!=='_revision'&&!Object.hasOwn(save,key)&&key!=='lastRun'&&key!=='favoritePokemon'){
+  if(identifier(key)&&key!=='_revision'&&!Object.hasOwn(save,key)&&key!=='lastRun'&&key!=='favoritePokemon'&&key!=='trialBests'){
    Object.assign(save,{[key]:value});
   }
  }
@@ -90,6 +90,10 @@ function migrate(raw:unknown):SaveData {
  if(best!==undefined){
   if(!object(best)||!Object.entries(best).every(([key,value])=>identifier(key)&&runStats(value)))throw Error('Invalid best runs.');
   save.best=best as SaveData['best'];
+ }
+ if(raw.trialBests!==undefined){
+  if(!object(raw.trialBests)||!Object.entries(raw.trialBests).every(([id,score])=>identifier(id)&&count(score)))throw Error('Invalid field trial scores.');
+  save.trialBests=raw.trialBests as Record<string,number>;
  }
  if(raw.lastRun!==undefined&&raw.lastRun!==null){
   const run=raw.lastRun;
@@ -150,7 +154,7 @@ function validated(text:string|null|undefined){
   // A version marker or empty containers alone are not a recoverable profile.
   // Older saves may legitimately contain just one populated field.
   if(!object(raw)||!['unlockedPokemon','unlockedStages','unlockedItems','pokedex','achievements','claimedResearch',
-    'completedStages','discoveredLocations','discoveredTms','tmDiscoveries','favoritePokemon','settings','research','best','lastRun']
+    'completedStages','discoveredLocations','discoveredTms','tmDiscoveries','favoritePokemon','settings','research','best','lastRun','trialBests']
     .some(key=>{const v=raw[key];return (object(v)||Array.isArray(v))&&Object.keys(v).length>0;}))return;
   return migrate(raw);
  }catch{return;}
@@ -275,6 +279,15 @@ export function retrySave(storage?:Storage){
  return persist(JSON.parse(state.pending),storage,'retry');
 }
 export function writeSave(save:SaveData,storage?:Storage){return persist(save,storage);}
+/** Trial records share save recovery and conflict protection, but no campaign counters. */
+export function recordTrialScore(course:string,score:number,storage?:Storage){
+ if(!identifier(course)||!count(score))throw Error('Invalid trial result.');
+ const save=loadSave(storage),previous=save.trialBests?.[course]??0;
+ if(score<=previous)return {best:previous,improved:false};
+ (save.trialBests??={})[course]=score;
+ writeSave(save,storage);
+ return {best:score,improved:true};
+}
 export function exportSave(storage?:Storage){
  return JSON.stringify({format:'pokemon-survivors',profile:isFastMode()?'fast':'normal',save:loadSave(storage)},null,2);
 }

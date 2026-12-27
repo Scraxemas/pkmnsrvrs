@@ -1,4 +1,5 @@
-import {SPRITE_FRAMES} from './content';
+import {nationalGrounding} from './national/art';
+import {POKEMON,SPRITE_FRAMES} from './content';
 import {KANTO_BOTTOM_PADDING} from './data/kantoGrounding';
 
 /** Bottom transparent padding measured from every PMD walk frame. */
@@ -33,5 +34,5 @@ export function frameGroundOffset(species:string,frameIndex:number){
   return rows[row]?.[column]??0;
 }
 
-export const measuredGroundOffsets=(species:string)=>FRAME_BOTTOM_PADDING[species]??KANTO_BOTTOM_PADDING[species];
+export const measuredGroundOffsets=(species:string)=>FRAME_BOTTOM_PADDING[species]??KANTO_BOTTOM_PADDING[species]??(POKEMON[species]?.dex>151?nationalGrounding(POKEMON[species].dex).padding:undefined);
 

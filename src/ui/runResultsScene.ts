@@ -1,7 +1,10 @@
 import Phaser from 'phaser';
 import {PRIMARY_FONT_FAMILY} from './fonts';
 import {watchPad} from './runControls';
+import {trialResults,type TrialResult} from './trialResults';
 interface ResultConfig {
+ trial?:TrialResult;
+ practice?:boolean;
  result:'victory'|'defeat';stageName:string;level:number;defeated:number;
  time:number;seed:number;unlocks?:string[];onReturn:()=>void;
 }
@@ -14,6 +17,11 @@ export class RunResultsScene extends Phaser.Scene {
  create(){
   this.cameras.main.setScroll(0,0);
   const c=this.config,win=c.result==='victory',stage=c.stageName.toUpperCase();
+  if(c.trial){
+   const panel=trialResults(c.trial,win,c.defeated,c.time,()=>this.returnToMenu());
+   this.events.once('shutdown',()=>panel.destroy());
+   return;
+  }
   const title=win?stage+' CLEARED!':stage+' · RUN DEFEATED';
   const time=Math.floor(c.time/60)+':'+String(Math.floor(c.time%60)).padStart(2,'0');
   const rewards=c.unlocks??[],pages=Math.max(1,Math.ceil(rewards.length/4));
@@ -32,7 +40,7 @@ export class RunResultsScene extends Phaser.Scene {
   };
   show(0);
   if(pages>1)pager.setInteractive({useHandCursor:true}).on('pointerdown',()=>show(1));
-  this.returnButton=this.add.text(640,506,'RETURN TO MENU',{...style,fontSize:'22px',backgroundColor:'#244c37',padding:{x:18,y:12},fixedWidth:260}).setOrigin(.5).setInteractive({useHandCursor:true});
+  this.returnButton=this.add.text(640,506,c.practice?'DESTINATIONS':'RETURN TO MENU',{...style,fontSize:'22px',backgroundColor:'#244c37',padding:{x:18,y:12},fixedWidth:260}).setOrigin(.5).setInteractive({useHandCursor:true});
   this.returnButton.on('pointerover',()=>this.returnButton.setBackgroundColor('#3c7652')).on('pointerout',()=>this.returnButton.setBackgroundColor('#244c37')).on('pointerdown',()=>this.returnToMenu());
   this.input.keyboard!.on('keydown',(event:KeyboardEvent)=>{
    if(event.repeat)return;
@@ -46,7 +54,7 @@ export class RunResultsScene extends Phaser.Scene {
   h.textContent=title;summary.textContent='Level '+c.level+' · '+c.defeated+' defeated · '+time+' · Seed '+c.seed;
   panel.append(h,summary);
   for(const reward of rewards){const row=document.createElement('div');row.textContent=reward;panel.append(row);}
-  done.textContent='Return to menu';done.onclick=()=>this.returnToMenu();panel.append(done);
+  done.textContent=c.practice?'Destinations':'Return to menu';done.onclick=()=>this.returnToMenu();panel.append(done);
   compact.append(panel);document.body.append(compact);this.events.once('shutdown',()=>compact.remove());
  }
  private returnToMenu(){if(this.locked)return;this.locked=true;this.scene.stop();this.config.onReturn();}

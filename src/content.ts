@@ -1,5 +1,8 @@
 import {visibleCampaignNodes} from './campaign/data';
 import {BULBASAUR_ADDITIONAL_MOVES,BULBASAUR_MOVE_CATALOG} from './data/bulbasaurMoves';
+import {buildNationalPokemon} from './national/species';
+import {nationalAsset,nationalFrames} from './national/art';
+import {NATIONAL_MOVES} from './national/moves';
 import {KANTO_MOVES} from './data/kantoMoves';
 import {buildKantoEnemies,buildKantoPokemon,kantoSpriteFrames} from './data/kantoRoster';
 export const TYPES=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'] as const;
@@ -9,12 +12,12 @@ export type MoveKind='charge'|'slash'|'sweep'|'cloud'|'drain'|'projectile'|'fixe
 export interface Stats { hp:number; attack:number; defense:number; specialAttack:number; specialDefense:number; speed:number; }
 export interface RankEffect { damage?:number; power?:number; cooldown?:number; range?:number; count?:number; duration?:number; area?:number; pierce?:number; statusChance?:number; }
 export interface MoveDef { id:string; name:string; type:PokemonType; damageClass:DamageClass; kind:MoveKind; power:number; cooldown:number; range:number; description:string; ranks:RankEffect[]; status?:'poison'|'burn'|'slow'|'seeded'; }
-export interface PokemonDef { id:string; dex:number; name:string; types:PokemonType[]; stats:Stats; speed:number; startingMove:string; learnset:string[]; evolvesTo?:string; evolutionLevel?:number;moveProgression?:import('./moveProgression').MoveProgression; description:string; color:number; }
+export interface PokemonDef { national?:boolean; id:string; dex:number; name:string; types:PokemonType[]; stats:Stats; speed:number; startingMove:string; learnset:string[]; evolvesTo?:string; evolutionLevel?:number;moveProgression?:import('./moveProgression').MoveProgression; description:string; color:number; }
 export {ITEMS} from './items';
 export type {ItemDef} from './items';
 export interface EnemyDef { id:string; name:string; types:PokemonType[]; hp:number; speed:number; behavior:'pursue'|'fast'|'defend'|'ranged'|'charge'|'lob'|'ambush'|'explode'|'support'; xp:number; color:number; }
 const ranks=(...values:RankEffect[])=>values;
-export const MOVES:Record<string,MoveDef>={
+export const CAMPAIGN_MOVES:Record<string,MoveDef>={
  ...KANTO_MOVES,
  ...BULBASAUR_ADDITIONAL_MOVES,
  tackle:{id:'tackle',name:'Tackle',type:'Normal',damageClass:'Physical',kind:'charge',power:18,cooldown:.75,range:70,description:'A controlled forward impact with knockback.',ranks:ranks({},{damage:1.18,range:1.15},{cooldown:.85},{damage:1.25,range:1.2},{damage:1.2,count:2})},
@@ -33,7 +36,9 @@ export const MOVES:Record<string,MoveDef>={
  rapidSpin:{id:'rapidSpin',name:'Rapid Spin',type:'Normal',damageClass:'Physical',kind:'spin',power:9,cooldown:1.4,range:90,description:'A repeated circular strike that pushes enemies outward.',ranks:ranks({count:2},{range:1.2,count:3},{damage:1.25},{cooldown:.8,count:4},{range:1.25,count:6})}
 };
 const S=(hp:number,attack:number,defense:number,specialAttack:number,specialDefense:number,speed:number):Stats=>({hp,attack,defense,specialAttack,specialDefense,speed});
-/** The fifteen hand-tuned v0.5.0 definitions. Their stats, speeds and starting moves are kept exactly. */
+/** Old move keys and their hand-tuned balance remain stable for the campaign. */
+export const MOVES:Record<string,MoveDef>={...CAMPAIGN_MOVES,...NATIONAL_MOVES};
+
 const TUNED_POKEMON:Record<string,PokemonDef>={
  bulbasaur:{id:'bulbasaur',dex:1,name:'Bulbasaur',types:['Grass','Poison'],stats:S(45,49,49,65,65,45),speed:170,startingMove:'vineWhip',learnset:[...BULBASAUR_MOVE_CATALOG],evolvesTo:'ivysaur',evolutionLevel:16,description:'Balanced sustain specialist with poison control.',color:0x68b85a},
  ivysaur:{id:'ivysaur',dex:2,name:'Ivysaur',types:['Grass','Poison'],stats:S(60,62,63,80,80,60),speed:176,startingMove:'powerWhip',learnset:[...BULBASAUR_MOVE_CATALOG],evolvesTo:'venusaur',evolutionLevel:32,description:'A stronger Grass and Poison combatant.',color:0x579c50},
@@ -48,8 +53,9 @@ const TUNED_POKEMON:Record<string,PokemonDef>={
  kakuna:{id:'kakuna',dex:14,name:'Kakuna',types:['Bug','Poison'],stats:S(45,25,50,25,25,35),speed:148,startingMove:'tackle',learnset:['tackle','poisonPowder'],evolvesTo:'beedrill',evolutionLevel:10,description:'A defensive cocoon preparing for its final evolution.',color:0xd5c75a},
  beedrill:{id:'beedrill',dex:15,name:'Beedrill',types:['Bug','Poison'],stats:S(65,90,40,45,80,75),speed:195,startingMove:'tackle',learnset:['tackle','poisonPowder'],description:'A fast forest evolution with strong physical impacts and poison control.',color:0xe3c33d}
 };
-/** All 151 Kanto species are playable definitions; see data/kantoRoster.ts and data/kantoFamilies.ts. */
-export const POKEMON:Record<string,PokemonDef&{stoneEvolutions?:{to:string;item:string;level:number}[];genus?:string;legendary?:boolean;mythical?:boolean}>=buildKantoPokemon(TUNED_POKEMON);
+export const CAMPAIGN_POKEMON=buildKantoPokemon(TUNED_POKEMON);
+const national=buildNationalPokemon(MOVES);
+export const POKEMON:Record<string,PokemonDef&{stoneEvolutions?:{to:string;item:string;level:number}[];genus?:string;legendary?:boolean;mythical?:boolean}>={...CAMPAIGN_POKEMON,...national};
 /** Ordinary Beedrill use the same stat formula as other wild chargers. */
 export const VIRIDIAN_BOSS:EnemyDef={id:'beedrill',name:'Beedrill',types:['Bug','Poison'],hp:1400,speed:62,behavior:'charge',xp:100,color:0xe3c33d};
 /** The eight hand-tuned wild residents of Viridian Forest. */
@@ -57,9 +63,10 @@ const TUNED_ENEMIES:Record<string,EnemyDef>={caterpie:{id:'caterpie',name:'Cater
 export const ENEMIES:Record<string,EnemyDef>=buildKantoEnemies(TUNED_ENEMIES);
 // Campaign metadata is shared with the map; only the existing forest has a game implementation.
 export const STAGES:Record<string,{id:string;name:string;region:string;biome:string;status:'available'|'locked'|'future';duration:number;boss:string;identity:string}>=Object.fromEntries(visibleCampaignNodes().map(node=>[node.id,{id:node.id,name:node.name,region:node.region,biome:node.art,status:node.implementation==='ready'?'available':node.implementation==='development'?'locked':'future',duration:Array.isArray(node.duration)?Math.round((node.duration[0]+node.duration[1])/2):node.duration??0,boss:node.bossId,identity:node.description}]));
-export const assetFor=(id:string,kind:'sprite'|'portrait')=>`${import.meta.env.BASE_URL}assets/pmdcollab/${kind}s/${id}.png`;
-export const SPRITE_FRAMES:Record<string,{width:number;height:number;frames:number}>={
+export const assetFor=(id:string,kind:'sprite'|'portrait')=>national[id]?nationalAsset(national[id].dex,kind):`${import.meta.env.BASE_URL}assets/pmdcollab/${kind}s/${id}.png`;
+export const SPRITE_FRAMES:Record<string,{width:number;height:number;frames:number;portraitOnly?:boolean}>={
  ...kantoSpriteFrames(),
+ ...Object.fromEntries(Object.values(national).map(p=>[p.id,nationalFrames(p.dex)])),
  beedrill:{width:32,height:48,frames:4},bellsprout:{width:24,height:32,frames:4},blastoise:{width:32,height:40,frames:4},bulbasaur:{width:40,height:40,frames:6},butterfree:{width:32,height:56,frames:12},caterpie:{width:32,height:32,frames:3},charizard:{width:40,height:48,frames:4},charmander:{width:32,height:32,frames:4},charmeleon:{width:24,height:32,frames:4},ivysaur:{width:32,height:32,frames:4},kakuna:{width:24,height:40,frames:5},metapod:{width:32,height:48,frames:10},oddish:{width:24,height:40,frames:8},pidgeotto:{width:32,height:40,frames:4},pidgey:{width:32,height:32,frames:5},pikachu:{width:32,height:40,frames:4},squirtle:{width:32,height:32,frames:4},venusaur:{width:32,height:32,frames:4},wartortle:{width:32,height:40,frames:4},weedle:{width:32,height:40,frames:3}
 };
 

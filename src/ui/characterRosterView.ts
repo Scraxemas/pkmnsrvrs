@@ -1,4 +1,5 @@
 import {MOVES} from '../content';
+import {detailPortrait} from '../spriteDetail';
 import {dexEntry} from './dexEntry';
 import {startingStats} from '../playerStats';
 import {loadSave,SaveData,toggleFavorite} from '../save';
@@ -14,6 +15,7 @@ function portrait(record:RosterRecord,name:string,large=false){
   if(!record.portrait){frame.classList.add('roster-portrait--mystery');frame.textContent='?';frame.setAttribute('aria-hidden','true');return frame;}
   const image=element('img');image.src=record.portrait;image.alt=`${name} portrait`;image.width=40;image.height=40;image.decoding='async';image.loading=large?'eager':'lazy';image.draggable=false;
   image.addEventListener('error',()=>{frame.classList.add('roster-portrait--missing');frame.replaceChildren(element('span','','?'));frame.setAttribute('role','img');frame.setAttribute('aria-label',`Portrait unavailable for ${name}`);if(large)frame.append(element('small','','Portrait unavailable'));if(!missingPortraits.has(record.portrait!)){missingPortraits.add(record.portrait!);console.warn(`[roster] Missing portrait for ${name}: ${record.portrait}`);}},{once:true});
+  if(large)detailPortrait(image);
   frame.append(image);return frame;
 }
 function types(record:RosterRecord){

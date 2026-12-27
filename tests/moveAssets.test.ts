@@ -2,18 +2,20 @@ import {describe,it,expect} from 'vitest';
 import {readFileSync,readdirSync} from 'node:fs';
 import {decodeRgba} from './helpers/png';
 import {createHash} from 'node:crypto';
-import {MOVES} from '../src/content';
+import {CAMPAIGN_MOVES,MOVES} from '../src/content';
 import {MOVE_ASSETS,MOVE_ICON_SIZE,moveArtUrl,moveTexture} from '../src/moveAssets';
 
 describe('generated move artwork',()=>{
   it('maps every current move ID exactly once, preserving case for GitHub Pages',()=>{
     const ids=Object.keys(MOVES).sort();
     expect(Object.keys(MOVE_ASSETS).sort()).toEqual(ids);
-    expect(readdirSync('public/assets/moves').sort()).toEqual(ids.map(id=>`${id}.png`).sort());
+    expect(readdirSync('public/assets/moves').sort()).toEqual([...Object.keys(CAMPAIGN_MOVES).map(id=>id+'.png'),'national'].sort());
+    expect(readdirSync('public/assets/moves/national').sort()).toEqual(ids.filter(id=>!CAMPAIGN_MOVES[id]).map(id=>id+'.png').sort());
     for(const id of ids){
-      expect(MOVE_ASSETS[id]).toEqual({id,path:`assets/moves/${id}.png`,width:32,height:32});
+      const path='assets/moves/'+(CAMPAIGN_MOVES[id]?'':'national/')+id+'.png';
+      expect(MOVE_ASSETS[id]).toEqual({id,path,width:32,height:32});
       expect(moveTexture(id)).toBe(`move:${id}`);
-      expect(moveArtUrl(id)).toBe(`${import.meta.env.BASE_URL}assets/moves/${id}.png`);
+      expect(moveArtUrl(id)).toBe(import.meta.env.BASE_URL+path);
     }
   });
   it.each(Object.keys(MOVES))('%s is a decodable, crisp, transparent 32×32 RGBA PNG',(id)=>{

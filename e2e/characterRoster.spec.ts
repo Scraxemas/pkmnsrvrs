@@ -27,7 +27,10 @@ test('base-form portrait roster and full summary fit all four supported resoluti
     for(const [dex,name,id,hp,attack,special,speed,move,types] of [[1,'Bulbasaur','bulbasaur',135,49,65,170,'Vine Whip',['Grass','Poison']],[4,'Charmander','charmander',117,52,60,185,'Scratch',['Fire']],[7,'Squirtle','squirtle',132,48,50,155,'Tackle',['Water']]] as const){
       await tile(page,dex).click();await readyRoster(page);const detail=page.getByRole('region',{name:'Selected Pokémon'});
       await expect(detail.getByRole('heading',{name,exact:true})).toBeVisible();await expect(detail.locator('.roster-portrait--large img')).toHaveAttribute('src',new RegExp(`/portraits/${id}.png$`));await expect(tile(page,dex).locator('img')).toHaveAttribute('src',new RegExp(`/portraits/${id}.png$`));
-      await expect.poll(()=>detail.locator('img').evaluate((image:HTMLImageElement)=>image.complete&&image.naturalWidth===40)).toBe(true);
+      // Grid cells share the original small portrait. Only the selected
+      // partner receives an edge-aware 2× preview after its source loads.
+      await expect.poll(()=>tile(page,dex).locator('img').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBe(40);
+      await expect.poll(()=>detail.locator('.roster-portrait--large img').evaluate((img:HTMLImageElement)=>[img.complete,img.naturalWidth,img.naturalHeight])).toEqual([true,80,80]);
       await expect(detail.locator('.type-chip')).toHaveText([...types]);await expect(detail.locator('.starting-move-name')).toHaveText(move);await expect(detail.locator('.starting-move-heading')).toContainText('Rank 1');
       for(const [key,value] of [['hp',hp],['attack',attack],['specialAttack',special],['speed',speed]] as const)await expect(detail.locator(`[data-stat="${key}"] dd`)).toHaveText(String(value));
       await expect(page.getByRole('button',{name:`Select ${name}`,exact:true})).toBeEnabled();expect(await page.evaluate(()=>(window as any).__POKEMON_SURVIVORS__.scene.isActive('stage'))).toBe(false);

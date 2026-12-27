@@ -22,6 +22,7 @@ export class MenuInput {
       // Phaser may still cancel native key defaults after a run. DOM menu actions
       // such as Escape must continue to work on the next visit.
       if(event.altKey||event.ctrlKey||event.metaKey)return;
+      if(event.target instanceof HTMLInputElement&&(event.target.type==='search'||event.target.type==='text')&&event.key!=='Escape')return;
       if(event.target instanceof HTMLSelectElement&&event.key!=='Escape')return;
       // Native keyboard adjustment (including ArrowUp/Down, Home, End) and Tab traversal.
       if(event.target instanceof HTMLInputElement&&event.target.type==='range'&&event.key.startsWith('Arrow')){

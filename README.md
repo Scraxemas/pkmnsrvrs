@@ -31,9 +31,34 @@ Open http://127.0.0.1:5173/ in your usual browser. If that port is busy, check f
 - Start pauses or resumes combat. Use A to confirm choices and B to go back. A controller disconnect pauses combat. Reconnect and release held buttons, or resume with keyboard or touch.
 - A victory records the stage, rewards and best run. Use the arrows or the reward pager for longer lists.
 
+## National Dex
+
+Open **Play → National Dex** or use the shortcut in the Pokédex. Search by name or number, filter by generation or type, or pick **Random**. All 1,025 species are available immediately, including evolved partners. Each National number has one playable entry.
+
+Choose one to four of the 971 moves. Include at least one damaging attack. **Recommended** restores an opening pair where available. **Learnset** filters the list to the selected species’ moves across games. Turn it off to mix any moves. You can earn a fifth move during play, and the selected partner keeps its form.
+
+- **Free Play** opens all 32 destinations for practice. Return to the destination list and select **Edit build** to change your moves.
+- **Field Trials** uses the same six timed courses with separate National records. Retry keeps the build.
+
+These runs leave campaign progression alone. See [National Dex coverage and data sources](docs/NATIONAL_DEX.md) for move rules, art credits and import instructions.
+
+## Field Trials
+
+Choose **Play → Field Trials**, select an unlocked partner, then pick one of six three-minute courses. Swift adds 20% speed, Power adds 25% attack, and Guard adds 50% starting HP. The Daily tag rotates at midnight UTC. The featured course uses the day’s seed and the other five have fixed layouts. Retry repeats the same course, seed, partner and perk.
+
+Each course changes objectives twice, at 2:00 and 1:00 remaining. Keep moving between targets to chain them within six seconds, up to 4× points. Every fourth target in a chain releases a shockwave that pushes nearby enemies away and clears nearby enemy shots. Each capture also heals you, drops EXP and grants a four-second boost.
+
+| Target | Action | Base points | Boost |
+| --- | --- | ---: | --- |
+| Crystal | Collect a blue shard | 40 | Attack |
+| Gate | Run between the gold posts | 60 | Speed |
+| Beacon | Hold the purple ring for 1.5 seconds without leaving | 100 | Protection |
+
+Earn 10 points per ordinary KO, 110 per elite and 500 for surviving the timer. Earn Bronze at 5,000 points, Silver at 14,000 and Gold at 24,000. Victory and defeat both count toward your personal best for that course. Leaving early forfeits the score. The bests travel with your exported profile. Trials leave campaign clears, unlocks, research and last-run records alone.
+
 ## Development and verification
 
-Use `?seed=1337` to repeat a layout and `?debug=1` for diagnostics. Only the development server accepts `?fast=1` for a 90-second test timer. Test mode uses its own save. Production ignores the flag.
+Use `?seed=1337` to repeat a layout and `?debug=1` for diagnostics. Only the development server accepts `?fast=1` for a 90-second campaign test timer. Field Trials always last three minutes. Test mode uses its own save. Production ignores the flag.
 
 ```sh
 pnpm run typecheck

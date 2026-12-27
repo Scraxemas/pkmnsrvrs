@@ -1,9 +1,9 @@
 import type Phaser from 'phaser';
-import {MOVES} from './content';
+import {CAMPAIGN_MOVES,MOVES} from './content';
 
 export const MOVE_ICON_SIZE=32;
 /** File names deliberately preserve the move ID's case for case-sensitive hosts. */
-export const MOVE_ASSETS:Readonly<Record<string,{id:string;path:string;width:number;height:number}>>=Object.freeze(Object.fromEntries(Object.keys(MOVES).map(id=>[id,{id,path:`assets/moves/${id}.png`,width:MOVE_ICON_SIZE,height:MOVE_ICON_SIZE}])));
+export const MOVE_ASSETS:Readonly<Record<string,{id:string;path:string;width:number;height:number}>>=Object.freeze(Object.fromEntries(Object.keys(MOVES).map(id=>[id,{id,path:`assets/moves/${CAMPAIGN_MOVES[id]?'':'national/'}${id}.png`,width:MOVE_ICON_SIZE,height:MOVE_ICON_SIZE}])));
 export const moveTexture=(id:string)=>`move:${id}`;
 export const moveArtUrl=(id:string)=>`${import.meta.env.BASE_URL}${MOVE_ASSETS[id]?.path??`assets/moves/${id}.png`}`;
 const warned=new Set<string>();

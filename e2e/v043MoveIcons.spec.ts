@@ -1,7 +1,9 @@
 import {test,expect,Page} from '@playwright/test';
+import assert from 'node:assert/strict';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {loadMoveGallery} from './helpers/moveGallery';
 const folder='docs/qa/v043';
 
 async function boot(page:Page,viewport={width:1280,height:720}){
@@ -24,10 +26,14 @@ async function presentCards(page:Page,ids=['scratch','ember','bubble']){
 
 for(const viewport of [{width:1280,height:720},{width:1920,height:1080}]){
   test(`every move loads and upgrade art remains sharp and aligned at ${viewport.width}×${viewport.height}`,async({page})=>{
+    // This audit downloads 971 individual icons and renders 324 full card pages
+    // at each resolution. Allow for a cold Vite transform on shared CI runners.
+    test.setTimeout(120_000);
     const failures:string[]=[];page.on('pageerror',error=>failures.push(error.message));
     page.on('response',response=>{if(response.url().includes('/assets/moves/')&&!response.ok())failures.push(`${response.status()} ${response.url()}`);});
     page.on('console',message=>{if(message.text().includes('[move-art]'))failures.push(message.text());});
     await boot(page,viewport);
+    await loadMoveGallery(page);
     const audit=await page.evaluate(async()=>{
       const path='/src/content.ts',content=await import(path),s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game'),g=s.game;
       s.cancelChoices();g.scene.pause('game');
@@ -45,9 +51,11 @@ for(const viewport of [{width:1280,height:720},{width:1920,height:1080}]){
       return{cards,count:options.length,pixelArt:g.config.pixelArt,antialias:g.config.antialias};
     });
     expect(audit.cards).toHaveLength(audit.count);expect(audit.pixelArt).toBe(true);expect(audit.antialias).toBe(false);
-    for(const card of audit.cards){
-      expect(card,card.id).toMatchObject({texture:`move:${card.id}`,source:[32,32],size:[64,64],scale:[2,2],filter:1,position:[0,-110],fallback:false});
-      expect(card.bottom).toBeLessThan(card.nameTop);
+    // These are plain snapshots. Avoid creating two Playwright trace steps per
+    // card while still checking every field with the offending move ID.
+    for(const {id,bottom,nameTop,...art} of audit.cards){
+      assert.deepStrictEqual(art,{texture:`move:${id}`,source:[32,32],size:[64,64],scale:[2,2],filter:1,position:[0,-110],fallback:false},id);
+      assert.ok(bottom<nameTop,`${id} icon bottom ${bottom} overlaps name at ${nameTop}`);
     }
     await page.evaluate(()=>{const s=(window as any).__POKEMON_SURVIVORS__.scene.getScene('game');s.scene.stop('upgrade');s.scene.resume();});
     await presentCards(page);

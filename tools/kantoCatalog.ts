@@ -1,6 +1,6 @@
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {ENEMIES,MOVES,POKEMON} from '../src/content';
+import {ENEMIES,CAMPAIGN_MOVES as MOVES,CAMPAIGN_POKEMON as POKEMON} from '../src/content';
 import {KANTO_CAMPAIGN,CAMPAIGN_KIND_LABELS} from '../src/campaign/data';
 import {KANTO_SPECIES} from '../src/data/kantoSpecies';
 import {KANTO_FAMILIES} from '../src/data/kantoFamilies';

@@ -38,7 +38,7 @@ const TYPE_FX:Record<PokemonType,{asset:string;melee:string;tint?:number;meleeTi
 };
 const MOTION:Record<Pattern,VfxMotion>={single:'slash',line:'sweep',radial:'burst',multishot:'travel',homing:'travel',explosion:'travel',cyclone:'orbit',columns:'roots',charge:'burst',drain:'drain',cloud:'cloud',beam:'beam',support:'aura',chain:'travel',cone:'sweep'};
 
-function build(row:Row){
+export function build(row:Row){
  const [id,name,type,damageClass,power,cooldown,range,description,profile,extra={}]=row,pattern=profile.pattern;
  const isProjectile=!!extra.proj||pattern==='homing'||pattern==='multishot'||pattern==='explosion';
  const ranks=extra.ranks??(damageClass==='Status'?support:pattern==='multishot'?volley(profile.strikes??3):pattern==='beam'||(pattern==='line'&&isProjectile)?piercing:['radial','explosion','cyclone','columns','cone'].includes(pattern)?area:direct);

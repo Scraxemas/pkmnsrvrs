@@ -50,6 +50,8 @@ export function watchPad(scene:Phaser.Scene,onPress:(button:number)=>void,onDisc
 }
 
 interface Callbacks {
+ trial?:boolean;
+ practice?:boolean;
  ready:()=>boolean;
  checkpoint:()=>void;
  resume:()=>void;
@@ -74,7 +76,7 @@ export class RunControls {
   this.button.onclick=()=>this.open();
   this.status.className='run-status';this.status.setAttribute('role','status');
   document.body.append(this.button,this.status);
-  const update=()=>{this.status.textContent=saveWarning()||(isFastMode()?'TEST RUN · SEPARATE SAVE':'');};
+  const update=()=>{this.status.textContent=saveWarning()||(actions.practice?'FREE PLAY · PRACTICE':isFastMode()?'TEST RUN · SEPARATE SAVE':'');};
   update();
   window.addEventListener(SAVE_WARNING_EVENT,()=>{
    update();
@@ -122,6 +124,8 @@ export class RunControls {
   const box=document.createElement('section'),title=document.createElement('h2'),hint=document.createElement('p');
   title.textContent=confirm?'Leave this run?':'Game paused';
   hint.textContent=confirm?'You cannot resume a run after leaving. Research and discoveries are kept.':'Resume when you’re ready. Press P, Escape or Start to continue.';
+  if(confirm&&this.actions.practice)hint.textContent='Leave Free Play and choose another destination?';
+  if(confirm&&this.actions.trial)hint.textContent='Leaving forfeits this score. Finish the trial to record a personal best.';
   if(confirm&&saveWarning())hint.textContent='Leaving ends this run. Progress is only in this tab. Export it in Settings before closing.';
   if(!confirm&&this.lostController)hint.textContent='Controller disconnected. Reconnect or continue with keyboard or touch. Press P or choose Resume when ready.';
   const resume=document.createElement('button'),leave=document.createElement('button');

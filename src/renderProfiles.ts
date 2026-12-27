@@ -1,4 +1,5 @@
-import {SPRITE_FRAMES} from './content';
+import {nationalGrounding} from './national/art';
+import {POKEMON,SPRITE_FRAMES} from './content';
 import {KANTO_RENDER_ROWS} from './data/kantoGrounding';
 
 export interface PokemonRenderProfile {
@@ -29,6 +30,12 @@ const measuredProfiles=new Map<string,PokemonRenderProfile>();
 export function renderProfile(species:string):PokemonRenderProfile {
   const tuned=POKEMON_RENDER_PROFILES[species];if(tuned)return tuned;
   const cached=measuredProfiles.get(species);if(cached)return cached;
+  const dex=POKEMON[species]?.dex;
+  if(dex>151){
+    const art=nationalGrounding(dex);
+    const made=profile(art.anchors,art.scale,art.shadowWidth,art.shadowHeight,art.elevation);
+    measuredProfiles.set(species,made);return made;
+  }
   const row=KANTO_RENDER_ROWS[species];
   if(row){const made=profile(row[0] as unknown as Anchors,row[1],row[2],row[3],row[4]);measuredProfiles.set(species,made);return made;}
   const frames=SPRITE_FRAMES[species];

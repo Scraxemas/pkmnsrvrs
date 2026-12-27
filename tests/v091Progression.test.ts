@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {MOVES,POKEMON,VIRIDIAN_BOSS} from '../src/content';
+import {CAMPAIGN_MOVES,CAMPAIGN_POKEMON,MOVES,POKEMON,VIRIDIAN_BOSS} from '../src/content';
 import {ALL_TM_IDS} from '../src/data/moveUnlocks';
 import {chainsForSpecies} from '../src/data/moveChains';
 import {MOVE_FUSIONS} from '../src/data/moveFusions';
@@ -69,9 +69,9 @@ describe('v0.9.1 progression',()=>{
   }
  });
 
- it('covers every registered move from a signature, legal draft, chain or fusion with all TMs',()=>{
+ it('covers every campaign move from a signature, legal draft, chain or fusion with all TMs',()=>{
   const covered=new Set<string>();
-  for(const p of Object.values(POKEMON)){
+  for(const p of Object.values(CAMPAIGN_POKEMON)){
    const s=fresh(p.id);
    s.level=100;s.discoveredTms=[...ALL_TM_IDS];
    const available=new Set(s.moveSlots.map(slot=>slot.id));
@@ -93,7 +93,7 @@ describe('v0.9.1 progression',()=>{
    }
    for(const id of available)covered.add(id);
   }
-  expect(Object.keys(MOVES).filter(id=>!covered.has(id))).toEqual([]);
+  expect(Object.keys(CAMPAIGN_MOVES).filter(id=>!covered.has(id))).toEqual([]);
  });
 });
 
